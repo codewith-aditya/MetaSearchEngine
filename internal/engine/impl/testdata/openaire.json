@@ -1,0 +1,4765 @@
+{
+  "response" : {
+    "header" : {
+      "query" : {
+        "$" : "(oaftype exact result) and (resulttypeid exact publication) and (oaftype all \"graph neural network\")"
+      },
+      "locale" : {
+        "$" : "en_US"
+      },
+      "size" : {
+        "$" : 20
+      },
+      "page" : {
+        "$" : 1
+      },
+      "total" : {
+        "$" : 45634
+      },
+      "fields" : null
+    },
+    "results" : {
+      "result" : [ {
+        "header" : {
+          "dri:objIdentifier" : {
+            "$" : "735bb412454f::02d1ce228982568a7048a319300d571a"
+          },
+          "dri:dateOfCollection" : {
+            "$" : "2026-12-26"
+          },
+          "dri:dateOfTransformation" : {
+            "$" : "2026-12-26"
+          }
+        },
+        "metadata" : {
+          "oaf:entity" : {
+            "@xsi:schemaLocation" : "http://namespace.openaire.eu/oaf https://www.openaire.eu/schema/1.0/oaf-1.0.xsd",
+            "oaf:result" : {
+              "collectedfrom" : {
+                "@id" : "openaire____::5b0a44e9440d46c9597500f1bbfd2643",
+                "@name" : "PubScholar"
+              },
+              "originalId" : [ {
+                "$" : "pubscholar:afa619e895c291231a53ae77d1f80dd9"
+              }, {
+                "$" : "50|735bb412454f::02d1ce228982568a7048a319300d571a"
+              } ],
+              "measure" : [ {
+                "@class" : "C5",
+                "@id" : "influence",
+                "@score" : "2.1220412E-9"
+              }, {
+                "@class" : "C5",
+                "@id" : "popularity",
+                "@score" : "1.6017899E-9"
+              }, {
+                "@class" : "C5",
+                "@id" : "influence_alt",
+                "@score" : 0
+              }, {
+                "@class" : "C5",
+                "@id" : "citationCount",
+                "@score" : 0
+              }, {
+                "@class" : "C5",
+                "@id" : "popularity_alt",
+                "@score" : "0.0"
+              }, {
+                "@class" : "C5",
+                "@id" : "impulse",
+                "@score" : 0
+              } ],
+              "title" : {
+                "@classid" : "main title",
+                "@classname" : "main title",
+                "@schemeid" : "dnet:dataCite_title",
+                "@schemename" : "dnet:dataCite_title",
+                "$" : "基于距离编码-图神经网络的药物靶标作用关系预测"
+              },
+              "bestaccessright" : {
+                "@classid" : "UNKNOWN",
+                "@classname" : "unspecified",
+                "@schemeid" : "dnet:access_modes",
+                "@schemename" : "dnet:access_modes"
+              },
+              "creator" : [ {
+                "@rank" : 1,
+                "$" : "翁兴娜"
+              }, {
+                "@rank" : 2,
+                "$" : "高创"
+              }, {
+                "@rank" : 3,
+                "$" : "李建华"
+              } ],
+              "dateofacceptance" : {
+                "$" : "2023-01-01"
+              },
+              "description" : {
+                "$" : "图神经网络方法在药物靶标相互作用的预测任务上效果较好，但在图数据上仍存在无法分辨相同结构拓扑图和图网络中节点特征表达能力受限的问题.本文提出一种基于距离编码-图神经网络（Distance Encoding-Graph Neural Network）的药物靶标作用关系预测方法DEDTI.DEDTI利用图网络中的结构信息对每个药物和靶标节点进行距离编码，使得具有相同拓扑结构的节点可以投影到不同区域，最终在识别网络拓扑结构方面的能力超过一阶WL测试.另外，距离编码使得节点在送入图神经网络训练之前就包含节点属性，而不只是单纯的one-hot编码，提升了图神经网络的性能.在实验数据集中，DEDTI方法的AUC和AUPR均优于其它基准方法.实验结果表明本方法增强了图神经网络在预测药物靶标相互作用方面的能力，并在常用的多个药物数据库上验证了DEDTI预测新药物靶标相互作用的效果."
+              },
+              "subject" : [ {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "距离编码"
+              }, {
+                "@classid" : "FOS",
+                "@classname" : "Fields of Science and Technology classification",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "0206 medical engineering"
+              }, {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "图神经网络"
+              }, {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "网络结构"
+              }, {
+                "@classid" : "FOS",
+                "@classname" : "Fields of Science and Technology classification",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "02 engineering and technology"
+              }, {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "药物靶标相互作用"
+              }, {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "节点表示"
+              } ],
+              "language" : {
+                "@classid" : "chi/zho",
+                "@classname" : "Chinese",
+                "@schemeid" : "dnet:languages",
+                "@schemename" : "dnet:languages"
+              },
+              "relevantdate" : {
+                "@classid" : "issued",
+                "@classname" : "issued",
+                "@schemeid" : "dnet:dataCite_date",
+                "@schemename" : "dnet:dataCite_date",
+                "$" : "2023-01-01"
+              },
+              "resulttype" : {
+                "@classid" : "publication",
+                "@classname" : "publication",
+                "@schemeid" : "dnet:result_typologies",
+                "@schemename" : "dnet:result_typologies"
+              },
+              "resourcetype" : {
+                "@classid" : "publication",
+                "@classname" : "publication",
+                "@schemeid" : "dnet:result_typologies",
+                "@schemename" : "dnet:result_typologies"
+              },
+              "isgreen" : {
+                "$" : false
+              },
+              "isindiamondjournal" : {
+                "$" : false
+              },
+              "publiclyfunded" : {
+                "$" : false
+              },
+              "journal" : {
+                "@ep" : 2670,
+                "@issn" : "1000-1220",
+                "@sp" : 2663,
+                "@vol" : 44,
+                "$" : "小型微型计算机系统"
+              },
+              "datainfo" : {
+                "inferred" : {
+                  "$" : false
+                },
+                "deletedbyinference" : {
+                  "$" : false
+                },
+                "trust" : {
+                  "$" : "0.900"
+                },
+                "inferenceprovenance" : {
+                  "$" : "null"
+                },
+                "provenanceaction" : {
+                  "@classid" : "sysimport:crosswalk:entityregistry",
+                  "@classname" : "Harvested",
+                  "@schemeid" : "dnet:provenanceActions",
+                  "@schemename" : "dnet:provenanceActions"
+                }
+              },
+              "rels" : null,
+              "children" : {
+                "instance" : {
+                  "accessright" : {
+                    "@classid" : "UNKNOWN",
+                    "@classname" : "unspecified",
+                    "@schemeid" : "dnet:access_modes",
+                    "@schemename" : "dnet:access_modes"
+                  },
+                  "collectedfrom" : {
+                    "@id" : "openaire____::5b0a44e9440d46c9597500f1bbfd2643",
+                    "@name" : "PubScholar"
+                  },
+                  "hostedby" : {
+                    "@id" : "openaire____::55045bd2a65019fd8e6741a755395c8c",
+                    "@name" : "Unknown Repository"
+                  },
+                  "dateofacceptance" : {
+                    "$" : "2023-01-01"
+                  },
+                  "instancetype" : {
+                    "@classid" : "Article",
+                    "@classname" : "Article",
+                    "@schemeid" : "dnet:publication_resource",
+                    "@schemename" : "dnet:publication_resource"
+                  },
+                  "refereed" : {
+                    "@classid" : "peerReviewed",
+                    "@classname" : "peerReviewed",
+                    "@schemeid" : "dnet:review_levels",
+                    "@schemename" : "dnet:review_levels"
+                  },
+                  "url" : {
+                    "$" : "http://xwxt.sict.ac.cn/CN/Y2023/V44/I12/2663"
+                  },
+                  "webresource" : {
+                    "url" : {
+                      "$" : "http://xwxt.sict.ac.cn/CN/Y2023/V44/I12/2663"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }, {
+        "header" : {
+          "dri:objIdentifier" : {
+            "$" : "735bb412454f::14ee2d413b05b2061a486a227cba4733"
+          },
+          "dri:dateOfCollection" : {
+            "$" : "2026-12-26"
+          },
+          "dri:dateOfTransformation" : {
+            "$" : "2026-12-26"
+          }
+        },
+        "metadata" : {
+          "oaf:entity" : {
+            "@xsi:schemaLocation" : "http://namespace.openaire.eu/oaf https://www.openaire.eu/schema/1.0/oaf-1.0.xsd",
+            "oaf:result" : {
+              "collectedfrom" : {
+                "@id" : "openaire____::5b0a44e9440d46c9597500f1bbfd2643",
+                "@name" : "PubScholar"
+              },
+              "originalId" : [ {
+                "$" : "50|735bb412454f::14ee2d413b05b2061a486a227cba4733"
+              }, {
+                "$" : "pubscholar:31c10bdc1b522d417c59dc6ca5d420ad"
+              } ],
+              "measure" : [ {
+                "@class" : "C5",
+                "@id" : "influence",
+                "@score" : "2.1220412E-9"
+              }, {
+                "@class" : "C5",
+                "@id" : "popularity",
+                "@score" : "2.1386883E-9"
+              }, {
+                "@class" : "C5",
+                "@id" : "influence_alt",
+                "@score" : 0
+              }, {
+                "@class" : "C5",
+                "@id" : "citationCount",
+                "@score" : 0
+              }, {
+                "@class" : "C5",
+                "@id" : "popularity_alt",
+                "@score" : "0.0"
+              }, {
+                "@class" : "C5",
+                "@id" : "impulse",
+                "@score" : 0
+              } ],
+              "title" : {
+                "@classid" : "main title",
+                "@classname" : "main title",
+                "@schemeid" : "dnet:dataCite_title",
+                "@schemename" : "dnet:dataCite_title",
+                "$" : "基于交通转向规则的图卷积神经网络——用于城市路网交通预测"
+              },
+              "bestaccessright" : {
+                "@classid" : "UNKNOWN",
+                "@classname" : "unspecified",
+                "@schemeid" : "dnet:access_modes",
+                "@schemename" : "dnet:access_modes"
+              },
+              "creator" : [ {
+                "@rank" : 1,
+                "$" : "丁妍"
+              }, {
+                "@rank" : 2,
+                "$" : "马耀红"
+              }, {
+                "@rank" : 3,
+                "$" : "王葭泐"
+              }, {
+                "@rank" : 4,
+                "$" : "栗云昊"
+              }, {
+                "@rank" : 5,
+                "$" : "陈碧宇"
+              } ],
+              "dateofacceptance" : {
+                "$" : "2025-01-01"
+              },
+              "description" : {
+                "$" : "【目的】准确、可靠的交通状态预测信息是智能交通系统（ITS）中许多应用的基础。然而，城市道路网络连接关系复杂，且存在较大的空间依赖性建模挑战。传统的图卷积神经网络（GCN）广泛应用于交通预测中，但其并未专门为交通问题设计，无法充分考虑交通网络的特性，如路段的行驶方向、转向规则等。因此，本研究旨在提出一种新的图卷积网络模型，能够有效建模城市交通路网中的转向关系，从而提升交通预测精度。【方法】研究从交通网络的特性出发，考虑到中心路段与其邻居路段的转向关系和相对位置构建了新型的图卷积网络，称为转向图卷积神经网络（Turn-based Graph Convolution Neural Network， TurnGCN）。TurnGCN方法将城市路网建模为异构图，图中的边代表路段间的转向关系。在计算过程中，TurnGCN通过引入转向表来标记邻居节点，并将节点特征映射为欧氏空间的特征栅格后，利用卷积神经网络（CNN）对节点特征进行融合。【结果】在2个现实世界交通数据集上进行了模型的对比实验：韩国首尔的Urban-150数据集和中国上海的SHSpeed数据集。实验结果表明，在多个评估指标上，TurnGCN的预测精度均达到最高，且参数量小于基于空间注意力机制的GCN变体。【结论】TurnGCN为城市路网交通预测提供了一种有效的解决方案，显式地建模了基于转向的空间关系。它有效克服了传统GCN和注意力机制模型的局限，显著提高了预测性能，同时参数共享的机制保持了模型的计算效率。这些优势突出了TurnGCN在智能交通系统中的实际应用潜力，尤其在交通流量优化、拥堵管理和智能导航系统中具有广泛的应用前景。"
+              },
+              "subject" : [ {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "城市路网"
+              }, {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "异质性"
+              }, {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "空间相关性"
+              }, {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "异构图"
+              }, {
+                "@classid" : "FOS",
+                "@classname" : "Fields of Science and Technology classification",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "0202 electrical engineering, electronic engineering, information engineering"
+              }, {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "交通预测"
+              }, {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "图神经网络"
+              }, {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "归纳学习"
+              }, {
+                "@classid" : "FOS",
+                "@classname" : "Fields of Science and Technology classification",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "02 engineering and technology"
+              }, {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "转向关系"
+              } ],
+              "language" : {
+                "@classid" : "chi/zho",
+                "@classname" : "Chinese",
+                "@schemeid" : "dnet:languages",
+                "@schemename" : "dnet:languages"
+              },
+              "relevantdate" : {
+                "@classid" : "issued",
+                "@classname" : "issued",
+                "@schemeid" : "dnet:dataCite_date",
+                "@schemename" : "dnet:dataCite_date",
+                "$" : "2025-01-01"
+              },
+              "resulttype" : {
+                "@classid" : "publication",
+                "@classname" : "publication",
+                "@schemeid" : "dnet:result_typologies",
+                "@schemename" : "dnet:result_typologies"
+              },
+              "resourcetype" : {
+                "@classid" : "publication",
+                "@classname" : "publication",
+                "@schemeid" : "dnet:result_typologies",
+                "@schemename" : "dnet:result_typologies"
+              },
+              "isgreen" : {
+                "$" : false
+              },
+              "isindiamondjournal" : {
+                "$" : false
+              },
+              "publiclyfunded" : {
+                "$" : false
+              },
+              "journal" : {
+                "@ep" : 667,
+                "@issn" : "1560-8999",
+                "@sp" : 653,
+                "@vol" : 27,
+                "$" : "地球信息科学学报"
+              },
+              "datainfo" : {
+                "inferred" : {
+                  "$" : false
+                },
+                "deletedbyinference" : {
+                  "$" : false
+                },
+                "trust" : {
+                  "$" : "0.900"
+                },
+                "inferenceprovenance" : {
+                  "$" : "null"
+                },
+                "provenanceaction" : {
+                  "@classid" : "sysimport:crosswalk:entityregistry",
+                  "@classname" : "Harvested",
+                  "@schemeid" : "dnet:provenanceActions",
+                  "@schemename" : "dnet:provenanceActions"
+                }
+              },
+              "rels" : null,
+              "children" : {
+                "instance" : {
+                  "accessright" : {
+                    "@classid" : "UNKNOWN",
+                    "@classname" : "unspecified",
+                    "@schemeid" : "dnet:access_modes",
+                    "@schemename" : "dnet:access_modes"
+                  },
+                  "collectedfrom" : {
+                    "@id" : "openaire____::5b0a44e9440d46c9597500f1bbfd2643",
+                    "@name" : "PubScholar"
+                  },
+                  "hostedby" : {
+                    "@id" : "issn___print::fe5a04c5a7c0ea1def6d28dc44af1662",
+                    "@name" : "Geo-information Science"
+                  },
+                  "dateofacceptance" : {
+                    "$" : "2025-01-01"
+                  },
+                  "instancetype" : {
+                    "@classid" : "Article",
+                    "@classname" : "Article",
+                    "@schemeid" : "dnet:publication_resource",
+                    "@schemename" : "dnet:publication_resource"
+                  },
+                  "alternateidentifier" : {
+                    "@classid" : "doi",
+                    "@classname" : "Digital Object Identifier",
+                    "@schemeid" : "dnet:pid_types",
+                    "@schemename" : "dnet:pid_types",
+                    "$" : "10.12082/dqxxkx.2025.240639"
+                  },
+                  "refereed" : {
+                    "@classid" : "peerReviewed",
+                    "@classname" : "peerReviewed",
+                    "@schemeid" : "dnet:review_levels",
+                    "@schemename" : "dnet:review_levels"
+                  },
+                  "url" : [ {
+                    "$" : "https://www.dqxxkx.cn/CN/10.12082/dqxxkx.2025.240639"
+                  }, {
+                    "$" : "https://doi.org/10.12082/dqxxkx.2025.240639"
+                  } ],
+                  "webresource" : [ {
+                    "url" : {
+                      "$" : "https://www.dqxxkx.cn/CN/10.12082/dqxxkx.2025.240639"
+                    }
+                  }, {
+                    "url" : {
+                      "$" : "https://doi.org/10.12082/dqxxkx.2025.240639"
+                    }
+                  } ]
+                }
+              }
+            }
+          }
+        }
+      }, {
+        "header" : {
+          "dri:objIdentifier" : {
+            "$" : "735bb412454f::23159d9f8c59b5de56ad90bfd02d240a"
+          },
+          "dri:dateOfCollection" : {
+            "$" : "2026-12-26"
+          },
+          "dri:dateOfTransformation" : {
+            "$" : "2026-12-26"
+          }
+        },
+        "metadata" : {
+          "oaf:entity" : {
+            "@xsi:schemaLocation" : "http://namespace.openaire.eu/oaf https://www.openaire.eu/schema/1.0/oaf-1.0.xsd",
+            "oaf:result" : {
+              "collectedfrom" : {
+                "@id" : "openaire____::5b0a44e9440d46c9597500f1bbfd2643",
+                "@name" : "PubScholar"
+              },
+              "originalId" : [ {
+                "$" : "50|735bb412454f::23159d9f8c59b5de56ad90bfd02d240a"
+              }, {
+                "$" : "pubscholar:ab995030763c4705ef9e32ad1bf04f9a"
+              } ],
+              "measure" : [ {
+                "@class" : "C5",
+                "@id" : "influence",
+                "@score" : "2.1220412E-9"
+              }, {
+                "@class" : "C5",
+                "@id" : "popularity",
+                "@score" : "1.6017899E-9"
+              }, {
+                "@class" : "C5",
+                "@id" : "influence_alt",
+                "@score" : 0
+              }, {
+                "@class" : "C5",
+                "@id" : "citationCount",
+                "@score" : 0
+              }, {
+                "@class" : "C5",
+                "@id" : "popularity_alt",
+                "@score" : "0.0"
+              }, {
+                "@class" : "C5",
+                "@id" : "impulse",
+                "@score" : 0
+              } ],
+              "title" : {
+                "@classid" : "main title",
+                "@classname" : "main title",
+                "@schemeid" : "dnet:dataCite_title",
+                "@schemename" : "dnet:dataCite_title",
+                "$" : "面向入侵检测的元图神经网络构建与分析"
+              },
+              "bestaccessright" : {
+                "@classid" : "UNKNOWN",
+                "@classname" : "unspecified",
+                "@schemeid" : "dnet:access_modes",
+                "@schemename" : "dnet:access_modes"
+              },
+              "creator" : [ {
+                "@rank" : 1,
+                "$" : "王振东"
+              }, {
+                "@rank" : 2,
+                "$" : "徐振宇"
+              }, {
+                "@rank" : 3,
+                "$" : "李大海"
+              }, {
+                "@rank" : 4,
+                "$" : "王俊岭"
+              } ],
+              "dateofacceptance" : {
+                "$" : "2023-01-01"
+              },
+              "description" : {
+                "$" : "网络入侵样本数据特征间存在未知的非欧氏空间图结构关系， 深入挖掘并利用该关系可有效提升网络入侵检测方法的检测效能. 对此， 设计一种元图神经网络（Meta graph neural network， MGNN）， MGNN能够对样本数据特征内部隐藏的图结构关系进行挖掘与利用， 在应对入侵检测问题时优势明显. 首先， 设计元图网络层（Meta graph network layer， MGNL）， 挖掘出样本数据特征内部隐藏的图结构关系， 并利用该关系对样本数据的原始特征进行更新； 然后， 针对MGNN存在的图信息传播过程中父代信息湮灭现象提出反信息湮灭策略， 并设计了注意力损失函数， 简化MGNN中实现注意力机制的运算过程. KDD-NSL、UNSW-NB15、CICDoS2019数据集上的实验表明， 与经典深度学习算法深度神经网络 （Deep neural network， DNN）、卷积神经网络（Convolutional neural network， CNN）、循环神经网络（Recurrent neural network， RNN）、长短期记忆（Long short-term memory， LSTM）和传统机器学习算法支持向量机（Support vector machine， SVM）、决策树（Decision tree， DT）、随机森林（Random forest， RF）、K-最近邻（K-nearest neighbor， KNN）、逻辑回归（Logistic regression， LR）相比， MGNN在准确率、F1值、精确率、召回率评价指标上均具有良好效果."
+              },
+              "subject" : [ {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "深度学习"
+              }, {
+                "@classid" : "FOS",
+                "@classname" : "Fields of Science and Technology classification",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "0202 electrical engineering, electronic engineering, information engineering"
+              }, {
+                "@classid" : "FOS",
+                "@classname" : "Fields of Science and Technology classification",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "02 engineering and technology"
+              }, {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "图结构"
+              }, {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "入侵检测"
+              }, {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "元图神经网络"
+              } ],
+              "language" : {
+                "@classid" : "chi/zho",
+                "@classname" : "Chinese",
+                "@schemeid" : "dnet:languages",
+                "@schemename" : "dnet:languages"
+              },
+              "relevantdate" : {
+                "@classid" : "issued",
+                "@classname" : "issued",
+                "@schemeid" : "dnet:dataCite_date",
+                "@schemename" : "dnet:dataCite_date",
+                "$" : "2023-01-01"
+              },
+              "resulttype" : {
+                "@classid" : "publication",
+                "@classname" : "publication",
+                "@schemeid" : "dnet:result_typologies",
+                "@schemename" : "dnet:result_typologies"
+              },
+              "resourcetype" : {
+                "@classid" : "publication",
+                "@classname" : "publication",
+                "@schemeid" : "dnet:result_typologies",
+                "@schemename" : "dnet:result_typologies"
+              },
+              "isgreen" : {
+                "$" : false
+              },
+              "isindiamondjournal" : {
+                "$" : false
+              },
+              "publiclyfunded" : {
+                "$" : false
+              },
+              "journal" : {
+                "@ep" : 1548,
+                "@issn" : "0254-4156",
+                "@sp" : 1530,
+                "@vol" : 49,
+                "$" : "自动化学报"
+              },
+              "datainfo" : {
+                "inferred" : {
+                  "$" : false
+                },
+                "deletedbyinference" : {
+                  "$" : false
+                },
+                "trust" : {
+                  "$" : "0.900"
+                },
+                "inferenceprovenance" : {
+                  "$" : "null"
+                },
+                "provenanceaction" : {
+                  "@classid" : "sysimport:crosswalk:entityregistry",
+                  "@classname" : "Harvested",
+                  "@schemeid" : "dnet:provenanceActions",
+                  "@schemename" : "dnet:provenanceActions"
+                }
+              },
+              "rels" : null,
+              "children" : {
+                "instance" : {
+                  "accessright" : {
+                    "@classid" : "UNKNOWN",
+                    "@classname" : "unspecified",
+                    "@schemeid" : "dnet:access_modes",
+                    "@schemename" : "dnet:access_modes"
+                  },
+                  "collectedfrom" : {
+                    "@id" : "openaire____::5b0a44e9440d46c9597500f1bbfd2643",
+                    "@name" : "PubScholar"
+                  },
+                  "hostedby" : {
+                    "@id" : "issn___print::502053a831651679d6e00207e683050e",
+                    "@name" : "ACTA AUTOMATICA SINICA"
+                  },
+                  "dateofacceptance" : {
+                    "$" : "2023-01-01"
+                  },
+                  "instancetype" : {
+                    "@classid" : "Article",
+                    "@classname" : "Article",
+                    "@schemeid" : "dnet:publication_resource",
+                    "@schemename" : "dnet:publication_resource"
+                  },
+                  "alternateidentifier" : {
+                    "@classid" : "doi",
+                    "@classname" : "Digital Object Identifier",
+                    "@schemeid" : "dnet:pid_types",
+                    "@schemename" : "dnet:pid_types",
+                    "$" : "10.16383/j.aas.c200819"
+                  },
+                  "refereed" : {
+                    "@classid" : "peerReviewed",
+                    "@classname" : "peerReviewed",
+                    "@schemeid" : "dnet:review_levels",
+                    "@schemename" : "dnet:review_levels"
+                  },
+                  "url" : [ {
+                    "$" : "http://www.aas.net.cn:80/cn/article/doi/10.16383/j.aas.c200819"
+                  }, {
+                    "$" : "https://doi.org/10.16383/j.aas.c200819"
+                  } ],
+                  "webresource" : [ {
+                    "url" : {
+                      "$" : "http://www.aas.net.cn:80/cn/article/doi/10.16383/j.aas.c200819"
+                    }
+                  }, {
+                    "url" : {
+                      "$" : "https://doi.org/10.16383/j.aas.c200819"
+                    }
+                  } ]
+                }
+              }
+            }
+          }
+        }
+      }, {
+        "header" : {
+          "dri:objIdentifier" : {
+            "$" : "735bb412454f::28b47e59a04031d4c1d16de780cc7dbf"
+          },
+          "dri:dateOfCollection" : {
+            "$" : "2026-12-26"
+          },
+          "dri:dateOfTransformation" : {
+            "$" : "2026-12-26"
+          }
+        },
+        "metadata" : {
+          "oaf:entity" : {
+            "@xsi:schemaLocation" : "http://namespace.openaire.eu/oaf https://www.openaire.eu/schema/1.0/oaf-1.0.xsd",
+            "oaf:result" : {
+              "collectedfrom" : {
+                "@id" : "openaire____::5b0a44e9440d46c9597500f1bbfd2643",
+                "@name" : "PubScholar"
+              },
+              "originalId" : [ {
+                "$" : "50|735bb412454f::28b47e59a04031d4c1d16de780cc7dbf"
+              }, {
+                "$" : "pubscholar:c32e9e9ffdf4047b16722e7b5f99fd46"
+              } ],
+              "measure" : [ {
+                "@class" : "C5",
+                "@id" : "influence",
+                "@score" : "2.1220412E-9"
+              }, {
+                "@class" : "C5",
+                "@id" : "popularity",
+                "@score" : "1.8488089E-9"
+              }, {
+                "@class" : "C5",
+                "@id" : "influence_alt",
+                "@score" : 0
+              }, {
+                "@class" : "C5",
+                "@id" : "citationCount",
+                "@score" : 0
+              }, {
+                "@class" : "C5",
+                "@id" : "popularity_alt",
+                "@score" : "0.0"
+              }, {
+                "@class" : "C5",
+                "@id" : "impulse",
+                "@score" : 0
+              } ],
+              "title" : {
+                "@classid" : "main title",
+                "@classname" : "main title",
+                "@schemeid" : "dnet:dataCite_title",
+                "@schemename" : "dnet:dataCite_title",
+                "$" : "HSEGRL：一种分层可自解释的图表示学习模型"
+              },
+              "bestaccessright" : {
+                "@classid" : "UNKNOWN",
+                "@classname" : "unspecified",
+                "@schemeid" : "dnet:access_modes",
+                "@schemename" : "dnet:access_modes"
+              },
+              "creator" : [ {
+                "@rank" : 1,
+                "$" : "李平"
+              }, {
+                "@rank" : 2,
+                "$" : "宋舒寒"
+              }, {
+                "@rank" : 3,
+                "$" : "张园"
+              }, {
+                "@rank" : 4,
+                "$" : "曹华伟"
+              }, {
+                "@rank" : 5,
+                "$" : "叶笑春"
+              }, {
+                "@rank" : 6,
+                "$" : "唐志敏"
+              } ],
+              "dateofacceptance" : {
+                "$" : "2024-01-01"
+              },
+              "description" : {
+                "$" : "近年来，随着图神经网络（graph neural network，GNN）技术在社交、信息、化学、生物等领域的广泛应用，GNN可解释性也受到广泛的关注. 然而，现有的解释方法无法捕获层次化的解释信息，同时，这些层次信息未能被充分利用以提升图分类任务的准确率. 基于这一问题，提出了一种层次化自解释的图表示学习（hierarchical self-explanation graph representation learning，HSEGRL）模型，该模型通过发现图结构中的层次信息进行图分类预测的同时，输出层次化的模型自解释结果. 具体而言，针对图层次信息的发现设计了提取信息的基本单元——解释子，该解释子由提取节点特征的编码器获取层次化解释感知子图的池化层和抽取高阶解释信息的解码器组成. 其中，为了准确提取层次化的解释子图，针对该模型的池化操作进行了解释感知优化设计，该设计通过评估模型的拓扑及特征重要性，层次化地筛选解释子图，实现分层自解释的同时完成图分类任务.HSEGRL是一个功能完备且便于迁移的图表示学习自解释模型，可以层次化综合考虑模型的拓扑信息与节点特征信息. 在模型有效性验证层面，分别在分子、蛋白质和社交数据集上进行大量实验，实验结果表明所提模型在图分类任务中的分类准确率高于已有的先进的GNN自解释模型和GNN模型，并通过可视化分层解释结果的信息证明了该解释方法可信."
+              },
+              "language" : {
+                "@classid" : "chi/zho",
+                "@classname" : "Chinese",
+                "@schemeid" : "dnet:languages",
+                "@schemename" : "dnet:languages"
+              },
+              "relevantdate" : {
+                "@classid" : "issued",
+                "@classname" : "issued",
+                "@schemeid" : "dnet:dataCite_date",
+                "@schemename" : "dnet:dataCite_date",
+                "$" : "2024-01-01"
+              },
+              "resulttype" : {
+                "@classid" : "publication",
+                "@classname" : "publication",
+                "@schemeid" : "dnet:result_typologies",
+                "@schemename" : "dnet:result_typologies"
+              },
+              "resourcetype" : {
+                "@classid" : "publication",
+                "@classname" : "publication",
+                "@schemeid" : "dnet:result_typologies",
+                "@schemename" : "dnet:result_typologies"
+              },
+              "isgreen" : {
+                "$" : false
+              },
+              "isindiamondjournal" : {
+                "$" : false
+              },
+              "publiclyfunded" : {
+                "$" : false
+              },
+              "journal" : {
+                "@ep" : 2007,
+                "@issn" : "1000-1239",
+                "@sp" : 1993,
+                "@vol" : 61,
+                "$" : "计算机研究与发展"
+              },
+              "datainfo" : {
+                "inferred" : {
+                  "$" : false
+                },
+                "deletedbyinference" : {
+                  "$" : false
+                },
+                "trust" : {
+                  "$" : "0.900"
+                },
+                "inferenceprovenance" : {
+                  "$" : "null"
+                },
+                "provenanceaction" : {
+                  "@classid" : "sysimport:crosswalk:entityregistry",
+                  "@classname" : "Harvested",
+                  "@schemeid" : "dnet:provenanceActions",
+                  "@schemename" : "dnet:provenanceActions"
+                }
+              },
+              "rels" : null,
+              "children" : {
+                "instance" : {
+                  "accessright" : {
+                    "@classid" : "UNKNOWN",
+                    "@classname" : "unspecified",
+                    "@schemeid" : "dnet:access_modes",
+                    "@schemename" : "dnet:access_modes"
+                  },
+                  "collectedfrom" : {
+                    "@id" : "openaire____::5b0a44e9440d46c9597500f1bbfd2643",
+                    "@name" : "PubScholar"
+                  },
+                  "hostedby" : {
+                    "@id" : "issn___print::409d9ac153b9ba0cd0b0ba3fbb6642cd",
+                    "@name" : "Journal of Computer Research and Development"
+                  },
+                  "dateofacceptance" : {
+                    "$" : "2024-01-01"
+                  },
+                  "instancetype" : {
+                    "@classid" : "Article",
+                    "@classname" : "Article",
+                    "@schemeid" : "dnet:publication_resource",
+                    "@schemename" : "dnet:publication_resource"
+                  },
+                  "alternateidentifier" : {
+                    "@classid" : "doi",
+                    "@classname" : "Digital Object Identifier",
+                    "@schemeid" : "dnet:pid_types",
+                    "@schemename" : "dnet:pid_types",
+                    "$" : "10.7544/issn1000-1239.202440142"
+                  },
+                  "refereed" : {
+                    "@classid" : "peerReviewed",
+                    "@classname" : "peerReviewed",
+                    "@schemeid" : "dnet:review_levels",
+                    "@schemename" : "dnet:review_levels"
+                  },
+                  "url" : [ {
+                    "$" : "https://crad.ict.ac.cn/cn/article/doi/10.7544/issn1000-1239.202440142"
+                  }, {
+                    "$" : "https://doi.org/10.7544/issn1000-1239.202440142"
+                  } ],
+                  "webresource" : [ {
+                    "url" : {
+                      "$" : "https://crad.ict.ac.cn/cn/article/doi/10.7544/issn1000-1239.202440142"
+                    }
+                  }, {
+                    "url" : {
+                      "$" : "https://doi.org/10.7544/issn1000-1239.202440142"
+                    }
+                  } ]
+                }
+              }
+            }
+          }
+        }
+      }, {
+        "header" : {
+          "dri:objIdentifier" : {
+            "$" : "735bb412454f::38732a770f36c6faaa02e7228cc9ce67"
+          },
+          "dri:dateOfCollection" : {
+            "$" : "2026-12-26"
+          },
+          "dri:dateOfTransformation" : {
+            "$" : "2026-12-26"
+          }
+        },
+        "metadata" : {
+          "oaf:entity" : {
+            "@xsi:schemaLocation" : "http://namespace.openaire.eu/oaf https://www.openaire.eu/schema/1.0/oaf-1.0.xsd",
+            "oaf:result" : {
+              "collectedfrom" : {
+                "@id" : "openaire____::5b0a44e9440d46c9597500f1bbfd2643",
+                "@name" : "PubScholar"
+              },
+              "originalId" : [ {
+                "$" : "50|735bb412454f::38732a770f36c6faaa02e7228cc9ce67"
+              }, {
+                "$" : "pubscholar:d66547d8b9372aaf28e27ee464dc6eb0"
+              } ],
+              "measure" : [ {
+                "@class" : "C5",
+                "@id" : "influence",
+                "@score" : "2.1220412E-9"
+              }, {
+                "@class" : "C5",
+                "@id" : "popularity",
+                "@score" : "1.3912943E-9"
+              }, {
+                "@class" : "C5",
+                "@id" : "influence_alt",
+                "@score" : 0
+              }, {
+                "@class" : "C5",
+                "@id" : "citationCount",
+                "@score" : 0
+              }, {
+                "@class" : "C5",
+                "@id" : "popularity_alt",
+                "@score" : "0.0"
+              }, {
+                "@class" : "C5",
+                "@id" : "impulse",
+                "@score" : 0
+              } ],
+              "title" : {
+                "@classid" : "main title",
+                "@classname" : "main title",
+                "@schemeid" : "dnet:dataCite_title",
+                "@schemename" : "dnet:dataCite_title",
+                "$" : "基于图神经网络的机会网络节点重要度评估方法"
+              },
+              "bestaccessright" : {
+                "@classid" : "UNKNOWN",
+                "@classname" : "unspecified",
+                "@schemeid" : "dnet:access_modes",
+                "@schemename" : "dnet:access_modes"
+              },
+              "creator" : [ {
+                "@rank" : 1,
+                "$" : "刘琳岚"
+              }, {
+                "@rank" : 2,
+                "$" : "谭镇阳"
+              }, {
+                "@rank" : 3,
+                "$" : "舒坚"
+              } ],
+              "dateofacceptance" : {
+                "$" : "2022-01-01"
+              },
+              "description" : {
+                "$" : "机会网络（opportunistic network）是一种利用节点移动的相遇机会实现通信的自组织网络，机会式的通信方式导致其具有时变性与动态性，节点重要度的评估是研究机会网络信息传播的关键.提出一种基于图神经网络的机会网络节点重要度评估方法.将机会网络进行时间切片，对得到的机会网络单元采用聚合图建模，以表征网络信息；采用动态网络嵌入模型提取机会网络单元间的时序变化信息、拓扑结构信息，得到网络的动态属性特征；借助图神经网络（graph neural network，GNN）在图数据处理上的优势，获得网络动态属性特征与节点重要度之间的映射关系，实现节点重要度的评估.在3个真实机会网络数据集MIT，Haggle，Asturias-er上的实验结果表明：相比于时效介数（temporal betweeness，TB）方法、时效度（temporal degree，TD）方法、时效PageRank（temporal PageRank和f-PageRank）方法以及kshell-CN方法，该方法具有更快的消息传播速率和更大的消息覆盖范围，其SIR和NDCG@10指标更优."
+              },
+              "subject" : [ {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "机会网络"
+              }, {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "消息传播速率"
+              }, {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "网络嵌入"
+              }, {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "节点重要度"
+              }, {
+                "@classid" : "FOS",
+                "@classname" : "Fields of Science and Technology classification",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "0202 electrical engineering, electronic engineering, information engineering"
+              }, {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "图神经网络"
+              }, {
+                "@classid" : "FOS",
+                "@classname" : "Fields of Science and Technology classification",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "02 engineering and technology"
+              } ],
+              "language" : {
+                "@classid" : "chi/zho",
+                "@classname" : "Chinese",
+                "@schemeid" : "dnet:languages",
+                "@schemename" : "dnet:languages"
+              },
+              "relevantdate" : {
+                "@classid" : "issued",
+                "@classname" : "issued",
+                "@schemeid" : "dnet:dataCite_date",
+                "@schemename" : "dnet:dataCite_date",
+                "$" : "2022-01-01"
+              },
+              "resulttype" : {
+                "@classid" : "publication",
+                "@classname" : "publication",
+                "@schemeid" : "dnet:result_typologies",
+                "@schemename" : "dnet:result_typologies"
+              },
+              "resourcetype" : {
+                "@classid" : "publication",
+                "@classname" : "publication",
+                "@schemeid" : "dnet:result_typologies",
+                "@schemename" : "dnet:result_typologies"
+              },
+              "isgreen" : {
+                "$" : false
+              },
+              "isindiamondjournal" : {
+                "$" : false
+              },
+              "publiclyfunded" : {
+                "$" : false
+              },
+              "journal" : {
+                "@ep" : 851,
+                "@issn" : "1000-1239",
+                "@sp" : 834,
+                "@vol" : 59,
+                "$" : "计算机研究与发展"
+              },
+              "datainfo" : {
+                "inferred" : {
+                  "$" : false
+                },
+                "deletedbyinference" : {
+                  "$" : false
+                },
+                "trust" : {
+                  "$" : "0.900"
+                },
+                "inferenceprovenance" : {
+                  "$" : "null"
+                },
+                "provenanceaction" : {
+                  "@classid" : "sysimport:crosswalk:entityregistry",
+                  "@classname" : "Harvested",
+                  "@schemeid" : "dnet:provenanceActions",
+                  "@schemename" : "dnet:provenanceActions"
+                }
+              },
+              "rels" : null,
+              "children" : {
+                "instance" : {
+                  "accessright" : {
+                    "@classid" : "UNKNOWN",
+                    "@classname" : "unspecified",
+                    "@schemeid" : "dnet:access_modes",
+                    "@schemename" : "dnet:access_modes"
+                  },
+                  "collectedfrom" : {
+                    "@id" : "openaire____::5b0a44e9440d46c9597500f1bbfd2643",
+                    "@name" : "PubScholar"
+                  },
+                  "hostedby" : {
+                    "@id" : "issn___print::409d9ac153b9ba0cd0b0ba3fbb6642cd",
+                    "@name" : "Journal of Computer Research and Development"
+                  },
+                  "dateofacceptance" : {
+                    "$" : "2022-01-01"
+                  },
+                  "instancetype" : {
+                    "@classid" : "Article",
+                    "@classname" : "Article",
+                    "@schemeid" : "dnet:publication_resource",
+                    "@schemename" : "dnet:publication_resource"
+                  },
+                  "alternateidentifier" : {
+                    "@classid" : "doi",
+                    "@classname" : "Digital Object Identifier",
+                    "@schemeid" : "dnet:pid_types",
+                    "@schemename" : "dnet:pid_types",
+                    "$" : "10.7544/issn1000-1239.20200673"
+                  },
+                  "refereed" : {
+                    "@classid" : "peerReviewed",
+                    "@classname" : "peerReviewed",
+                    "@schemeid" : "dnet:review_levels",
+                    "@schemename" : "dnet:review_levels"
+                  },
+                  "url" : [ {
+                    "$" : "https://doi.org/10.7544/issn1000-1239.20200673"
+                  }, {
+                    "$" : "http://lib.cqvip.com/Qikan/Article/Detail?id=7106866583"
+                  } ],
+                  "webresource" : [ {
+                    "url" : {
+                      "$" : "https://doi.org/10.7544/issn1000-1239.20200673"
+                    }
+                  }, {
+                    "url" : {
+                      "$" : "http://lib.cqvip.com/Qikan/Article/Detail?id=7106866583"
+                    }
+                  } ]
+                }
+              }
+            }
+          }
+        }
+      }, {
+        "header" : {
+          "dri:objIdentifier" : {
+            "$" : "735bb412454f::3ac5ea5c1891b65017e553728e490bbb"
+          },
+          "dri:dateOfCollection" : {
+            "$" : "2026-12-26"
+          },
+          "dri:dateOfTransformation" : {
+            "$" : "2026-12-26"
+          }
+        },
+        "metadata" : {
+          "oaf:entity" : {
+            "@xsi:schemaLocation" : "http://namespace.openaire.eu/oaf https://www.openaire.eu/schema/1.0/oaf-1.0.xsd",
+            "oaf:result" : {
+              "collectedfrom" : {
+                "@id" : "openaire____::5b0a44e9440d46c9597500f1bbfd2643",
+                "@name" : "PubScholar"
+              },
+              "originalId" : [ {
+                "$" : "pubscholar:28041a45c37d6de1c25d6c9eeea2c360"
+              }, {
+                "$" : "50|735bb412454f::3ac5ea5c1891b65017e553728e490bbb"
+              } ],
+              "measure" : [ {
+                "@class" : "C5",
+                "@id" : "influence",
+                "@score" : "2.1220412E-9"
+              }, {
+                "@class" : "C5",
+                "@id" : "popularity",
+                "@score" : "1.8488089E-9"
+              }, {
+                "@class" : "C5",
+                "@id" : "influence_alt",
+                "@score" : 0
+              }, {
+                "@class" : "C5",
+                "@id" : "citationCount",
+                "@score" : 0
+              }, {
+                "@class" : "C5",
+                "@id" : "popularity_alt",
+                "@score" : "0.0"
+              }, {
+                "@class" : "C5",
+                "@id" : "impulse",
+                "@score" : 0
+              } ],
+              "title" : {
+                "@classid" : "main title",
+                "@classname" : "main title",
+                "@schemeid" : "dnet:dataCite_title",
+                "@schemename" : "dnet:dataCite_title",
+                "$" : "融合异构图神经网络的时间卷积知识追踪方法"
+              },
+              "bestaccessright" : {
+                "@classid" : "UNKNOWN",
+                "@classname" : "unspecified",
+                "@schemeid" : "dnet:access_modes",
+                "@schemename" : "dnet:access_modes"
+              },
+              "creator" : [ {
+                "@rank" : 1,
+                "$" : "张文奇"
+              }, {
+                "@rank" : 2,
+                "$" : "王海瑞"
+              }, {
+                "@rank" : 3,
+                "$" : "朱贵富"
+              } ],
+              "dateofacceptance" : {
+                "$" : "2024-01-01"
+              },
+              "description" : {
+                "$" : "知识追踪任务旨在通过建模学生历史学习序列追踪学生认知水平，进而预测学生未来的答题表现.该文提出一个融合异构图神经网络的时间卷积知识追踪模型（Temporal Convolutional Knowledge Tracing Model with Heterogeneous Graph Neural Network，HGTCKT），将知识追踪任务重述为基于异构图神经网络的时序边分类问题.具体来说，首先将学习记录构建成包含3种节点类型（学生，习题和技能），2种边类型（学生-习题和习题-技能）的异构图数据，异构图描述了学生交互记录中实体类型之间的丰富关系，使用异构图神经网络缓解交互稀疏的问题，引入异构互注意力机制捕捉不同类型节点间的交互关系，提取不同类型节点的高阶特征.将学生节点和习题节点表征拼接，构造边（学生-习题）的表征.最后，使用时间卷积网络捕捉学生历史交互序列的时序依赖关系从而进行预测.在2个真实教育数据集进行实验证明，HGTCKT相比当前主流知识追踪方法有更好的预测效果."
+              },
+              "subject" : [ {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "异构图神经网络"
+              }, {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "异构互注意力机制"
+              }, {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "特征拼接"
+              }, {
+                "@classid" : "FOS",
+                "@classname" : "Fields of Science and Technology classification",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "0202 electrical engineering, electronic engineering, information engineering"
+              }, {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "知识追踪"
+              }, {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "时间卷积网络"
+              }, {
+                "@classid" : "FOS",
+                "@classname" : "Fields of Science and Technology classification",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "02 engineering and technology"
+              } ],
+              "language" : {
+                "@classid" : "chi/zho",
+                "@classname" : "Chinese",
+                "@schemeid" : "dnet:languages",
+                "@schemename" : "dnet:languages"
+              },
+              "relevantdate" : {
+                "@classid" : "issued",
+                "@classname" : "issued",
+                "@schemeid" : "dnet:dataCite_date",
+                "@schemename" : "dnet:dataCite_date",
+                "$" : "2024-01-01"
+              },
+              "resulttype" : {
+                "@classid" : "publication",
+                "@classname" : "publication",
+                "@schemeid" : "dnet:result_typologies",
+                "@schemename" : "dnet:result_typologies"
+              },
+              "resourcetype" : {
+                "@classid" : "publication",
+                "@classname" : "publication",
+                "@schemeid" : "dnet:result_typologies",
+                "@schemename" : "dnet:result_typologies"
+              },
+              "isgreen" : {
+                "$" : false
+              },
+              "isindiamondjournal" : {
+                "$" : false
+              },
+              "publiclyfunded" : {
+                "$" : false
+              },
+              "journal" : {
+                "@ep" : 2829,
+                "@issn" : "1000-1220",
+                "@sp" : 2823,
+                "@vol" : 45,
+                "$" : "小型微型计算机系统"
+              },
+              "datainfo" : {
+                "inferred" : {
+                  "$" : false
+                },
+                "deletedbyinference" : {
+                  "$" : false
+                },
+                "trust" : {
+                  "$" : "0.900"
+                },
+                "inferenceprovenance" : {
+                  "$" : "null"
+                },
+                "provenanceaction" : {
+                  "@classid" : "sysimport:crosswalk:entityregistry",
+                  "@classname" : "Harvested",
+                  "@schemeid" : "dnet:provenanceActions",
+                  "@schemename" : "dnet:provenanceActions"
+                }
+              },
+              "rels" : null,
+              "children" : {
+                "instance" : {
+                  "accessright" : {
+                    "@classid" : "UNKNOWN",
+                    "@classname" : "unspecified",
+                    "@schemeid" : "dnet:access_modes",
+                    "@schemename" : "dnet:access_modes"
+                  },
+                  "collectedfrom" : {
+                    "@id" : "openaire____::5b0a44e9440d46c9597500f1bbfd2643",
+                    "@name" : "PubScholar"
+                  },
+                  "hostedby" : {
+                    "@id" : "openaire____::55045bd2a65019fd8e6741a755395c8c",
+                    "@name" : "Unknown Repository"
+                  },
+                  "dateofacceptance" : {
+                    "$" : "2024-01-01"
+                  },
+                  "instancetype" : {
+                    "@classid" : "Article",
+                    "@classname" : "Article",
+                    "@schemeid" : "dnet:publication_resource",
+                    "@schemename" : "dnet:publication_resource"
+                  },
+                  "refereed" : {
+                    "@classid" : "peerReviewed",
+                    "@classname" : "peerReviewed",
+                    "@schemeid" : "dnet:review_levels",
+                    "@schemename" : "dnet:review_levels"
+                  },
+                  "url" : {
+                    "$" : "http://xwxt.sict.ac.cn/CN/Y2024/V45/I12/2823"
+                  },
+                  "webresource" : {
+                    "url" : {
+                      "$" : "http://xwxt.sict.ac.cn/CN/Y2024/V45/I12/2823"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }, {
+        "header" : {
+          "dri:objIdentifier" : {
+            "$" : "735bb412454f::3ca9be7986f89ccc03ca71287d8b9911"
+          },
+          "dri:dateOfCollection" : {
+            "$" : "2026-12-26"
+          },
+          "dri:dateOfTransformation" : {
+            "$" : "2026-12-26"
+          }
+        },
+        "metadata" : {
+          "oaf:entity" : {
+            "@xsi:schemaLocation" : "http://namespace.openaire.eu/oaf https://www.openaire.eu/schema/1.0/oaf-1.0.xsd",
+            "oaf:result" : {
+              "collectedfrom" : {
+                "@id" : "openaire____::5b0a44e9440d46c9597500f1bbfd2643",
+                "@name" : "PubScholar"
+              },
+              "originalId" : [ {
+                "$" : "pubscholar:ab9e8a940b58f5c173eff22ddc9fc848"
+              }, {
+                "$" : "50|735bb412454f::3ca9be7986f89ccc03ca71287d8b9911"
+              } ],
+              "measure" : [ {
+                "@class" : "C5",
+                "@id" : "influence",
+                "@score" : "2.1220412E-9"
+              }, {
+                "@class" : "C5",
+                "@id" : "popularity",
+                "@score" : "1.8488089E-9"
+              }, {
+                "@class" : "C5",
+                "@id" : "influence_alt",
+                "@score" : 0
+              }, {
+                "@class" : "C5",
+                "@id" : "citationCount",
+                "@score" : 0
+              }, {
+                "@class" : "C5",
+                "@id" : "popularity_alt",
+                "@score" : "0.0"
+              }, {
+                "@class" : "C5",
+                "@id" : "impulse",
+                "@score" : 0
+              } ],
+              "title" : {
+                "@classid" : "main title",
+                "@classname" : "main title",
+                "@schemeid" : "dnet:dataCite_title",
+                "@schemename" : "dnet:dataCite_title",
+                "$" : "基于Spearman-GCN-GRU模型的超短期多区域电力负荷预测"
+              },
+              "bestaccessright" : {
+                "@classid" : "OPEN",
+                "@classname" : "Open Access",
+                "@schemeid" : "dnet:access_modes",
+                "@schemename" : "dnet:access_modes"
+              },
+              "creator" : [ {
+                "@rank" : 1,
+                "$" : "吴军英"
+              }, {
+                "@rank" : 2,
+                "$" : "路欣"
+              }, {
+                "@rank" : 3,
+                "$" : "刘宏"
+              }, {
+                "@rank" : 4,
+                "$" : "张彬"
+              }, {
+                "@rank" : 5,
+                "$" : "柴守亮"
+              }, {
+                "@rank" : 6,
+                "$" : "刘蕴春"
+              }, {
+                "@rank" : 7,
+                "$" : "王佳楠"
+              } ],
+              "dateofacceptance" : {
+                "$" : "2024-01-01"
+              },
+              "description" : {
+                "$" : "为提升多区域电力负荷的预测精度，聚焦于多区域电力数据的时空相关性分析，提出了一种基于Spearman-GCN-GRU的超短期多区域电力负荷预测模型。该模型通过Spearman相关系数分析不同区域电力负荷的时空相关性，构建Spearman邻接矩阵并输入图卷积神经网络（graph convolutional network，GCN）和门控循环单元（gated recurrent unit，GRU）提取数据中的空间特征和时序特征，最后由多层感知机（multilayer perceptron，MLP）解码输出预测结果。与基于距离邻接矩阵的模型进行对比，验证了SpearmanGCN-GRU模型的可行性。在模型的预测精度上，与传统统计模型和神经网络模型相比，Spearman-GCNGRU模型在通用的评价指标中均取得最优结果。就均方根误差（root mean square error，RMSE）而言，SpearmanGCN-GRU模型与神经网络模型GRU、GCN和深度神经网络（deep neural network，DNN）相比，RMSE指标分别下降了13.90%、11.66%和8.36%，验证了模型具有更好的预测效果。"
+              },
+              "subject" : [ {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "Spearman相关系数"
+              }, {
+                "@classid" : "FOS",
+                "@classname" : "Fields of Science and Technology classification",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "0202 electrical engineering, electronic engineering, information engineering"
+              }, {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "图卷积神经网络"
+              }, {
+                "@classid" : "FOS",
+                "@classname" : "Fields of Science and Technology classification",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "02 engineering and technology"
+              }, {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "门控循环单元"
+              }, {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "多区域电力负荷预测"
+              }, {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "电力数据时空相关性分析"
+              } ],
+              "language" : {
+                "@classid" : "chi/zho",
+                "@classname" : "Chinese",
+                "@schemeid" : "dnet:languages",
+                "@schemename" : "dnet:languages"
+              },
+              "relevantdate" : {
+                "@classid" : "issued",
+                "@classname" : "issued",
+                "@schemeid" : "dnet:dataCite_date",
+                "@schemename" : "dnet:dataCite_date",
+                "$" : "2024-01-01"
+              },
+              "resulttype" : {
+                "@classid" : "publication",
+                "@classname" : "publication",
+                "@schemeid" : "dnet:result_typologies",
+                "@schemename" : "dnet:result_typologies"
+              },
+              "resourcetype" : {
+                "@classid" : "publication",
+                "@classname" : "publication",
+                "@schemeid" : "dnet:result_typologies",
+                "@schemename" : "dnet:result_typologies"
+              },
+              "isgreen" : {
+                "$" : false
+              },
+              "openaccesscolor" : {
+                "$" : "gold"
+              },
+              "isindiamondjournal" : {
+                "$" : false
+              },
+              "publiclyfunded" : {
+                "$" : false
+              },
+              "journal" : {
+                "@ep" : 140,
+                "@issn" : "1004-9649",
+                "@sp" : 131,
+                "@vol" : 57,
+                "$" : "中国电力"
+              },
+              "datainfo" : {
+                "inferred" : {
+                  "$" : false
+                },
+                "deletedbyinference" : {
+                  "$" : false
+                },
+                "trust" : {
+                  "$" : "0.900"
+                },
+                "inferenceprovenance" : {
+                  "$" : "null"
+                },
+                "provenanceaction" : {
+                  "@classid" : "sysimport:crosswalk:entityregistry",
+                  "@classname" : "Harvested",
+                  "@schemeid" : "dnet:provenanceActions",
+                  "@schemename" : "dnet:provenanceActions"
+                }
+              },
+              "rels" : null,
+              "children" : {
+                "instance" : {
+                  "accessright" : {
+                    "@classid" : "OPEN",
+                    "@classname" : "Open Access",
+                    "@schemeid" : "dnet:access_modes",
+                    "@schemename" : "dnet:access_modes"
+                  },
+                  "collectedfrom" : {
+                    "@id" : "openaire____::5b0a44e9440d46c9597500f1bbfd2643",
+                    "@name" : "PubScholar"
+                  },
+                  "hostedby" : {
+                    "@id" : "doajarticles::ebc7e47a663b182b01cdaab9ba84d0c3",
+                    "@name" : "Zhongguo dianli"
+                  },
+                  "dateofacceptance" : {
+                    "$" : "2024-01-01"
+                  },
+                  "instancetype" : {
+                    "@classid" : "Article",
+                    "@classname" : "Article",
+                    "@schemeid" : "dnet:publication_resource",
+                    "@schemename" : "dnet:publication_resource"
+                  },
+                  "refereed" : {
+                    "@classid" : "peerReviewed",
+                    "@classname" : "peerReviewed",
+                    "@schemeid" : "dnet:review_levels",
+                    "@schemename" : "dnet:review_levels"
+                  },
+                  "url" : {
+                    "$" : "http://lib.cqvip.com/Qikan/Article/Detail?id=7112382585"
+                  },
+                  "webresource" : {
+                    "url" : {
+                      "$" : "http://lib.cqvip.com/Qikan/Article/Detail?id=7112382585"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }, {
+        "header" : {
+          "dri:objIdentifier" : {
+            "$" : "735bb412454f::41453bd26c962d7578e49e954837ad9a"
+          },
+          "dri:dateOfCollection" : {
+            "$" : "2026-12-26"
+          },
+          "dri:dateOfTransformation" : {
+            "$" : "2026-12-26"
+          }
+        },
+        "metadata" : {
+          "oaf:entity" : {
+            "@xsi:schemaLocation" : "http://namespace.openaire.eu/oaf https://www.openaire.eu/schema/1.0/oaf-1.0.xsd",
+            "oaf:result" : {
+              "collectedfrom" : {
+                "@id" : "openaire____::5b0a44e9440d46c9597500f1bbfd2643",
+                "@name" : "PubScholar"
+              },
+              "originalId" : [ {
+                "$" : "50|735bb412454f::41453bd26c962d7578e49e954837ad9a"
+              }, {
+                "$" : "pubscholar:39f7e0d4ccee5d3ef3988e1d68ff259c"
+              } ],
+              "measure" : [ {
+                "@class" : "C5",
+                "@id" : "influence",
+                "@score" : "2.1220412E-9"
+              }, {
+                "@class" : "C5",
+                "@id" : "popularity",
+                "@score" : "2.1386883E-9"
+              }, {
+                "@class" : "C5",
+                "@id" : "influence_alt",
+                "@score" : 0
+              }, {
+                "@class" : "C5",
+                "@id" : "citationCount",
+                "@score" : 0
+              }, {
+                "@class" : "C5",
+                "@id" : "popularity_alt",
+                "@score" : "0.0"
+              }, {
+                "@class" : "C5",
+                "@id" : "impulse",
+                "@score" : 0
+              } ],
+              "title" : {
+                "@classid" : "main title",
+                "@classname" : "main title",
+                "@schemeid" : "dnet:dataCite_title",
+                "@schemename" : "dnet:dataCite_title",
+                "$" : "人工智能在气象预报中的突破性进展与科学价值"
+              },
+              "bestaccessright" : {
+                "@classid" : "UNKNOWN",
+                "@classname" : "unspecified",
+                "@schemeid" : "dnet:access_modes",
+                "@schemename" : "dnet:access_modes"
+              },
+              "creator" : [ {
+                "@rank" : 1,
+                "$" : "毕馨元"
+              }, {
+                "@rank" : 2,
+                "$" : "代刊"
+              } ],
+              "dateofacceptance" : {
+                "$" : "2025-01-01"
+              },
+              "description" : {
+                "$" : "The field of weather forecasting is undergoing a profound paradigm shift, driven by rapid advancements in artificial intelligence (AI) that challenge the dominance of traditional numerical weather prediction (NWP). This review provides a comprehensive synthesis of the breakthrough progress of data-driven weather forecasting in meteorology, critically examining its technical foundations, scientific implications, and future potential. The motivation for this transformation stems from the escalating societal demand for more accurate, timely, and computationally efficient forecasts to mitigate the impacts of severe weather extremes, a need amplified by a changing global climate. While NWP models rely on the explicit numerical integration of atmospheric governing equations, data-driven AI models learn the complex, non-linear dynamics of atmospheric evolution directly from vast repositories of historical reanalysis and observational data. This fundamental change in methodology has yielded orders-of-magnitude improvements in computational speed, enabling rapid-update cycles, high-resolution outputs, and large-ensemble generation at a fraction of the traditional cost.Significant achievements have been documented across all forecast timescales. In the nowcasting (0–2 h) and short-range (2–24 h) domains, deep learning architectures have delivered unprecedented performance gains. Models such as Google’s MetNet series and the CMA-Tsinghua \"Fenglei\" (NowcastNet) have established new benchmarks. MetNet-3 provides precipitation forecasts at 1 km spatial resolution with 2-minute temporal updates for up to 24 h. Concurrently, Fenglei, the first operational deep-learning nowcasting model at National Meteorological Center, extends the skillful prediction of extreme precipitation from the conventional 1–2 h limit to 3 hours by uniquely embedding physical constraints within a multi-scale generative framework. These models substantially outperform traditional extrapolation and NWP-based systems in capturing the genesis, evolution, and decay of rapidly developing severe weather events.For medium-range (3–15 d) global forecasting, a cohort of landmark AI models—including Huawei’s Pangu-Weather, Google DeepMind’s GraphCast, Shanghai AI Lab’s FengWu, and the CMA-Tsinghua \"Fengqing\"—has demonstrated the capacity to match or exceed the skill of the world’s leading NWP systems, such as the ECMWF Integrated Forecasting System (IFS). Pangu-Weather and GraphCast, for instance, deliver 10-day global forecasts in minutes, with superior accuracy in key metrics like RMSE and ACC for critical variables and demonstrating remarkable skill in tropical cyclone track prediction. The operational deployment of ECMWF’s AIFS and CMA’s Fengqing signals the formal entry of AI into the global operational forecasting landscape.This technological leap forwards raises pivotal scientific questions. A central challenge is the optimal integration of physical principles with data-driven architectures. Promising pathways include the design of physics-informed network structures, the incorporation of physical conservation laws (e.g., energy conservation) into loss functions to enhance long-term stability, and the development of hybrid models that couple neural networks with traditional physics cores. The inherent \"black box\" nature of deep learning also necessitates advances in interpretability, for which model designs like GraphCast’s graph neural network and the analysis of attention mechanisms in Transformers offer promising avenues. Furthermore, while AI models excel at predicting certain extreme phenomena, accurately forecasting their intensity and lifecycle, especially under non-stationary climate conditions, remains a formidable challenge. Concurrently, AI-based generative and diffusion models are revolutionizing uncertainty quantification, offering computationally inexpensive, high-skill probabilistic ensembles that challenge traditional methods, although their physical consistency requires rigorous verification.The scientific value of these breakthroughs extends far beyond improved forecast skill. AI models serve as new instruments for atmospheric science, capable of revealing previously obscured statistical-physical relationships, enabling novel counterfactual experiments for climate attribution studies, and facilitating an integrated Earth system science approach by breaking down disciplinary barriers. The demanding nature of weather prediction, with its complex, multi-scale, and physically constrained dynamics, simultaneously acts as a powerful catalyst for fundamental AI research. To fully realize this potential, future efforts must focus on establishing a robust theoretical foundation for physics-AI integration, developing comprehensive methods for uncertainty quantification, and fostering a new generation of interdisciplinary talent. This convergence of AI and atmospheric science is poised not only to revolutionize weather and climate prediction but also to advance the fundamental understanding of the Earth system, thereby strengthening global resilience to environmental hazards."
+              },
+              "subject" : [ {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "中短期预报"
+              }, {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "短临预报"
+              }, {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "人工智能"
+              } ],
+              "language" : {
+                "@classid" : "chi/zho",
+                "@classname" : "Chinese",
+                "@schemeid" : "dnet:languages",
+                "@schemename" : "dnet:languages"
+              },
+              "relevantdate" : {
+                "@classid" : "issued",
+                "@classname" : "issued",
+                "@schemeid" : "dnet:dataCite_date",
+                "@schemename" : "dnet:dataCite_date",
+                "$" : "2025-01-01"
+              },
+              "resulttype" : {
+                "@classid" : "publication",
+                "@classname" : "publication",
+                "@schemeid" : "dnet:result_typologies",
+                "@schemename" : "dnet:result_typologies"
+              },
+              "resourcetype" : {
+                "@classid" : "publication",
+                "@classname" : "publication",
+                "@schemeid" : "dnet:result_typologies",
+                "@schemename" : "dnet:result_typologies"
+              },
+              "isgreen" : {
+                "$" : false
+              },
+              "isindiamondjournal" : {
+                "$" : false
+              },
+              "publiclyfunded" : {
+                "$" : false
+              },
+              "journal" : {
+                "@ep" : 4645,
+                "@issn" : "0023-074X",
+                "@sp" : 4638,
+                "@vol" : 70,
+                "$" : "科学通报"
+              },
+              "datainfo" : {
+                "inferred" : {
+                  "$" : false
+                },
+                "deletedbyinference" : {
+                  "$" : false
+                },
+                "trust" : {
+                  "$" : "0.900"
+                },
+                "inferenceprovenance" : {
+                  "$" : "null"
+                },
+                "provenanceaction" : {
+                  "@classid" : "sysimport:crosswalk:entityregistry",
+                  "@classname" : "Harvested",
+                  "@schemeid" : "dnet:provenanceActions",
+                  "@schemename" : "dnet:provenanceActions"
+                }
+              },
+              "rels" : null,
+              "children" : {
+                "instance" : {
+                  "accessright" : {
+                    "@classid" : "UNKNOWN",
+                    "@classname" : "unspecified",
+                    "@schemeid" : "dnet:access_modes",
+                    "@schemename" : "dnet:access_modes"
+                  },
+                  "collectedfrom" : {
+                    "@id" : "openaire____::5b0a44e9440d46c9597500f1bbfd2643",
+                    "@name" : "PubScholar"
+                  },
+                  "hostedby" : {
+                    "@id" : "issn___print::269012db413b222bfc63a0f0fca5beac",
+                    "@name" : "Chinese Science Bulletin (Chinese Version)"
+                  },
+                  "dateofacceptance" : {
+                    "$" : "2025-01-01"
+                  },
+                  "instancetype" : {
+                    "@classid" : "Article",
+                    "@classname" : "Article",
+                    "@schemeid" : "dnet:publication_resource",
+                    "@schemename" : "dnet:publication_resource"
+                  },
+                  "alternateidentifier" : {
+                    "@classid" : "doi",
+                    "@classname" : "Digital Object Identifier",
+                    "@schemeid" : "dnet:pid_types",
+                    "@schemename" : "dnet:pid_types",
+                    "$" : "10.1360/tb-2025-0128"
+                  },
+                  "refereed" : {
+                    "@classid" : "peerReviewed",
+                    "@classname" : "peerReviewed",
+                    "@schemeid" : "dnet:review_levels",
+                    "@schemename" : "dnet:review_levels"
+                  },
+                  "url" : [ {
+                    "$" : "https://www.sciengine.com/doi/10.1360/TB-2025-0128"
+                  }, {
+                    "$" : "https://doi.org/10.1360/TB-2025-0128"
+                  } ],
+                  "webresource" : [ {
+                    "url" : {
+                      "$" : "https://www.sciengine.com/doi/10.1360/TB-2025-0128"
+                    }
+                  }, {
+                    "url" : {
+                      "$" : "https://doi.org/10.1360/TB-2025-0128"
+                    }
+                  } ]
+                }
+              }
+            }
+          }
+        }
+      }, {
+        "header" : {
+          "dri:objIdentifier" : {
+            "$" : "735bb412454f::501cbd237d03f3f2d98c96db1b52bd53"
+          },
+          "dri:dateOfCollection" : {
+            "$" : "2026-12-26"
+          },
+          "dri:dateOfTransformation" : {
+            "$" : "2026-12-26"
+          }
+        },
+        "metadata" : {
+          "oaf:entity" : {
+            "@xsi:schemaLocation" : "http://namespace.openaire.eu/oaf https://www.openaire.eu/schema/1.0/oaf-1.0.xsd",
+            "oaf:result" : {
+              "collectedfrom" : {
+                "@id" : "openaire____::5b0a44e9440d46c9597500f1bbfd2643",
+                "@name" : "PubScholar"
+              },
+              "originalId" : [ {
+                "$" : "pubscholar:000b1ab5f4064c8c0010e99cd4ac02dc"
+              }, {
+                "$" : "50|735bb412454f::501cbd237d03f3f2d98c96db1b52bd53"
+              } ],
+              "measure" : [ {
+                "@class" : "C5",
+                "@id" : "influence",
+                "@score" : "2.1220412E-9"
+              }, {
+                "@class" : "C5",
+                "@id" : "popularity",
+                "@score" : "1.8488089E-9"
+              }, {
+                "@class" : "C5",
+                "@id" : "influence_alt",
+                "@score" : 0
+              }, {
+                "@class" : "C5",
+                "@id" : "citationCount",
+                "@score" : 0
+              }, {
+                "@class" : "C5",
+                "@id" : "popularity_alt",
+                "@score" : "0.0"
+              }, {
+                "@class" : "C5",
+                "@id" : "impulse",
+                "@score" : 0
+              } ],
+              "title" : {
+                "@classid" : "main title",
+                "@classname" : "main title",
+                "@schemeid" : "dnet:dataCite_title",
+                "@schemename" : "dnet:dataCite_title",
+                "$" : "基于自适应组合滤波器的谱图神经网络"
+              },
+              "bestaccessright" : {
+                "@classid" : "UNKNOWN",
+                "@classname" : "unspecified",
+                "@schemeid" : "dnet:access_modes",
+                "@schemename" : "dnet:access_modes"
+              },
+              "creator" : [ {
+                "@rank" : 1,
+                "$" : "李伟诺"
+              }, {
+                "@rank" : 2,
+                "$" : "黄梅香"
+              }, {
+                "@rank" : 3,
+                "$" : "卢福良"
+              }, {
+                "@rank" : 4,
+                "$" : "屠良平"
+              } ],
+              "dateofacceptance" : {
+                "$" : "2024-01-01"
+              },
+              "description" : {
+                "$" : "谱图神经网络（Spectral Graph Neural Networks，SGNNs）在处理同配图数据时性能较优.然而，现有的SGNNs大多基于拉普拉斯矩阵的多项式近似设计滤波器，难以有效捕获图谱信号中的高频部分，进而限制其在异配图数据上的应用.此外，基于拉普拉斯矩阵设计的滤波器仅反映图拓扑的全局结构特征，无法灵活适应图数据中复杂的局部模式.为此，文中提出基于自适应组合滤波器的谱图神经网络（Spectral Graph Neural Network Based on Adaptive Combination Filters，ACGNN），从非多项式基的角度出发，组合图拉普拉斯矩阵的特征向量和特征值，设计根据节点邻域模式进行划分的组合滤波器，有效捕捉和学习不同节点的邻域结构模式.同时，在滤波器函数中加入与节点特征相关的参数矩阵，使滤波器能根据节点特征自适应调整权重.在5个同配图数据集和3个异配图数据集上的实验表明ACGNN的有效性和优越性."
+              },
+              "subject" : [ {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "异配图"
+              }, {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "谱图神经网络"
+              }, {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "节点分类"
+              }, {
+                "@classid" : "FOS",
+                "@classname" : "Fields of Science and Technology classification",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "0202 electrical engineering, electronic engineering, information engineering"
+              }, {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "组合滤波器"
+              }, {
+                "@classid" : "FOS",
+                "@classname" : "Fields of Science and Technology classification",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "02 engineering and technology"
+              } ],
+              "language" : {
+                "@classid" : "chi/zho",
+                "@classname" : "Chinese",
+                "@schemeid" : "dnet:languages",
+                "@schemename" : "dnet:languages"
+              },
+              "relevantdate" : {
+                "@classid" : "issued",
+                "@classname" : "issued",
+                "@schemeid" : "dnet:dataCite_date",
+                "@schemename" : "dnet:dataCite_date",
+                "$" : "2024-01-01"
+              },
+              "resulttype" : {
+                "@classid" : "publication",
+                "@classname" : "publication",
+                "@schemeid" : "dnet:result_typologies",
+                "@schemename" : "dnet:result_typologies"
+              },
+              "resourcetype" : {
+                "@classid" : "publication",
+                "@classname" : "publication",
+                "@schemeid" : "dnet:result_typologies",
+                "@schemename" : "dnet:result_typologies"
+              },
+              "isgreen" : {
+                "$" : false
+              },
+              "isindiamondjournal" : {
+                "$" : false
+              },
+              "publiclyfunded" : {
+                "$" : false
+              },
+              "journal" : {
+                "@ep" : 1082,
+                "@issn" : "1003-6059",
+                "@sp" : 1069,
+                "@vol" : 37,
+                "$" : "模式识别与人工智能"
+              },
+              "datainfo" : {
+                "inferred" : {
+                  "$" : false
+                },
+                "deletedbyinference" : {
+                  "$" : false
+                },
+                "trust" : {
+                  "$" : "0.900"
+                },
+                "inferenceprovenance" : {
+                  "$" : "null"
+                },
+                "provenanceaction" : {
+                  "@classid" : "sysimport:crosswalk:entityregistry",
+                  "@classname" : "Harvested",
+                  "@schemeid" : "dnet:provenanceActions",
+                  "@schemename" : "dnet:provenanceActions"
+                }
+              },
+              "rels" : null,
+              "children" : {
+                "instance" : {
+                  "accessright" : {
+                    "@classid" : "UNKNOWN",
+                    "@classname" : "unspecified",
+                    "@schemeid" : "dnet:access_modes",
+                    "@schemename" : "dnet:access_modes"
+                  },
+                  "collectedfrom" : {
+                    "@id" : "openaire____::5b0a44e9440d46c9597500f1bbfd2643",
+                    "@name" : "PubScholar"
+                  },
+                  "hostedby" : {
+                    "@id" : "issn___print::0fd56ce38d15bc50b248870f2b79f1ad",
+                    "@name" : "Pattern Recognition and Artificial Intelligence"
+                  },
+                  "dateofacceptance" : {
+                    "$" : "2024-01-01"
+                  },
+                  "instancetype" : {
+                    "@classid" : "Article",
+                    "@classname" : "Article",
+                    "@schemeid" : "dnet:publication_resource",
+                    "@schemename" : "dnet:publication_resource"
+                  },
+                  "alternateidentifier" : {
+                    "@classid" : "doi",
+                    "@classname" : "Digital Object Identifier",
+                    "@schemeid" : "dnet:pid_types",
+                    "@schemename" : "dnet:pid_types",
+                    "$" : "10.16451/j.cnki.issn1003-6059.202412003"
+                  },
+                  "refereed" : {
+                    "@classid" : "peerReviewed",
+                    "@classname" : "peerReviewed",
+                    "@schemeid" : "dnet:review_levels",
+                    "@schemename" : "dnet:review_levels"
+                  },
+                  "url" : [ {
+                    "$" : "http://lib.cqvip.com/Qikan/Article/Detail?id=7200082441"
+                  }, {
+                    "$" : "https://doi.org/10.16451/j.cnki.issn1003-6059.202412003"
+                  } ],
+                  "webresource" : [ {
+                    "url" : {
+                      "$" : "http://lib.cqvip.com/Qikan/Article/Detail?id=7200082441"
+                    }
+                  }, {
+                    "url" : {
+                      "$" : "https://doi.org/10.16451/j.cnki.issn1003-6059.202412003"
+                    }
+                  } ]
+                }
+              }
+            }
+          }
+        }
+      }, {
+        "header" : {
+          "dri:objIdentifier" : {
+            "$" : "735bb412454f::5496d30b3bddfb798a08ce9b1d6e7758"
+          },
+          "dri:dateOfCollection" : {
+            "$" : "2026-12-26"
+          },
+          "dri:dateOfTransformation" : {
+            "$" : "2026-12-26"
+          }
+        },
+        "metadata" : {
+          "oaf:entity" : {
+            "@xsi:schemaLocation" : "http://namespace.openaire.eu/oaf https://www.openaire.eu/schema/1.0/oaf-1.0.xsd",
+            "oaf:result" : {
+              "collectedfrom" : {
+                "@id" : "openaire____::5b0a44e9440d46c9597500f1bbfd2643",
+                "@name" : "PubScholar"
+              },
+              "originalId" : [ {
+                "$" : "50|735bb412454f::5496d30b3bddfb798a08ce9b1d6e7758"
+              }, {
+                "$" : "pubscholar:7822630b06b273af30854d1ddeb6fbd2"
+              } ],
+              "measure" : [ {
+                "@class" : "C5",
+                "@id" : "influence",
+                "@score" : "2.1220412E-9"
+              }, {
+                "@class" : "C5",
+                "@id" : "popularity",
+                "@score" : "2.1386883E-9"
+              }, {
+                "@class" : "C5",
+                "@id" : "influence_alt",
+                "@score" : 0
+              }, {
+                "@class" : "C5",
+                "@id" : "citationCount",
+                "@score" : 0
+              }, {
+                "@class" : "C5",
+                "@id" : "popularity_alt",
+                "@score" : "0.0"
+              }, {
+                "@class" : "C5",
+                "@id" : "impulse",
+                "@score" : 0
+              } ],
+              "title" : {
+                "@classid" : "main title",
+                "@classname" : "main title",
+                "@schemeid" : "dnet:dataCite_title",
+                "@schemename" : "dnet:dataCite_title",
+                "$" : "基于解耦标签传播和多节点混合正则的图神经网络分类器"
+              },
+              "bestaccessright" : {
+                "@classid" : "UNKNOWN",
+                "@classname" : "unspecified",
+                "@schemeid" : "dnet:access_modes",
+                "@schemename" : "dnet:access_modes"
+              },
+              "creator" : [ {
+                "@rank" : 1,
+                "$" : "贺文武"
+              }, {
+                "@rank" : 2,
+                "$" : "刘小雨"
+              }, {
+                "@rank" : 3,
+                "$" : "毛国君"
+              } ],
+              "dateofacceptance" : {
+                "$" : "2025-01-01"
+              },
+              "description" : {
+                "$" : "图神经教师网络指导下的多层感知器在一定程度上平衡图数据相关任务中的推理性能与推理效率，但多层感知分类器独立看待图节点，难以显式捕获目标节点的邻域信息，推理性能受限.为此，文中提出基于解耦标签传播和多节点混合正则的图神经网分类器（Graph Neural Network Classifier Based on Decoupled Label Propagation and Multi-node Mixup Regularization，DLPMMR），基于知识蒸馏框架训练多层感知分类器，保证高推理效率下的基础推理性能.在训练阶段，基于朴素无超参数的二次组合策略实现多节点混合，增强节点多样性，并据此构建混合正则项，显式调控多层感知分类器的复杂性，提升其泛化性与鲁棒性.在推理阶段，引入标签传播，为多层感知分类器的推理纳入其所缺失的目标节点邻域信息，并解耦目标节点与邻域节点，有效控制邻居节点信息对目标节点分类决策的影响程度，进一步提升多层感知分类器的推理精度.在5个图节点分类基准数据集上的实验表明，DLPMMR自然鲁棒、性能较优."
+              },
+              "subject" : [ {
+                "@classid" : "FOS",
+                "@classname" : "Fields of Science and Technology classification",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "0202 electrical engineering, electronic engineering, information engineering"
+              }, {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "图神经网络"
+              }, {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "标签传播"
+              }, {
+                "@classid" : "FOS",
+                "@classname" : "Fields of Science and Technology classification",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "02 engineering and technology"
+              }, {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "多层感知分类器"
+              }, {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "数据增强"
+              }, {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "知识蒸馏"
+              } ],
+              "language" : {
+                "@classid" : "chi/zho",
+                "@classname" : "Chinese",
+                "@schemeid" : "dnet:languages",
+                "@schemename" : "dnet:languages"
+              },
+              "relevantdate" : {
+                "@classid" : "issued",
+                "@classname" : "issued",
+                "@schemeid" : "dnet:dataCite_date",
+                "@schemename" : "dnet:dataCite_date",
+                "$" : "2025-01-01"
+              },
+              "resulttype" : {
+                "@classid" : "publication",
+                "@classname" : "publication",
+                "@schemeid" : "dnet:result_typologies",
+                "@schemename" : "dnet:result_typologies"
+              },
+              "resourcetype" : {
+                "@classid" : "publication",
+                "@classname" : "publication",
+                "@schemeid" : "dnet:result_typologies",
+                "@schemename" : "dnet:result_typologies"
+              },
+              "isgreen" : {
+                "$" : false
+              },
+              "isindiamondjournal" : {
+                "$" : false
+              },
+              "publiclyfunded" : {
+                "$" : false
+              },
+              "journal" : {
+                "@ep" : 483,
+                "@issn" : "1003-6059",
+                "@sp" : 472,
+                "@vol" : 38,
+                "$" : "模式识别与人工智能"
+              },
+              "datainfo" : {
+                "inferred" : {
+                  "$" : false
+                },
+                "deletedbyinference" : {
+                  "$" : false
+                },
+                "trust" : {
+                  "$" : "0.900"
+                },
+                "inferenceprovenance" : {
+                  "$" : "null"
+                },
+                "provenanceaction" : {
+                  "@classid" : "sysimport:crosswalk:entityregistry",
+                  "@classname" : "Harvested",
+                  "@schemeid" : "dnet:provenanceActions",
+                  "@schemename" : "dnet:provenanceActions"
+                }
+              },
+              "rels" : null,
+              "children" : {
+                "instance" : {
+                  "accessright" : {
+                    "@classid" : "UNKNOWN",
+                    "@classname" : "unspecified",
+                    "@schemeid" : "dnet:access_modes",
+                    "@schemename" : "dnet:access_modes"
+                  },
+                  "collectedfrom" : {
+                    "@id" : "openaire____::5b0a44e9440d46c9597500f1bbfd2643",
+                    "@name" : "PubScholar"
+                  },
+                  "hostedby" : {
+                    "@id" : "issn___print::0fd56ce38d15bc50b248870f2b79f1ad",
+                    "@name" : "Pattern Recognition and Artificial Intelligence"
+                  },
+                  "dateofacceptance" : {
+                    "$" : "2025-01-01"
+                  },
+                  "instancetype" : {
+                    "@classid" : "Article",
+                    "@classname" : "Article",
+                    "@schemeid" : "dnet:publication_resource",
+                    "@schemename" : "dnet:publication_resource"
+                  },
+                  "alternateidentifier" : {
+                    "@classid" : "doi",
+                    "@classname" : "Digital Object Identifier",
+                    "@schemeid" : "dnet:pid_types",
+                    "@schemename" : "dnet:pid_types",
+                    "$" : "10.16451/j.cnki.issn1003-6059.202505007"
+                  },
+                  "refereed" : {
+                    "@classid" : "peerReviewed",
+                    "@classname" : "peerReviewed",
+                    "@schemeid" : "dnet:review_levels",
+                    "@schemename" : "dnet:review_levels"
+                  },
+                  "url" : [ {
+                    "$" : "http://lib.cqvip.com/Qikan/Article/Detail?id=7201313580"
+                  }, {
+                    "$" : "https://doi.org/10.16451/j.cnki.issn1003-6059.202505007"
+                  } ],
+                  "webresource" : [ {
+                    "url" : {
+                      "$" : "http://lib.cqvip.com/Qikan/Article/Detail?id=7201313580"
+                    }
+                  }, {
+                    "url" : {
+                      "$" : "https://doi.org/10.16451/j.cnki.issn1003-6059.202505007"
+                    }
+                  } ]
+                }
+              }
+            }
+          }
+        }
+      }, {
+        "header" : {
+          "dri:objIdentifier" : {
+            "$" : "735bb412454f::66d952eb778a8abb3fcc5545191094d6"
+          },
+          "dri:dateOfCollection" : {
+            "$" : "2026-12-26"
+          },
+          "dri:dateOfTransformation" : {
+            "$" : "2026-12-26"
+          }
+        },
+        "metadata" : {
+          "oaf:entity" : {
+            "@xsi:schemaLocation" : "http://namespace.openaire.eu/oaf https://www.openaire.eu/schema/1.0/oaf-1.0.xsd",
+            "oaf:result" : {
+              "collectedfrom" : {
+                "@id" : "openaire____::5b0a44e9440d46c9597500f1bbfd2643",
+                "@name" : "PubScholar"
+              },
+              "originalId" : [ {
+                "$" : "50|735bb412454f::66d952eb778a8abb3fcc5545191094d6"
+              }, {
+                "$" : "pubscholar:d1913776a0d62f42fe15661670cd5408"
+              } ],
+              "measure" : [ {
+                "@class" : "C5",
+                "@id" : "influence",
+                "@score" : "2.1220412E-9"
+              }, {
+                "@class" : "C5",
+                "@id" : "popularity",
+                "@score" : "2.1386883E-9"
+              }, {
+                "@class" : "C5",
+                "@id" : "influence_alt",
+                "@score" : 0
+              }, {
+                "@class" : "C5",
+                "@id" : "citationCount",
+                "@score" : 0
+              }, {
+                "@class" : "C5",
+                "@id" : "popularity_alt",
+                "@score" : "0.0"
+              }, {
+                "@class" : "C5",
+                "@id" : "impulse",
+                "@score" : 0
+              } ],
+              "title" : {
+                "@classid" : "main title",
+                "@classname" : "main title",
+                "@schemeid" : "dnet:dataCite_title",
+                "@schemename" : "dnet:dataCite_title",
+                "$" : "基于文本语义增强图神经网络的计算机自适应测试方法"
+              },
+              "bestaccessright" : {
+                "@classid" : "UNKNOWN",
+                "@classname" : "unspecified",
+                "@schemeid" : "dnet:access_modes",
+                "@schemename" : "dnet:access_modes"
+              },
+              "creator" : [ {
+                "@rank" : 1,
+                "$" : "蒲青松"
+              }, {
+                "@rank" : 2,
+                "$" : "李艳丽"
+              }, {
+                "@rank" : 3,
+                "$" : "杜亚军"
+              }, {
+                "@rank" : 4,
+                "$" : "李显勇"
+              }, {
+                "@rank" : 5,
+                "$" : "陈晓亮"
+              }, {
+                "@rank" : 6,
+                "$" : "刘佳"
+              } ],
+              "dateofacceptance" : {
+                "$" : "2025-01-01"
+              },
+              "description" : {
+                "$" : "计算机自适应测试（Computerized Adaptive Testing，CAT）主要通过动态选题实现高效测评，但现有方法在题目语义建模和能力估计上准确性不高.为此，文中提出基于文本语义增强图神经网络的计算机自适应测试方法（Text-Semantic Enhanced Graph Neural Network Based CAT Approach，TECAT）.该方法利用预训练语言模型提取题目与概念的上下文语义表示，并在题目-概念图和概念先序图中引入图注意力网络，刻画题目与题目、题目与概念之间的多层依赖关系.应用基于加性注意力和SiLU激活函数的门控融合方法，自适应整合语义与结构信息，在保持结构感知的同时增强语义判别性，获得更具表达力的节点表示.在此基础上，将CAT建模为多目标强化学习任务，联合优化题目质量、多样性与新颖性，设计基于能力估计误差变化的质量奖励函数，直接反映题目对能力诊断的贡献.在Eedi、Junyi真实数据集上的实验表明，TECAT的能力估计准确性和概念表征质量方面均较优."
+              },
+              "subject" : [ {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "计算机自适应测试(CAT)"
+              }, {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "文本语义表示"
+              }, {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "多目标强化学习"
+              }, {
+                "@classid" : "FOS",
+                "@classname" : "Fields of Science and Technology classification",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "0202 electrical engineering, electronic engineering, information engineering"
+              }, {
+                "@classid" : "FOS",
+                "@classname" : "Fields of Science and Technology classification",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "02 engineering and technology"
+              }, {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "图注意力网络"
+              } ],
+              "language" : {
+                "@classid" : "chi/zho",
+                "@classname" : "Chinese",
+                "@schemeid" : "dnet:languages",
+                "@schemename" : "dnet:languages"
+              },
+              "relevantdate" : {
+                "@classid" : "issued",
+                "@classname" : "issued",
+                "@schemeid" : "dnet:dataCite_date",
+                "@schemename" : "dnet:dataCite_date",
+                "$" : "2025-01-01"
+              },
+              "resulttype" : {
+                "@classid" : "publication",
+                "@classname" : "publication",
+                "@schemeid" : "dnet:result_typologies",
+                "@schemename" : "dnet:result_typologies"
+              },
+              "resourcetype" : {
+                "@classid" : "publication",
+                "@classname" : "publication",
+                "@schemeid" : "dnet:result_typologies",
+                "@schemename" : "dnet:result_typologies"
+              },
+              "isgreen" : {
+                "$" : false
+              },
+              "isindiamondjournal" : {
+                "$" : false
+              },
+              "publiclyfunded" : {
+                "$" : false
+              },
+              "journal" : {
+                "@ep" : 850,
+                "@issn" : "1003-6059",
+                "@sp" : 837,
+                "@vol" : 38,
+                "$" : "模式识别与人工智能"
+              },
+              "datainfo" : {
+                "inferred" : {
+                  "$" : false
+                },
+                "deletedbyinference" : {
+                  "$" : false
+                },
+                "trust" : {
+                  "$" : "0.900"
+                },
+                "inferenceprovenance" : {
+                  "$" : "null"
+                },
+                "provenanceaction" : {
+                  "@classid" : "sysimport:crosswalk:entityregistry",
+                  "@classname" : "Harvested",
+                  "@schemeid" : "dnet:provenanceActions",
+                  "@schemename" : "dnet:provenanceActions"
+                }
+              },
+              "rels" : null,
+              "children" : {
+                "instance" : {
+                  "accessright" : {
+                    "@classid" : "UNKNOWN",
+                    "@classname" : "unspecified",
+                    "@schemeid" : "dnet:access_modes",
+                    "@schemename" : "dnet:access_modes"
+                  },
+                  "collectedfrom" : {
+                    "@id" : "openaire____::5b0a44e9440d46c9597500f1bbfd2643",
+                    "@name" : "PubScholar"
+                  },
+                  "hostedby" : {
+                    "@id" : "issn___print::0fd56ce38d15bc50b248870f2b79f1ad",
+                    "@name" : "Pattern Recognition and Artificial Intelligence"
+                  },
+                  "dateofacceptance" : {
+                    "$" : "2025-01-01"
+                  },
+                  "instancetype" : {
+                    "@classid" : "Article",
+                    "@classname" : "Article",
+                    "@schemeid" : "dnet:publication_resource",
+                    "@schemename" : "dnet:publication_resource"
+                  },
+                  "alternateidentifier" : {
+                    "@classid" : "doi",
+                    "@classname" : "Digital Object Identifier",
+                    "@schemeid" : "dnet:pid_types",
+                    "@schemename" : "dnet:pid_types",
+                    "$" : "10.16451/j.cnki.issn1003-6059.202509006"
+                  },
+                  "refereed" : {
+                    "@classid" : "peerReviewed",
+                    "@classname" : "peerReviewed",
+                    "@schemeid" : "dnet:review_levels",
+                    "@schemename" : "dnet:review_levels"
+                  },
+                  "url" : [ {
+                    "$" : "https://doi.org/10.16451/j.cnki.issn1003-6059.202509006"
+                  }, {
+                    "$" : "http://lib.cqvip.com/Qikan/Article/Detail?id=7202231005"
+                  } ],
+                  "webresource" : [ {
+                    "url" : {
+                      "$" : "https://doi.org/10.16451/j.cnki.issn1003-6059.202509006"
+                    }
+                  }, {
+                    "url" : {
+                      "$" : "http://lib.cqvip.com/Qikan/Article/Detail?id=7202231005"
+                    }
+                  } ]
+                }
+              }
+            }
+          }
+        }
+      }, {
+        "header" : {
+          "dri:objIdentifier" : {
+            "$" : "735bb412454f::6a62b95ab00b91fb37d0893eac822475"
+          },
+          "dri:dateOfCollection" : {
+            "$" : "2026-12-26"
+          },
+          "dri:dateOfTransformation" : {
+            "$" : "2026-12-26"
+          }
+        },
+        "metadata" : {
+          "oaf:entity" : {
+            "@xsi:schemaLocation" : "http://namespace.openaire.eu/oaf https://www.openaire.eu/schema/1.0/oaf-1.0.xsd",
+            "oaf:result" : {
+              "collectedfrom" : {
+                "@id" : "openaire____::5b0a44e9440d46c9597500f1bbfd2643",
+                "@name" : "PubScholar"
+              },
+              "originalId" : [ {
+                "$" : "50|735bb412454f::6a62b95ab00b91fb37d0893eac822475"
+              }, {
+                "$" : "pubscholar:953d3dc1777268eb74c973658d3a3a47"
+              } ],
+              "measure" : [ {
+                "@class" : "C5",
+                "@id" : "influence",
+                "@score" : "2.1220412E-9"
+              }, {
+                "@class" : "C5",
+                "@id" : "popularity",
+                "@score" : "1.6017899E-9"
+              }, {
+                "@class" : "C5",
+                "@id" : "influence_alt",
+                "@score" : 0
+              }, {
+                "@class" : "C5",
+                "@id" : "citationCount",
+                "@score" : 0
+              }, {
+                "@class" : "C5",
+                "@id" : "popularity_alt",
+                "@score" : "0.0"
+              }, {
+                "@class" : "C5",
+                "@id" : "impulse",
+                "@score" : 0
+              } ],
+              "title" : {
+                "@classid" : "main title",
+                "@classname" : "main title",
+                "@schemeid" : "dnet:dataCite_title",
+                "@schemename" : "dnet:dataCite_title",
+                "$" : "一种面向细粒度空气质量分指数（IAQI）预测的时空因果卷积模型"
+              },
+              "bestaccessright" : {
+                "@classid" : "UNKNOWN",
+                "@classname" : "unspecified",
+                "@schemeid" : "dnet:access_modes",
+                "@schemename" : "dnet:access_modes"
+              },
+              "creator" : [ {
+                "@rank" : 1,
+                "$" : "张羽民"
+              }, {
+                "@rank" : 2,
+                "$" : "赵俊杰"
+              }, {
+                "@rank" : 3,
+                "$" : "梅强"
+              }, {
+                "@rank" : 4,
+                "$" : "刘希亮"
+              }, {
+                "@rank" : 5,
+                "$" : "陈卓栋"
+              }, {
+                "@rank" : 6,
+                "$" : "李建强"
+              }, {
+                "@rank" : 7,
+                "$" : "王少华"
+              }, {
+                "@rank" : 8,
+                "$" : "石宇良"
+              }, {
+                "@rank" : 9,
+                "$" : "柴金川"
+              }, {
+                "@rank" : 10,
+                "$" : "高雨瑶"
+              }, {
+                "@rank" : 11,
+                "$" : "井小倩"
+              }, {
+                "@rank" : 12,
+                "$" : "杨念迪"
+              }, {
+                "@rank" : 13,
+                "$" : "马小焱"
+              } ],
+              "dateofacceptance" : {
+                "$" : "2023-01-01"
+              },
+              "description" : {
+                "$" : "精确、细粒度空气质量分指数（Individual Air Quality Index， IAQI）预测是空气质量指数（Air Quality Index， AQI）的基础，对于空气质量防治和保护人类身心健康均具有重要意义。目前传统时序建模、循环神经网络（Recurrent Neural Network， RNN）、图卷积网络（Graph Convolutional Network， GCN）等方法难以有效融合时空因素和气象因素，稳定提取监测站点间动态边缘关系。本文提出了基于时空因果卷积网络（Spatial-Temporal Causal Convolution Networks， ST-CCN）的空气质量分指数预测模型ST-CCN-IAQI。首先采用空间注意力机制分析多源空气污染物和气象因素的空间效应；其次利用堆叠膨胀卷积和时间注意力机制提取特征矩阵的时间依赖性特征；最后采用贝叶斯调优方法对膨胀卷积的多种参数进行了调优。本文采用上海市空气监测站空气质量分指数（IAQI-PM2.5）数据展开实验，并采用一系列基线模型（AR、MA、ARMA、ANN、SVR、GRU、LSTM和ST-GCN）与ST-CCN-IAQI效果进行对比。实验结果显示：① 在单测站测试中，ST-CCN-IAQI的RMSE和MAE值分别为9.873、7.469，相比基线模型平均下降了24.95%和16.87%；R2值为0.917，相比基线平均提升了5.69%；② 对全部站点的IAQI-PM2.5、IAQI-PM10和IAQI-NO2的预测，证明了ST-CCN-IAQI具有较强的泛化能力和稳定性。③ 采用Shapley分析方法论证了IAQI-PM10、湿度、IAQI-NO2对IAQI-PM2.5的预测具有较大程度的影响；通过不同数据抽样条件下的Friedman检验，证明了ST-CCN-IAQI对比基线模型有显著的性能提升。ST-CCN-IAQI方法为细粒度IAQI精准预测提供了一种鲁棒可行的解决方案。"
+              },
+              "subject" : [ {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "贝叶斯优化"
+              }, {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "时空注意力"
+              }, {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "因果卷积网络"
+              }, {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "Shapley分析"
+              }, {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "Friedman检验"
+              }, {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "上海市"
+              }, {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "多源影响因素"
+              }, {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "细粒度空气质量分指数预测"
+              } ],
+              "language" : {
+                "@classid" : "chi/zho",
+                "@classname" : "Chinese",
+                "@schemeid" : "dnet:languages",
+                "@schemename" : "dnet:languages"
+              },
+              "relevantdate" : {
+                "@classid" : "issued",
+                "@classname" : "issued",
+                "@schemeid" : "dnet:dataCite_date",
+                "@schemename" : "dnet:dataCite_date",
+                "$" : "2023-01-01"
+              },
+              "resulttype" : {
+                "@classid" : "publication",
+                "@classname" : "publication",
+                "@schemeid" : "dnet:result_typologies",
+                "@schemename" : "dnet:result_typologies"
+              },
+              "resourcetype" : {
+                "@classid" : "publication",
+                "@classname" : "publication",
+                "@schemeid" : "dnet:result_typologies",
+                "@schemename" : "dnet:result_typologies"
+              },
+              "isgreen" : {
+                "$" : false
+              },
+              "isindiamondjournal" : {
+                "$" : false
+              },
+              "publiclyfunded" : {
+                "$" : false
+              },
+              "journal" : {
+                "@ep" : 130,
+                "@issn" : "1560-8999",
+                "@sp" : 115,
+                "@vol" : 25,
+                "$" : "地球信息科学学报"
+              },
+              "datainfo" : {
+                "inferred" : {
+                  "$" : false
+                },
+                "deletedbyinference" : {
+                  "$" : false
+                },
+                "trust" : {
+                  "$" : "0.900"
+                },
+                "inferenceprovenance" : {
+                  "$" : "null"
+                },
+                "provenanceaction" : {
+                  "@classid" : "sysimport:crosswalk:entityregistry",
+                  "@classname" : "Harvested",
+                  "@schemeid" : "dnet:provenanceActions",
+                  "@schemename" : "dnet:provenanceActions"
+                }
+              },
+              "rels" : null,
+              "children" : {
+                "instance" : {
+                  "accessright" : {
+                    "@classid" : "UNKNOWN",
+                    "@classname" : "unspecified",
+                    "@schemeid" : "dnet:access_modes",
+                    "@schemename" : "dnet:access_modes"
+                  },
+                  "collectedfrom" : {
+                    "@id" : "openaire____::5b0a44e9440d46c9597500f1bbfd2643",
+                    "@name" : "PubScholar"
+                  },
+                  "hostedby" : {
+                    "@id" : "issn___print::fe5a04c5a7c0ea1def6d28dc44af1662",
+                    "@name" : "Geo-information Science"
+                  },
+                  "dateofacceptance" : {
+                    "$" : "2023-01-01"
+                  },
+                  "instancetype" : {
+                    "@classid" : "Article",
+                    "@classname" : "Article",
+                    "@schemeid" : "dnet:publication_resource",
+                    "@schemename" : "dnet:publication_resource"
+                  },
+                  "alternateidentifier" : {
+                    "@classid" : "doi",
+                    "@classname" : "Digital Object Identifier",
+                    "@schemeid" : "dnet:pid_types",
+                    "@schemename" : "dnet:pid_types",
+                    "$" : "10.12082/dqxxkx.2023.220321"
+                  },
+                  "refereed" : {
+                    "@classid" : "peerReviewed",
+                    "@classname" : "peerReviewed",
+                    "@schemeid" : "dnet:review_levels",
+                    "@schemename" : "dnet:review_levels"
+                  },
+                  "url" : [ {
+                    "$" : "https://doi.org/10.12082/dqxxkx.2023.220321"
+                  }, {
+                    "$" : "https://www.dqxxkx.cn/CN/10.12082/dqxxkx.2023.220321"
+                  } ],
+                  "webresource" : [ {
+                    "url" : {
+                      "$" : "https://doi.org/10.12082/dqxxkx.2023.220321"
+                    }
+                  }, {
+                    "url" : {
+                      "$" : "https://www.dqxxkx.cn/CN/10.12082/dqxxkx.2023.220321"
+                    }
+                  } ]
+                }
+              }
+            }
+          }
+        }
+      }, {
+        "header" : {
+          "dri:objIdentifier" : {
+            "$" : "735bb412454f::6a8f3300fa53ba9ad108fe5b7ce822b2"
+          },
+          "dri:dateOfCollection" : {
+            "$" : "2026-12-26"
+          },
+          "dri:dateOfTransformation" : {
+            "$" : "2026-12-26"
+          }
+        },
+        "metadata" : {
+          "oaf:entity" : {
+            "@xsi:schemaLocation" : "http://namespace.openaire.eu/oaf https://www.openaire.eu/schema/1.0/oaf-1.0.xsd",
+            "oaf:result" : {
+              "collectedfrom" : {
+                "@id" : "openaire____::5b0a44e9440d46c9597500f1bbfd2643",
+                "@name" : "PubScholar"
+              },
+              "originalId" : [ {
+                "$" : "50|735bb412454f::6a8f3300fa53ba9ad108fe5b7ce822b2"
+              }, {
+                "$" : "pubscholar:3ac23fa5fbc81afe3055e1ee40f08749"
+              } ],
+              "measure" : [ {
+                "@class" : "C5",
+                "@id" : "influence",
+                "@score" : "2.1220412E-9"
+              }, {
+                "@class" : "C5",
+                "@id" : "popularity",
+                "@score" : "2.1386883E-9"
+              }, {
+                "@class" : "C5",
+                "@id" : "influence_alt",
+                "@score" : 0
+              }, {
+                "@class" : "C5",
+                "@id" : "citationCount",
+                "@score" : 0
+              }, {
+                "@class" : "C5",
+                "@id" : "popularity_alt",
+                "@score" : "0.0"
+              }, {
+                "@class" : "C5",
+                "@id" : "impulse",
+                "@score" : 0
+              } ],
+              "title" : {
+                "@classid" : "main title",
+                "@classname" : "main title",
+                "@schemeid" : "dnet:dataCite_title",
+                "@schemename" : "dnet:dataCite_title",
+                "$" : "微重力生物学知识图谱三元关系预测模型构建及应用"
+              },
+              "bestaccessright" : {
+                "@classid" : "OPEN",
+                "@classname" : "Open Access",
+                "@schemeid" : "dnet:access_modes",
+                "@schemename" : "dnet:access_modes"
+              },
+              "creator" : [ {
+                "@rank" : 1,
+                "$" : "朱学松"
+              }, {
+                "@rank" : 2,
+                "$" : "曲恩锐"
+              }, {
+                "@rank" : 3,
+                "$" : "朱玉锋"
+              }, {
+                "@rank" : 4,
+                "$" : "全源"
+              } ],
+              "dateofacceptance" : {
+                "$" : "2025-01-01"
+              },
+              "description" : {
+                "$" : "空间微重力环境会对航天员的生理和心理健康造成重大影响，包括骨骼密度下降、肌肉萎缩、心血管功能改变等.这些问题对于实现长期空间居住和深空探测构成重大障碍.为应对这些问题，研究通过整合微重力生物学知识图谱（Microgravity Biomedical Knowledge Graph，MBKG）和药物重定位知识图谱（Drug Repurposing Knowledge Graph，DRKG），构建一个全面的知识图谱，覆盖广泛的疾病、药物和基因实体及实体之间的复杂关系.在此基础上，研究训练并使用新的三元关系预测模型异质因果元路径图神经网络（Heterogeneous Causal Meta path Graph Neural Network，HCMGNN）获取预测结果.结果表明，与传统的知识图谱二元链路预测相比，研究提出的三元预测方法在提高基因和药物预测准确率方面具有明显优势.研究结论强调三元关系模型在探测基因-药物-疾病三元关系预测方面的有效性和潜力，不仅为未来空间探测中航天员的生理和心理健康、药物再利用研究提供了新的方法和研究思路，而且为药物再利用领域开辟了新的视角."
+              },
+              "subject" : [ {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "老药新用"
+              }, {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "三元关系预测"
+              }, {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "空间微重力"
+              }, {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "知识图谱"
+              }, {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "图神经网络"
+              } ],
+              "language" : {
+                "@classid" : "chi/zho",
+                "@classname" : "Chinese",
+                "@schemeid" : "dnet:languages",
+                "@schemename" : "dnet:languages"
+              },
+              "relevantdate" : {
+                "@classid" : "issued",
+                "@classname" : "issued",
+                "@schemeid" : "dnet:dataCite_date",
+                "@schemename" : "dnet:dataCite_date",
+                "$" : "2025-01-01"
+              },
+              "resulttype" : {
+                "@classid" : "publication",
+                "@classname" : "publication",
+                "@schemeid" : "dnet:result_typologies",
+                "@schemename" : "dnet:result_typologies"
+              },
+              "resourcetype" : {
+                "@classid" : "publication",
+                "@classname" : "publication",
+                "@schemeid" : "dnet:result_typologies",
+                "@schemename" : "dnet:result_typologies"
+              },
+              "isgreen" : {
+                "$" : false
+              },
+              "openaccesscolor" : {
+                "$" : "gold"
+              },
+              "isindiamondjournal" : {
+                "$" : false
+              },
+              "publiclyfunded" : {
+                "$" : false
+              },
+              "journal" : {
+                "@ep" : 505,
+                "@issn" : "0254-6124",
+                "@sp" : 493,
+                "@vol" : 45,
+                "$" : "空间科学学报"
+              },
+              "datainfo" : {
+                "inferred" : {
+                  "$" : false
+                },
+                "deletedbyinference" : {
+                  "$" : false
+                },
+                "trust" : {
+                  "$" : "0.900"
+                },
+                "inferenceprovenance" : {
+                  "$" : "null"
+                },
+                "provenanceaction" : {
+                  "@classid" : "sysimport:crosswalk:entityregistry",
+                  "@classname" : "Harvested",
+                  "@schemeid" : "dnet:provenanceActions",
+                  "@schemename" : "dnet:provenanceActions"
+                }
+              },
+              "rels" : null,
+              "children" : {
+                "instance" : {
+                  "accessright" : {
+                    "@classid" : "OPEN",
+                    "@classname" : "Open Access",
+                    "@schemeid" : "dnet:access_modes",
+                    "@schemename" : "dnet:access_modes"
+                  },
+                  "collectedfrom" : {
+                    "@id" : "openaire____::5b0a44e9440d46c9597500f1bbfd2643",
+                    "@name" : "PubScholar"
+                  },
+                  "hostedby" : {
+                    "@id" : "doajarticles::49e9f172713228960e6a78ffecc47532",
+                    "@name" : "Kongjian kexue xuebao"
+                  },
+                  "dateofacceptance" : {
+                    "$" : "2025-01-01"
+                  },
+                  "instancetype" : {
+                    "@classid" : "Article",
+                    "@classname" : "Article",
+                    "@schemeid" : "dnet:publication_resource",
+                    "@schemename" : "dnet:publication_resource"
+                  },
+                  "refereed" : {
+                    "@classid" : "peerReviewed",
+                    "@classname" : "peerReviewed",
+                    "@schemeid" : "dnet:review_levels",
+                    "@schemename" : "dnet:review_levels"
+                  },
+                  "url" : {
+                    "$" : "http://lib.cqvip.com/Qikan/Article/Detail?id=7201038490"
+                  },
+                  "webresource" : {
+                    "url" : {
+                      "$" : "http://lib.cqvip.com/Qikan/Article/Detail?id=7201038490"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }, {
+        "header" : {
+          "dri:objIdentifier" : {
+            "$" : "735bb412454f::6e59a61d3e26097d0e50010785727b31"
+          },
+          "dri:dateOfCollection" : {
+            "$" : "2026-12-26"
+          },
+          "dri:dateOfTransformation" : {
+            "$" : "2026-12-26"
+          }
+        },
+        "metadata" : {
+          "oaf:entity" : {
+            "@xsi:schemaLocation" : "http://namespace.openaire.eu/oaf https://www.openaire.eu/schema/1.0/oaf-1.0.xsd",
+            "oaf:result" : {
+              "collectedfrom" : {
+                "@id" : "openaire____::5b0a44e9440d46c9597500f1bbfd2643",
+                "@name" : "PubScholar"
+              },
+              "originalId" : [ {
+                "$" : "50|735bb412454f::6e59a61d3e26097d0e50010785727b31"
+              }, {
+                "$" : "pubscholar:853447bdc57290e37f95d893855558e3"
+              } ],
+              "measure" : [ {
+                "@class" : "C5",
+                "@id" : "influence",
+                "@score" : "2.1220412E-9"
+              }, {
+                "@class" : "C5",
+                "@id" : "popularity",
+                "@score" : "1.8488089E-9"
+              }, {
+                "@class" : "C5",
+                "@id" : "influence_alt",
+                "@score" : 0
+              }, {
+                "@class" : "C5",
+                "@id" : "citationCount",
+                "@score" : 0
+              }, {
+                "@class" : "C5",
+                "@id" : "popularity_alt",
+                "@score" : "0.0"
+              }, {
+                "@class" : "C5",
+                "@id" : "impulse",
+                "@score" : 0
+              } ],
+              "title" : {
+                "@classid" : "main title",
+                "@classname" : "main title",
+                "@schemeid" : "dnet:dataCite_title",
+                "@schemename" : "dnet:dataCite_title",
+                "$" : "基于时序图推理的设备剩余使用寿命预测"
+              },
+              "bestaccessright" : {
+                "@classid" : "UNKNOWN",
+                "@classname" : "unspecified",
+                "@schemeid" : "dnet:access_modes",
+                "@schemename" : "dnet:access_modes"
+              },
+              "creator" : [ {
+                "@rank" : 1,
+                "$" : "刘雨蒙"
+              }, {
+                "@rank" : 2,
+                "$" : "郑旭"
+              }, {
+                "@rank" : 3,
+                "$" : "田玲"
+              }, {
+                "@rank" : 4,
+                "$" : "王宏安"
+              } ],
+              "dateofacceptance" : {
+                "$" : "2024-01-01"
+              },
+              "description" : {
+                "$" : "剩余使用寿命（Remaining useful life， RUL）预测是大型设备故障预测与健康管理（Prognostics and health management， PHM）的重要环节， 对于降低设备维修成本和避免灾难性故障具有重要意义. 针对RUL预测， 首次提出一种基于多变量分析的时序图推理模型（Multivariate similarity temporal knowledge graph， MSTKG）， 通过捕捉设备各部件的运行状态耦合关系及其变化趋势， 挖掘其中蕴含的设备性能退化信息， 为寿命预测提供有效依据. 首先， 设计时序图结构， 形式化表达各部件不同工作周期的关联关系. 其次， 提出联合图卷积神经网络（Convolutional neural network， CNN）和门控循环单元 （Gated recurrent unit， GRU）的深度推理网络， 建模并学习设备各部件工作状态的时空演化过程， 并结合回归分析， 得到剩余使用寿命预测结果. 最后， 与现有预测方法相比， 所提方法能够显式建模并利用设备部件耦合关系的变化信息， 仿真实验结果验证了该方法的优越性."
+              },
+              "subject" : [ {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "剩余使用寿命"
+              }, {
+                "@classid" : "FOS",
+                "@classname" : "Fields of Science and Technology classification",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "0202 electrical engineering, electronic engineering, information engineering"
+              }, {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "时序图推理"
+              }, {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "图神经网络"
+              }, {
+                "@classid" : "FOS",
+                "@classname" : "Fields of Science and Technology classification",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "02 engineering and technology"
+              }, {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "深度推理网络"
+              } ],
+              "language" : {
+                "@classid" : "chi/zho",
+                "@classname" : "Chinese",
+                "@schemeid" : "dnet:languages",
+                "@schemename" : "dnet:languages"
+              },
+              "relevantdate" : {
+                "@classid" : "issued",
+                "@classname" : "issued",
+                "@schemeid" : "dnet:dataCite_date",
+                "@schemename" : "dnet:dataCite_date",
+                "$" : "2024-01-01"
+              },
+              "resulttype" : {
+                "@classid" : "publication",
+                "@classname" : "publication",
+                "@schemeid" : "dnet:result_typologies",
+                "@schemename" : "dnet:result_typologies"
+              },
+              "resourcetype" : {
+                "@classid" : "publication",
+                "@classname" : "publication",
+                "@schemeid" : "dnet:result_typologies",
+                "@schemename" : "dnet:result_typologies"
+              },
+              "isgreen" : {
+                "$" : false
+              },
+              "isindiamondjournal" : {
+                "$" : false
+              },
+              "publiclyfunded" : {
+                "$" : false
+              },
+              "journal" : {
+                "@ep" : 88,
+                "@issn" : "0254-4156",
+                "@sp" : 76,
+                "@vol" : 50,
+                "$" : "自动化学报"
+              },
+              "datainfo" : {
+                "inferred" : {
+                  "$" : false
+                },
+                "deletedbyinference" : {
+                  "$" : false
+                },
+                "trust" : {
+                  "$" : "0.900"
+                },
+                "inferenceprovenance" : {
+                  "$" : "null"
+                },
+                "provenanceaction" : {
+                  "@classid" : "sysimport:crosswalk:entityregistry",
+                  "@classname" : "Harvested",
+                  "@schemeid" : "dnet:provenanceActions",
+                  "@schemename" : "dnet:provenanceActions"
+                }
+              },
+              "rels" : null,
+              "children" : {
+                "instance" : {
+                  "accessright" : {
+                    "@classid" : "UNKNOWN",
+                    "@classname" : "unspecified",
+                    "@schemeid" : "dnet:access_modes",
+                    "@schemename" : "dnet:access_modes"
+                  },
+                  "collectedfrom" : {
+                    "@id" : "openaire____::5b0a44e9440d46c9597500f1bbfd2643",
+                    "@name" : "PubScholar"
+                  },
+                  "hostedby" : {
+                    "@id" : "issn___print::502053a831651679d6e00207e683050e",
+                    "@name" : "ACTA AUTOMATICA SINICA"
+                  },
+                  "dateofacceptance" : {
+                    "$" : "2024-01-01"
+                  },
+                  "instancetype" : {
+                    "@classid" : "Article",
+                    "@classname" : "Article",
+                    "@schemeid" : "dnet:publication_resource",
+                    "@schemename" : "dnet:publication_resource"
+                  },
+                  "alternateidentifier" : {
+                    "@classid" : "doi",
+                    "@classname" : "Digital Object Identifier",
+                    "@schemeid" : "dnet:pid_types",
+                    "@schemename" : "dnet:pid_types",
+                    "$" : "10.16383/j.aas.c230014"
+                  },
+                  "refereed" : {
+                    "@classid" : "peerReviewed",
+                    "@classname" : "peerReviewed",
+                    "@schemeid" : "dnet:review_levels",
+                    "@schemename" : "dnet:review_levels"
+                  },
+                  "url" : [ {
+                    "$" : "http://www.aas.net.cn:80/cn/article/doi/10.16383/j.aas.c230014"
+                  }, {
+                    "$" : "https://doi.org/10.16383/j.aas.c230014"
+                  } ],
+                  "webresource" : [ {
+                    "url" : {
+                      "$" : "http://www.aas.net.cn:80/cn/article/doi/10.16383/j.aas.c230014"
+                    }
+                  }, {
+                    "url" : {
+                      "$" : "https://doi.org/10.16383/j.aas.c230014"
+                    }
+                  } ]
+                }
+              }
+            }
+          }
+        }
+      }, {
+        "header" : {
+          "dri:objIdentifier" : {
+            "$" : "735bb412454f::722ffeb1d356c3291414068447fe9363"
+          },
+          "dri:dateOfCollection" : {
+            "$" : "2026-12-26"
+          },
+          "dri:dateOfTransformation" : {
+            "$" : "2026-12-26"
+          }
+        },
+        "metadata" : {
+          "oaf:entity" : {
+            "@xsi:schemaLocation" : "http://namespace.openaire.eu/oaf https://www.openaire.eu/schema/1.0/oaf-1.0.xsd",
+            "oaf:result" : {
+              "collectedfrom" : {
+                "@id" : "openaire____::5b0a44e9440d46c9597500f1bbfd2643",
+                "@name" : "PubScholar"
+              },
+              "originalId" : [ {
+                "$" : "pubscholar:7c68059adcf3954a191458a24b0f6a63"
+              }, {
+                "$" : "50|735bb412454f::722ffeb1d356c3291414068447fe9363"
+              } ],
+              "measure" : [ {
+                "@class" : "C5",
+                "@id" : "influence",
+                "@score" : "2.1220412E-9"
+              }, {
+                "@class" : "C5",
+                "@id" : "popularity",
+                "@score" : "1.8488089E-9"
+              }, {
+                "@class" : "C5",
+                "@id" : "influence_alt",
+                "@score" : 0
+              }, {
+                "@class" : "C5",
+                "@id" : "citationCount",
+                "@score" : 0
+              }, {
+                "@class" : "C5",
+                "@id" : "popularity_alt",
+                "@score" : "0.0"
+              }, {
+                "@class" : "C5",
+                "@id" : "impulse",
+                "@score" : 0
+              } ],
+              "title" : {
+                "@classid" : "main title",
+                "@classname" : "main title",
+                "@schemeid" : "dnet:dataCite_title",
+                "@schemename" : "dnet:dataCite_title",
+                "$" : "一种用于多域对话状态追踪的知识增强与自注意力引导的图神经网络"
+              },
+              "bestaccessright" : {
+                "@classid" : "UNKNOWN",
+                "@classname" : "unspecified",
+                "@schemeid" : "dnet:access_modes",
+                "@schemename" : "dnet:access_modes"
+              },
+              "creator" : [ {
+                "@rank" : 1,
+                "$" : "刘漳辉"
+              }, {
+                "@rank" : 2,
+                "$" : "林宇航"
+              }, {
+                "@rank" : 3,
+                "$" : "陈羽中"
+              } ],
+              "dateofacceptance" : {
+                "$" : "2024-01-01"
+              },
+              "description" : {
+                "$" : "对话状态追踪是对话系统的重要组成部分，旨在从用户与系统的对话中跟踪用户意图，其通常表示为槽位-槽值对序列.近年来，深度神经网络模型在对话状态追踪问题上取得了较大进展.然而，现有模型在槽位相关性建模方面还存在可拓展性差与易引入噪声等问题.针对上述问题，本文提出了一种知识增强与自注意力引导的图神经网络KESA-GNN（Knowledge-Enhanced & Self-Attention Guided Graph Neural Network）.首先，KESA-GNN通过外部知识嵌入增强槽的语义表征提升多头自注意力机制对槽位间相关性的辨别能力.其次，为了精确建模槽位间的诸如共指、共现等相关性，提出了一种自注意力引导的图神经网络建模槽位相关性.该网络采用多头注意力机制获得槽位间的注意力矩阵以及槽位表征，通过Max-N Relation算法获得注意力矩阵中强相关关系集，将稠密的注意力矩阵稀疏化，从而引导图神经网络中强相关槽位间的信息传播，降低无关槽位的噪声影响.最后，KESA-GNN采用门控融合机制过滤槽位多头注意力和图神经网络输出的槽位表征，从而获取更准确的槽位表征向量，进一步提升了KESA-GNN的鲁棒性.在多域对话数据集上的实验结果表明，KESA-GNN模型的性能优于最新的基线模型."
+              },
+              "subject" : [ {
+                "@classid" : "FOS",
+                "@classname" : "Fields of Science and Technology classification",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "0202 electrical engineering, electronic engineering, information engineering"
+              }, {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "知识图谱"
+              }, {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "自注意力引导"
+              }, {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "图神经网络"
+              }, {
+                "@classid" : "FOS",
+                "@classname" : "Fields of Science and Technology classification",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "02 engineering and technology"
+              }, {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "对话状态追踪"
+              }, {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "门控融合"
+              } ],
+              "language" : {
+                "@classid" : "chi/zho",
+                "@classname" : "Chinese",
+                "@schemeid" : "dnet:languages",
+                "@schemename" : "dnet:languages"
+              },
+              "relevantdate" : {
+                "@classid" : "issued",
+                "@classname" : "issued",
+                "@schemeid" : "dnet:dataCite_date",
+                "@schemename" : "dnet:dataCite_date",
+                "$" : "2024-01-01"
+              },
+              "resulttype" : {
+                "@classid" : "publication",
+                "@classname" : "publication",
+                "@schemeid" : "dnet:result_typologies",
+                "@schemename" : "dnet:result_typologies"
+              },
+              "resourcetype" : {
+                "@classid" : "publication",
+                "@classname" : "publication",
+                "@schemeid" : "dnet:result_typologies",
+                "@schemename" : "dnet:result_typologies"
+              },
+              "isgreen" : {
+                "$" : false
+              },
+              "isindiamondjournal" : {
+                "$" : false
+              },
+              "publiclyfunded" : {
+                "$" : false
+              },
+              "journal" : {
+                "@ep" : 114,
+                "@issn" : "1000-1220",
+                "@sp" : 108,
+                "@vol" : 45,
+                "$" : "小型微型计算机系统"
+              },
+              "datainfo" : {
+                "inferred" : {
+                  "$" : false
+                },
+                "deletedbyinference" : {
+                  "$" : false
+                },
+                "trust" : {
+                  "$" : "0.900"
+                },
+                "inferenceprovenance" : {
+                  "$" : "null"
+                },
+                "provenanceaction" : {
+                  "@classid" : "sysimport:crosswalk:entityregistry",
+                  "@classname" : "Harvested",
+                  "@schemeid" : "dnet:provenanceActions",
+                  "@schemename" : "dnet:provenanceActions"
+                }
+              },
+              "rels" : null,
+              "children" : {
+                "instance" : {
+                  "accessright" : {
+                    "@classid" : "UNKNOWN",
+                    "@classname" : "unspecified",
+                    "@schemeid" : "dnet:access_modes",
+                    "@schemename" : "dnet:access_modes"
+                  },
+                  "collectedfrom" : {
+                    "@id" : "openaire____::5b0a44e9440d46c9597500f1bbfd2643",
+                    "@name" : "PubScholar"
+                  },
+                  "hostedby" : {
+                    "@id" : "openaire____::55045bd2a65019fd8e6741a755395c8c",
+                    "@name" : "Unknown Repository"
+                  },
+                  "dateofacceptance" : {
+                    "$" : "2024-01-01"
+                  },
+                  "instancetype" : {
+                    "@classid" : "Article",
+                    "@classname" : "Article",
+                    "@schemeid" : "dnet:publication_resource",
+                    "@schemename" : "dnet:publication_resource"
+                  },
+                  "refereed" : {
+                    "@classid" : "peerReviewed",
+                    "@classname" : "peerReviewed",
+                    "@schemeid" : "dnet:review_levels",
+                    "@schemename" : "dnet:review_levels"
+                  },
+                  "url" : {
+                    "$" : "http://xwxt.sict.ac.cn/CN/Y2024/V45/I1/108"
+                  },
+                  "webresource" : {
+                    "url" : {
+                      "$" : "http://xwxt.sict.ac.cn/CN/Y2024/V45/I1/108"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }, {
+        "header" : {
+          "dri:objIdentifier" : {
+            "$" : "735bb412454f::7de041b3898c65ad16d9001fd529b5ca"
+          },
+          "dri:dateOfCollection" : {
+            "$" : "2026-12-26"
+          },
+          "dri:dateOfTransformation" : {
+            "$" : "2026-12-26"
+          }
+        },
+        "metadata" : {
+          "oaf:entity" : {
+            "@xsi:schemaLocation" : "http://namespace.openaire.eu/oaf https://www.openaire.eu/schema/1.0/oaf-1.0.xsd",
+            "oaf:result" : {
+              "collectedfrom" : {
+                "@id" : "openaire____::5b0a44e9440d46c9597500f1bbfd2643",
+                "@name" : "PubScholar"
+              },
+              "originalId" : [ {
+                "$" : "50|735bb412454f::7de041b3898c65ad16d9001fd529b5ca"
+              }, {
+                "$" : "pubscholar:746640edfbfb2cd68a3e7862d07a336b"
+              } ],
+              "measure" : [ {
+                "@class" : "C5",
+                "@id" : "influence",
+                "@score" : "2.1220412E-9"
+              }, {
+                "@class" : "C5",
+                "@id" : "popularity",
+                "@score" : "1.6017899E-9"
+              }, {
+                "@class" : "C5",
+                "@id" : "influence_alt",
+                "@score" : 0
+              }, {
+                "@class" : "C5",
+                "@id" : "citationCount",
+                "@score" : 0
+              }, {
+                "@class" : "C5",
+                "@id" : "popularity_alt",
+                "@score" : "0.0"
+              }, {
+                "@class" : "C5",
+                "@id" : "impulse",
+                "@score" : 0
+              } ],
+              "title" : {
+                "@classid" : "main title",
+                "@classname" : "main title",
+                "@schemeid" : "dnet:dataCite_title",
+                "@schemename" : "dnet:dataCite_title",
+                "$" : "融合时序知识图谱的路段级交通事故风险预测"
+              },
+              "bestaccessright" : {
+                "@classid" : "UNKNOWN",
+                "@classname" : "unspecified",
+                "@schemeid" : "dnet:access_modes",
+                "@schemename" : "dnet:access_modes"
+              },
+              "creator" : {
+                "@name" : "郭晟楠",
+                "@rank" : 1,
+                "@surname" : "唐伟文",
+                "$" : "唐伟文,郭晟楠,陈炜,林友芳,万怀宇"
+              },
+              "dateofacceptance" : {
+                "$" : "2023-01-01"
+              },
+              "description" : {
+                "$" : "从历史交通事故数据中探究事故发生的规律，实现准确的路段级交通事故风险预测，可以有效提升交通出行的安全与效率.然而，由于天气、交通状态等多源因素的影响、交通事故之间复杂的时空相关性和事故数据的稀疏性，实现准确的路段级交通事故风险预测面临巨大的挑战.针对上述挑战，文中提出融合时序知识图谱的双层次多视角时空图神经网络模型（Two-Level and Multi-view Spatial-Temporal Graph Neural Network by Incorporating Temporal Knowledge Graph， STGN-TKG）.首先，构建交通事故时序知识图谱并设计交通事故时序知识图谱历时嵌入模型，挖掘多源影响因素数据之间的动态、高阶相关性.然后，利用空间图卷积注意力模块和时序表征模块，从两个层次、多个语义视角，充分建模交通事故之间复杂的时空相关性.最后，提出符合实际场景的事故风险传播策略，缓解数据稀疏带来的零膨胀问题.在两个真实的路段级交通事故风险数据集上的实验表明，STGN-TKG在路段级事故风险预测任务中表现较优."
+              },
+              "subject" : [ {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "双层次多视角"
+              }, {
+                "@classid" : "FOS",
+                "@classname" : "Fields of Science and Technology classification",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "0202 electrical engineering, electronic engineering, information engineering"
+              }, {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "时序知识图谱"
+              }, {
+                "@classid" : "FOS",
+                "@classname" : "Fields of Science and Technology classification",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "02 engineering and technology"
+              }, {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "零膨胀问题"
+              }, {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "时空相关性"
+              }, {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "交通事故风险预测"
+              } ],
+              "language" : {
+                "@classid" : "chi/zho",
+                "@classname" : "Chinese",
+                "@schemeid" : "dnet:languages",
+                "@schemename" : "dnet:languages"
+              },
+              "relevantdate" : {
+                "@classid" : "issued",
+                "@classname" : "issued",
+                "@schemeid" : "dnet:dataCite_date",
+                "@schemename" : "dnet:dataCite_date",
+                "$" : "2023-01-01"
+              },
+              "resulttype" : {
+                "@classid" : "publication",
+                "@classname" : "publication",
+                "@schemeid" : "dnet:result_typologies",
+                "@schemename" : "dnet:result_typologies"
+              },
+              "resourcetype" : {
+                "@classid" : "publication",
+                "@classname" : "publication",
+                "@schemeid" : "dnet:result_typologies",
+                "@schemename" : "dnet:result_typologies"
+              },
+              "isgreen" : {
+                "$" : false
+              },
+              "isindiamondjournal" : {
+                "$" : false
+              },
+              "publiclyfunded" : {
+                "$" : false
+              },
+              "journal" : {
+                "@ep" : 732,
+                "@issn" : "1003-6059",
+                "@sp" : 721,
+                "@vol" : 36,
+                "$" : "模式识别与人工智能"
+              },
+              "datainfo" : {
+                "inferred" : {
+                  "$" : false
+                },
+                "deletedbyinference" : {
+                  "$" : false
+                },
+                "trust" : {
+                  "$" : "0.900"
+                },
+                "inferenceprovenance" : {
+                  "$" : "null"
+                },
+                "provenanceaction" : {
+                  "@classid" : "sysimport:crosswalk:entityregistry",
+                  "@classname" : "Harvested",
+                  "@schemeid" : "dnet:provenanceActions",
+                  "@schemename" : "dnet:provenanceActions"
+                }
+              },
+              "rels" : null,
+              "children" : {
+                "instance" : {
+                  "accessright" : {
+                    "@classid" : "UNKNOWN",
+                    "@classname" : "unspecified",
+                    "@schemeid" : "dnet:access_modes",
+                    "@schemename" : "dnet:access_modes"
+                  },
+                  "collectedfrom" : {
+                    "@id" : "openaire____::5b0a44e9440d46c9597500f1bbfd2643",
+                    "@name" : "PubScholar"
+                  },
+                  "hostedby" : {
+                    "@id" : "issn___print::0fd56ce38d15bc50b248870f2b79f1ad",
+                    "@name" : "Pattern Recognition and Artificial Intelligence"
+                  },
+                  "dateofacceptance" : {
+                    "$" : "2023-01-01"
+                  },
+                  "instancetype" : {
+                    "@classid" : "Article",
+                    "@classname" : "Article",
+                    "@schemeid" : "dnet:publication_resource",
+                    "@schemename" : "dnet:publication_resource"
+                  },
+                  "alternateidentifier" : {
+                    "@classid" : "doi",
+                    "@classname" : "Digital Object Identifier",
+                    "@schemeid" : "dnet:pid_types",
+                    "@schemename" : "dnet:pid_types",
+                    "$" : "10.16451/j.cnki.issn1003-6059.202308005"
+                  },
+                  "refereed" : {
+                    "@classid" : "peerReviewed",
+                    "@classname" : "peerReviewed",
+                    "@schemeid" : "dnet:review_levels",
+                    "@schemename" : "dnet:review_levels"
+                  },
+                  "url" : [ {
+                    "$" : "http://manu46.magtech.com.cn/Jweb_prai/CN/abstract/abstract12590.shtml"
+                  }, {
+                    "$" : "https://doi.org/10.16451/j.cnki.issn1003-6059.202308005"
+                  } ],
+                  "webresource" : [ {
+                    "url" : {
+                      "$" : "http://manu46.magtech.com.cn/Jweb_prai/CN/abstract/abstract12590.shtml"
+                    }
+                  }, {
+                    "url" : {
+                      "$" : "https://doi.org/10.16451/j.cnki.issn1003-6059.202308005"
+                    }
+                  } ]
+                }
+              }
+            }
+          }
+        }
+      }, {
+        "header" : {
+          "dri:objIdentifier" : {
+            "$" : "735bb412454f::7e6f4773a1056fb2cbb7e99f9272a57d"
+          },
+          "dri:dateOfCollection" : {
+            "$" : "2026-12-26"
+          },
+          "dri:dateOfTransformation" : {
+            "$" : "2026-12-26"
+          }
+        },
+        "metadata" : {
+          "oaf:entity" : {
+            "@xsi:schemaLocation" : "http://namespace.openaire.eu/oaf https://www.openaire.eu/schema/1.0/oaf-1.0.xsd",
+            "oaf:result" : {
+              "collectedfrom" : {
+                "@id" : "openaire____::5b0a44e9440d46c9597500f1bbfd2643",
+                "@name" : "PubScholar"
+              },
+              "originalId" : [ {
+                "$" : "50|735bb412454f::7e6f4773a1056fb2cbb7e99f9272a57d"
+              }, {
+                "$" : "pubscholar:ad1b1bd41c97c4952fcc0edb368e6775"
+              } ],
+              "measure" : [ {
+                "@class" : "C5",
+                "@id" : "influence",
+                "@score" : "2.1220412E-9"
+              }, {
+                "@class" : "C5",
+                "@id" : "popularity",
+                "@score" : "1.8488089E-9"
+              }, {
+                "@class" : "C5",
+                "@id" : "influence_alt",
+                "@score" : 0
+              }, {
+                "@class" : "C5",
+                "@id" : "citationCount",
+                "@score" : 0
+              }, {
+                "@class" : "C5",
+                "@id" : "popularity_alt",
+                "@score" : "0.0"
+              }, {
+                "@class" : "C5",
+                "@id" : "impulse",
+                "@score" : 0
+              } ],
+              "title" : {
+                "@classid" : "main title",
+                "@classname" : "main title",
+                "@schemeid" : "dnet:dataCite_title",
+                "@schemename" : "dnet:dataCite_title",
+                "$" : "面向节点分类任务的节点级自适应图卷积神经网络"
+              },
+              "bestaccessright" : {
+                "@classid" : "UNKNOWN",
+                "@classname" : "unspecified",
+                "@schemeid" : "dnet:access_modes",
+                "@schemename" : "dnet:access_modes"
+              },
+              "creator" : [ {
+                "@rank" : 1,
+                "$" : "王鑫隆"
+              }, {
+                "@rank" : 2,
+                "$" : "胡睿"
+              }, {
+                "@rank" : 3,
+                "$" : "郭亚梁"
+              }, {
+                "@rank" : 4,
+                "$" : "杜航原"
+              }, {
+                "@rank" : 5,
+                "$" : "张槟淇"
+              }, {
+                "@rank" : 6,
+                "$" : "王文剑"
+              } ],
+              "dateofacceptance" : {
+                "$" : "2024-01-01"
+              },
+              "description" : {
+                "$" : "图神经网络通过对图中节点的递归采样与聚合以学习节点嵌入，而现有方法中节点采样与聚合的模式较固定，对局部模式的多样性捕获存在不足，从而降低模型性能.因此，文中提出节点级自适应图卷积神经网络（Node-Level Adaptive Graph Convolutional Neural Network，NA-GCN）.设计基于节点重要性的采样策略，自适应地确定各节点的邻域规模.同时，提出基于自注意力机制的聚合策略，自适应地融合给定邻域内的节点信息.在多个基准图数据集上的实验表明，NA-GCN在节点分类任务上具有较优性能."
+              },
+              "subject" : [ {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "自适应采样"
+              }, {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "自适应聚合"
+              }, {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "节点分类"
+              }, {
+                "@classid" : "FOS",
+                "@classname" : "Fields of Science and Technology classification",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "0202 electrical engineering, electronic engineering, information engineering"
+              }, {
+                "@classid" : "FOS",
+                "@classname" : "Fields of Science and Technology classification",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "02 engineering and technology"
+              }, {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "谱图理论"
+              }, {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "图神经网络(GNNs)"
+              } ],
+              "language" : {
+                "@classid" : "chi/zho",
+                "@classname" : "Chinese",
+                "@schemeid" : "dnet:languages",
+                "@schemename" : "dnet:languages"
+              },
+              "relevantdate" : {
+                "@classid" : "issued",
+                "@classname" : "issued",
+                "@schemeid" : "dnet:dataCite_date",
+                "@schemename" : "dnet:dataCite_date",
+                "$" : "2024-01-01"
+              },
+              "resulttype" : {
+                "@classid" : "publication",
+                "@classname" : "publication",
+                "@schemeid" : "dnet:result_typologies",
+                "@schemename" : "dnet:result_typologies"
+              },
+              "resourcetype" : {
+                "@classid" : "publication",
+                "@classname" : "publication",
+                "@schemeid" : "dnet:result_typologies",
+                "@schemename" : "dnet:result_typologies"
+              },
+              "isgreen" : {
+                "$" : false
+              },
+              "isindiamondjournal" : {
+                "$" : false
+              },
+              "publiclyfunded" : {
+                "$" : false
+              },
+              "journal" : {
+                "@ep" : 298,
+                "@issn" : "1003-6059",
+                "@sp" : 287,
+                "@vol" : 37,
+                "$" : "模式识别与人工智能"
+              },
+              "datainfo" : {
+                "inferred" : {
+                  "$" : false
+                },
+                "deletedbyinference" : {
+                  "$" : false
+                },
+                "trust" : {
+                  "$" : "0.900"
+                },
+                "inferenceprovenance" : {
+                  "$" : "null"
+                },
+                "provenanceaction" : {
+                  "@classid" : "sysimport:crosswalk:entityregistry",
+                  "@classname" : "Harvested",
+                  "@schemeid" : "dnet:provenanceActions",
+                  "@schemename" : "dnet:provenanceActions"
+                }
+              },
+              "rels" : null,
+              "children" : {
+                "instance" : {
+                  "accessright" : {
+                    "@classid" : "UNKNOWN",
+                    "@classname" : "unspecified",
+                    "@schemeid" : "dnet:access_modes",
+                    "@schemename" : "dnet:access_modes"
+                  },
+                  "collectedfrom" : {
+                    "@id" : "openaire____::5b0a44e9440d46c9597500f1bbfd2643",
+                    "@name" : "PubScholar"
+                  },
+                  "hostedby" : {
+                    "@id" : "issn___print::0fd56ce38d15bc50b248870f2b79f1ad",
+                    "@name" : "Pattern Recognition and Artificial Intelligence"
+                  },
+                  "dateofacceptance" : {
+                    "$" : "2024-01-01"
+                  },
+                  "instancetype" : {
+                    "@classid" : "Article",
+                    "@classname" : "Article",
+                    "@schemeid" : "dnet:publication_resource",
+                    "@schemename" : "dnet:publication_resource"
+                  },
+                  "alternateidentifier" : {
+                    "@classid" : "doi",
+                    "@classname" : "Digital Object Identifier",
+                    "@schemeid" : "dnet:pid_types",
+                    "@schemename" : "dnet:pid_types",
+                    "$" : "10.16451/j.cnki.issn1003-6059.202404001"
+                  },
+                  "refereed" : {
+                    "@classid" : "peerReviewed",
+                    "@classname" : "peerReviewed",
+                    "@schemeid" : "dnet:review_levels",
+                    "@schemename" : "dnet:review_levels"
+                  },
+                  "url" : [ {
+                    "$" : "http://lib.cqvip.com/Qikan/Article/Detail?id=7112088077"
+                  }, {
+                    "$" : "https://doi.org/10.16451/j.cnki.issn1003-6059.202404001"
+                  } ],
+                  "webresource" : [ {
+                    "url" : {
+                      "$" : "http://lib.cqvip.com/Qikan/Article/Detail?id=7112088077"
+                    }
+                  }, {
+                    "url" : {
+                      "$" : "https://doi.org/10.16451/j.cnki.issn1003-6059.202404001"
+                    }
+                  } ]
+                }
+              }
+            }
+          }
+        }
+      }, {
+        "header" : {
+          "dri:objIdentifier" : {
+            "$" : "735bb412454f::8bd5419903e0b1645d0654f7482d63f2"
+          },
+          "dri:dateOfCollection" : {
+            "$" : "2026-12-26"
+          },
+          "dri:dateOfTransformation" : {
+            "$" : "2026-12-26"
+          }
+        },
+        "metadata" : {
+          "oaf:entity" : {
+            "@xsi:schemaLocation" : "http://namespace.openaire.eu/oaf https://www.openaire.eu/schema/1.0/oaf-1.0.xsd",
+            "oaf:result" : {
+              "collectedfrom" : {
+                "@id" : "openaire____::5b0a44e9440d46c9597500f1bbfd2643",
+                "@name" : "PubScholar"
+              },
+              "originalId" : [ {
+                "$" : "50|735bb412454f::8bd5419903e0b1645d0654f7482d63f2"
+              }, {
+                "$" : "pubscholar:29b5d62472cd80d5ee01b2940e946c04"
+              } ],
+              "measure" : [ {
+                "@class" : "C5",
+                "@id" : "influence",
+                "@score" : "2.1220412E-9"
+              }, {
+                "@class" : "C5",
+                "@id" : "popularity",
+                "@score" : "2.1386883E-9"
+              }, {
+                "@class" : "C5",
+                "@id" : "influence_alt",
+                "@score" : 0
+              }, {
+                "@class" : "C5",
+                "@id" : "citationCount",
+                "@score" : 0
+              }, {
+                "@class" : "C5",
+                "@id" : "popularity_alt",
+                "@score" : "0.0"
+              }, {
+                "@class" : "C5",
+                "@id" : "impulse",
+                "@score" : 0
+              } ],
+              "title" : {
+                "@classid" : "main title",
+                "@classname" : "main title",
+                "@schemeid" : "dnet:dataCite_title",
+                "@schemename" : "dnet:dataCite_title",
+                "$" : "基于GNN和ISPH耦合方法的波浪与结构物相互作用数值模拟研究"
+              },
+              "bestaccessright" : {
+                "@classid" : "UNKNOWN",
+                "@classname" : "unspecified",
+                "@schemeid" : "dnet:access_modes",
+                "@schemename" : "dnet:access_modes"
+              },
+              "creator" : [ {
+                "@rank" : 1,
+                "$" : "张宁波"
+              }, {
+                "@rank" : 2,
+                "$" : "倪宝玉"
+              }, {
+                "@rank" : 3,
+                "$" : "薛彦卓"
+              }, {
+                "@rank" : 4,
+                "$" : "武奇刚"
+              }, {
+                "@rank" : 5,
+                "$" : "袁广宇"
+              } ],
+              "dateofacceptance" : {
+                "$" : "2025-01-01"
+              },
+              "description" : {
+                "$" : "波浪与结构物相互作用的研究因其在海洋结构物设计、操作及安全性方面的关键性作用而受到广泛关注. 作为一种无网格数值方法， 不可压缩光滑粒子流体动力学（incompressible smoothed particle hydrodynamics， ISPH）方法正逐渐成为研究波浪与结构相互作用问题的潜力工具. 在传统的ISPH方法中， 压力是通过求解压力泊松方程（pressure Poisson equation， PPE）获得的， 这是整个计算过程最为耗时的部分. 采用一种图神经网络（graph neural network， GNN）与ISPH相结合的耦合方法（ISPH_GNN）对波浪与结构物相互作用展开数值模拟研究. 在ISPH_GNN中， GNN模型用于预测流体压力， 取代了传统ISPH方法中的PPE求解过程. 文章的一项贡献是揭示了基于相对简单算例生成的数据训练的GNN模型可以有效地应用于相对更复杂的波浪与结构物相互作用问题. 具体而言， 本文采用基于溃坝和液舱晃荡算例数据训练而成的GNN模型， 并将其与ISPH方法相结合， 构建了ISPH_GNN方法， 以模拟不同的波浪与结构相互作用问题， 包括孤立波冲击阶梯结构、规则波冲击水下梯形结构物和规则波与浮式箱体的相互作用. 仿真结果显示， ISPH_GNN在这些不同场景下均能提供令人满意的模拟结果， 展现了其在波浪与结构相互作用问题上的良好泛化能力. 文章的另一项重要贡献在于， 与传统ISPH方法相比， ISPH_GNN在取得相似甚至略高计算精度的同时， 显著提升了压力预测的计算效率， 尤其是在处理大规模粒子数的波浪-结构物相互作用仿真时. 例如， 在包含130万粒子的模拟工况下， ISPH_GNN的压力预测速度提升了多达93倍. 研究结果突显了ISPH_GNN方法在波浪-结构物相互作用仿真中的巨大潜力， 可为海洋工程提供一种更具可扩展性和计算高效性的仿真工具."
+              },
+              "subject" : [ {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "不可压缩光滑粒子流体动力学"
+              }, {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "压力预测"
+              }, {
+                "@classid" : "FOS",
+                "@classname" : "Fields of Science and Technology classification",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "0103 physical sciences"
+              }, {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "压力泊松方程"
+              }, {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "图神经网络"
+              }, {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "波浪与结构物相互作用"
+              }, {
+                "@classid" : "FOS",
+                "@classname" : "Fields of Science and Technology classification",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "01 natural sciences"
+              }, {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "耦合方法"
+              } ],
+              "language" : {
+                "@classid" : "chi/zho",
+                "@classname" : "Chinese",
+                "@schemeid" : "dnet:languages",
+                "@schemename" : "dnet:languages"
+              },
+              "relevantdate" : {
+                "@classid" : "issued",
+                "@classname" : "issued",
+                "@schemeid" : "dnet:dataCite_date",
+                "@schemename" : "dnet:dataCite_date",
+                "$" : "2025-01-01"
+              },
+              "resulttype" : {
+                "@classid" : "publication",
+                "@classname" : "publication",
+                "@schemeid" : "dnet:result_typologies",
+                "@schemename" : "dnet:result_typologies"
+              },
+              "resourcetype" : {
+                "@classid" : "publication",
+                "@classname" : "publication",
+                "@schemeid" : "dnet:result_typologies",
+                "@schemename" : "dnet:result_typologies"
+              },
+              "isgreen" : {
+                "$" : false
+              },
+              "isindiamondjournal" : {
+                "$" : false
+              },
+              "publiclyfunded" : {
+                "$" : false
+              },
+              "journal" : {
+                "@ep" : 828,
+                "@issn" : "0459-1879",
+                "@sp" : 816,
+                "@vol" : 57,
+                "$" : "力学学报"
+              },
+              "datainfo" : {
+                "inferred" : {
+                  "$" : false
+                },
+                "deletedbyinference" : {
+                  "$" : false
+                },
+                "trust" : {
+                  "$" : "0.900"
+                },
+                "inferenceprovenance" : {
+                  "$" : "null"
+                },
+                "provenanceaction" : {
+                  "@classid" : "sysimport:crosswalk:entityregistry",
+                  "@classname" : "Harvested",
+                  "@schemeid" : "dnet:provenanceActions",
+                  "@schemename" : "dnet:provenanceActions"
+                }
+              },
+              "rels" : null,
+              "children" : {
+                "instance" : {
+                  "accessright" : {
+                    "@classid" : "UNKNOWN",
+                    "@classname" : "unspecified",
+                    "@schemeid" : "dnet:access_modes",
+                    "@schemename" : "dnet:access_modes"
+                  },
+                  "collectedfrom" : {
+                    "@id" : "openaire____::5b0a44e9440d46c9597500f1bbfd2643",
+                    "@name" : "PubScholar"
+                  },
+                  "hostedby" : {
+                    "@id" : "openaire____::55045bd2a65019fd8e6741a755395c8c",
+                    "@name" : "Unknown Repository"
+                  },
+                  "dateofacceptance" : {
+                    "$" : "2025-01-01"
+                  },
+                  "instancetype" : {
+                    "@classid" : "Article",
+                    "@classname" : "Article",
+                    "@schemeid" : "dnet:publication_resource",
+                    "@schemename" : "dnet:publication_resource"
+                  },
+                  "alternateidentifier" : {
+                    "@classid" : "doi",
+                    "@classname" : "Digital Object Identifier",
+                    "@schemeid" : "dnet:pid_types",
+                    "@schemename" : "dnet:pid_types",
+                    "$" : "10.6052/0459-1879-24-552"
+                  },
+                  "refereed" : {
+                    "@classid" : "peerReviewed",
+                    "@classname" : "peerReviewed",
+                    "@schemeid" : "dnet:review_levels",
+                    "@schemename" : "dnet:review_levels"
+                  },
+                  "url" : [ {
+                    "$" : "https://lxxb.cstam.org.cn/article/doi/10.6052/0459-1879-24-552"
+                  }, {
+                    "$" : "https://doi.org/10.6052/0459-1879-24-552"
+                  } ],
+                  "webresource" : [ {
+                    "url" : {
+                      "$" : "https://lxxb.cstam.org.cn/article/doi/10.6052/0459-1879-24-552"
+                    }
+                  }, {
+                    "url" : {
+                      "$" : "https://doi.org/10.6052/0459-1879-24-552"
+                    }
+                  } ]
+                }
+              }
+            }
+          }
+        }
+      }, {
+        "header" : {
+          "dri:objIdentifier" : {
+            "$" : "735bb412454f::90876adf81c9561cc452c2c90df5de0c"
+          },
+          "dri:dateOfCollection" : {
+            "$" : "2026-12-26"
+          },
+          "dri:dateOfTransformation" : {
+            "$" : "2026-12-26"
+          }
+        },
+        "metadata" : {
+          "oaf:entity" : {
+            "@xsi:schemaLocation" : "http://namespace.openaire.eu/oaf https://www.openaire.eu/schema/1.0/oaf-1.0.xsd",
+            "oaf:result" : {
+              "collectedfrom" : {
+                "@id" : "openaire____::5b0a44e9440d46c9597500f1bbfd2643",
+                "@name" : "PubScholar"
+              },
+              "originalId" : [ {
+                "$" : "pubscholar:541213886d79359248cf5df9e93c74af"
+              }, {
+                "$" : "50|735bb412454f::90876adf81c9561cc452c2c90df5de0c"
+              } ],
+              "measure" : [ {
+                "@class" : "C5",
+                "@id" : "influence",
+                "@score" : "2.1220412E-9"
+              }, {
+                "@class" : "C5",
+                "@id" : "popularity",
+                "@score" : "1.8488089E-9"
+              }, {
+                "@class" : "C5",
+                "@id" : "influence_alt",
+                "@score" : 0
+              }, {
+                "@class" : "C5",
+                "@id" : "citationCount",
+                "@score" : 0
+              }, {
+                "@class" : "C5",
+                "@id" : "popularity_alt",
+                "@score" : "0.0"
+              }, {
+                "@class" : "C5",
+                "@id" : "impulse",
+                "@score" : 0
+              } ],
+              "title" : {
+                "@classid" : "main title",
+                "@classname" : "main title",
+                "@schemeid" : "dnet:dataCite_title",
+                "@schemename" : "dnet:dataCite_title",
+                "$" : "基于GCN-LSTM组合模型的基坑钢支撑轴力时空序列预测"
+              },
+              "bestaccessright" : {
+                "@classid" : "OPEN",
+                "@classname" : "Open Access",
+                "@schemeid" : "dnet:access_modes",
+                "@schemename" : "dnet:access_modes"
+              },
+              "creator" : [ {
+                "@rank" : 1,
+                "$" : "秦世伟"
+              }, {
+                "@rank" : 2,
+                "$" : "朱则匀"
+              }, {
+                "@rank" : 3,
+                "$" : "戴自立"
+              } ],
+              "dateofacceptance" : {
+                "$" : "2024-01-01"
+              },
+              "description" : {
+                "$" : "基坑钢支撑的轴力变化是反应基坑中内力变化的重要指标，也是基坑工程灾害防治的重点研究对象。由于土体力学性质的复杂性以及受力演化的不确定性，单纯通过监测和计算难以把握基坑中实际的内力变化趋势。已有研究表明支撑轴力的演化具有典型的时序特征，可使用时间序列预测模型对数据进行预测分析，但预测精度普遍不高。基坑中多个点位的支撑轴力变化往往具有明显的空间相关性，但现有的模型无法捕捉空间信息。为解决上述问题，使用图卷积神经网络（Graph Convolutional Neural Network， GCN）和长短期记忆网络（Long Short-Term Memory， LSTM），组合构建了能捕捉数据时间和空间特征的时空序列预测模型。该模型根据实际点位的空间信息构建了邻接矩阵并生成对应的空间特征，以支撑轴力，空间信息，温度作为输入特征，来预测支撑轴力的发展趋势。使用上海某车站项目中四个具有空间相关性的点位数据进行预测分析，并将组合模型的预测结果与实测数据、单一LSTM模型预测数据进行对比，结果表明：（1）组合模型的收敛速度更快，对于长周期的数据拟合能力更强，并且能更好的反应数据的波动性；（2）组合模型的精度高于仅考虑时间序列特征的单一LSTM模型，有效提高了支撑轴力数据的预测精度。该模型可为实际工程数值预测提供计算参考。"
+              },
+              "subject" : [ {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "空间特征"
+              }, {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "基坑工程"
+              }, {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "图卷积神经网络"
+              }, {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "长短期记忆网络"
+              }, {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "支撑轴力"
+              } ],
+              "language" : {
+                "@classid" : "chi/zho",
+                "@classname" : "Chinese",
+                "@schemeid" : "dnet:languages",
+                "@schemename" : "dnet:languages"
+              },
+              "relevantdate" : {
+                "@classid" : "issued",
+                "@classname" : "issued",
+                "@schemeid" : "dnet:dataCite_date",
+                "@schemename" : "dnet:dataCite_date",
+                "$" : "2024-01-01"
+              },
+              "resulttype" : {
+                "@classid" : "publication",
+                "@classname" : "publication",
+                "@schemeid" : "dnet:result_typologies",
+                "@schemename" : "dnet:result_typologies"
+              },
+              "resourcetype" : {
+                "@classid" : "publication",
+                "@classname" : "publication",
+                "@schemeid" : "dnet:result_typologies",
+                "@schemename" : "dnet:result_typologies"
+              },
+              "isgreen" : {
+                "$" : false
+              },
+              "openaccesscolor" : {
+                "$" : "gold"
+              },
+              "isindiamondjournal" : {
+                "$" : false
+              },
+              "publiclyfunded" : {
+                "$" : false
+              },
+              "journal" : {
+                "@ep" : 1264,
+                "@issn" : "1672-2132",
+                "@sp" : 1257,
+                "@vol" : 44,
+                "$" : "防灾减灾工程学报"
+              },
+              "datainfo" : {
+                "inferred" : {
+                  "$" : false
+                },
+                "deletedbyinference" : {
+                  "$" : false
+                },
+                "trust" : {
+                  "$" : "0.900"
+                },
+                "inferenceprovenance" : {
+                  "$" : "null"
+                },
+                "provenanceaction" : {
+                  "@classid" : "sysimport:crosswalk:entityregistry",
+                  "@classname" : "Harvested",
+                  "@schemeid" : "dnet:provenanceActions",
+                  "@schemename" : "dnet:provenanceActions"
+                }
+              },
+              "rels" : null,
+              "children" : {
+                "instance" : {
+                  "accessright" : {
+                    "@classid" : "OPEN",
+                    "@classname" : "Open Access",
+                    "@schemeid" : "dnet:access_modes",
+                    "@schemename" : "dnet:access_modes"
+                  },
+                  "collectedfrom" : {
+                    "@id" : "openaire____::5b0a44e9440d46c9597500f1bbfd2643",
+                    "@name" : "PubScholar"
+                  },
+                  "hostedby" : {
+                    "@id" : "doajarticles::9500241e8b66852a8cc8ddff5f2a9c42",
+                    "@name" : "Fangzai jianzai gongcheng xuebao"
+                  },
+                  "dateofacceptance" : {
+                    "$" : "2024-01-01"
+                  },
+                  "instancetype" : {
+                    "@classid" : "Article",
+                    "@classname" : "Article",
+                    "@schemeid" : "dnet:publication_resource",
+                    "@schemename" : "dnet:publication_resource"
+                  },
+                  "refereed" : {
+                    "@classid" : "peerReviewed",
+                    "@classname" : "peerReviewed",
+                    "@schemeid" : "dnet:review_levels",
+                    "@schemename" : "dnet:review_levels"
+                  },
+                  "url" : {
+                    "$" : "http://lib.cqvip.com/Qikan/Article/Detail?id=7200013374"
+                  },
+                  "webresource" : {
+                    "url" : {
+                      "$" : "http://lib.cqvip.com/Qikan/Article/Detail?id=7200013374"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }, {
+        "header" : {
+          "dri:objIdentifier" : {
+            "$" : "735bb412454f::93e4b7294336b7d0ab3723a07b7db6fd"
+          },
+          "dri:dateOfCollection" : {
+            "$" : "2026-12-26"
+          },
+          "dri:dateOfTransformation" : {
+            "$" : "2026-12-26"
+          }
+        },
+        "metadata" : {
+          "oaf:entity" : {
+            "@xsi:schemaLocation" : "http://namespace.openaire.eu/oaf https://www.openaire.eu/schema/1.0/oaf-1.0.xsd",
+            "oaf:result" : {
+              "collectedfrom" : {
+                "@id" : "openaire____::5b0a44e9440d46c9597500f1bbfd2643",
+                "@name" : "PubScholar"
+              },
+              "originalId" : [ {
+                "$" : "50|735bb412454f::93e4b7294336b7d0ab3723a07b7db6fd"
+              }, {
+                "$" : "pubscholar:15b64754cf750b582c7f3865a19e7bd3"
+              } ],
+              "measure" : [ {
+                "@class" : "C5",
+                "@id" : "influence",
+                "@score" : "2.1220412E-9"
+              }, {
+                "@class" : "C5",
+                "@id" : "popularity",
+                "@score" : "1.8488089E-9"
+              }, {
+                "@class" : "C5",
+                "@id" : "influence_alt",
+                "@score" : 0
+              }, {
+                "@class" : "C5",
+                "@id" : "citationCount",
+                "@score" : 0
+              }, {
+                "@class" : "C5",
+                "@id" : "popularity_alt",
+                "@score" : "0.0"
+              }, {
+                "@class" : "C5",
+                "@id" : "impulse",
+                "@score" : 0
+              } ],
+              "title" : {
+                "@classid" : "main title",
+                "@classname" : "main title",
+                "@schemeid" : "dnet:dataCite_title",
+                "@schemename" : "dnet:dataCite_title",
+                "$" : "一种基于动态异构图的谣言检测模型"
+              },
+              "bestaccessright" : {
+                "@classid" : "UNKNOWN",
+                "@classname" : "unspecified",
+                "@schemeid" : "dnet:access_modes",
+                "@schemename" : "dnet:access_modes"
+              },
+              "creator" : [ {
+                "@rank" : 1,
+                "$" : "朱文龙"
+              }, {
+                "@rank" : 2,
+                "$" : "陈羽中"
+              }, {
+                "@rank" : 3,
+                "$" : "饶孟宇"
+              } ],
+              "dateofacceptance" : {
+                "$" : "2024-01-01"
+              },
+              "description" : {
+                "$" : "随着互联网技术和自媒体行业的快速发展，人们可以方便快捷地从社交媒体中获取最新信息，但也让更多的谣言在网络中盛行.现有谣言检测模型多从文本内容、用户信息和传播模式中挖掘有效特征.然而，现有模型未充分学习文本的语义信息和谣言传播过程中的结构信息，并忽略了谣言传播的动态过程.针对上述问题，本文提出一种基于动态异构图的谣言检测模型DHGNN（Dynamic Heterogeneous Graph Neural Network）.首先，为了增强帖子的文本语义表示，本文提出一种多级注意力网络，引导模型关注源帖子和相应评论中关键的词和句子，充分学习源帖与相应评论之间的语义关联.其次，引入了基于异构图的图神经网络，通过对异构传播图中的用户、帖子节点和转发（或评论）关系进行建模，为不同类型的节点和边生成特定的表示，充分学习异构传播图中的结构信息.最后，提出一种基于旋转记忆单元的时序注意力，分别为每个异构传播图快照建立记忆，捕获谣言动态传播的演化模式.在Twitter15、Twitter16数据集上的实验结果表明，DHGNN模型的性能优于最新的对比模型."
+              },
+              "subject" : [ {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "多级注意力"
+              }, {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "异构传播图"
+              }, {
+                "@classid" : "FOS",
+                "@classname" : "Fields of Science and Technology classification",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "0202 electrical engineering, electronic engineering, information engineering"
+              }, {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "图神经网络"
+              }, {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "谣言检测"
+              }, {
+                "@classid" : "FOS",
+                "@classname" : "Fields of Science and Technology classification",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "02 engineering and technology"
+              }, {
+                "@classid" : "keyword",
+                "@classname" : "keyword",
+                "@schemeid" : "dnet:subject_classification_typologies",
+                "@schemename" : "dnet:subject_classification_typologies",
+                "$" : "时序注意力"
+              } ],
+              "language" : {
+                "@classid" : "chi/zho",
+                "@classname" : "Chinese",
+                "@schemeid" : "dnet:languages",
+                "@schemename" : "dnet:languages"
+              },
+              "relevantdate" : {
+                "@classid" : "issued",
+                "@classname" : "issued",
+                "@schemeid" : "dnet:dataCite_date",
+                "@schemename" : "dnet:dataCite_date",
+                "$" : "2024-01-01"
+              },
+              "resulttype" : {
+                "@classid" : "publication",
+                "@classname" : "publication",
+                "@schemeid" : "dnet:result_typologies",
+                "@schemename" : "dnet:result_typologies"
+              },
+              "resourcetype" : {
+                "@classid" : "publication",
+                "@classname" : "publication",
+                "@schemeid" : "dnet:result_typologies",
+                "@schemename" : "dnet:result_typologies"
+              },
+              "isgreen" : {
+                "$" : false
+              },
+              "isindiamondjournal" : {
+                "$" : false
+              },
+              "publiclyfunded" : {
+                "$" : false
+              },
+              "journal" : {
+                "@ep" : 326,
+                "@issn" : "1000-1220",
+                "@sp" : 319,
+                "@vol" : 45,
+                "$" : "小型微型计算机系统"
+              },
+              "datainfo" : {
+                "inferred" : {
+                  "$" : false
+                },
+                "deletedbyinference" : {
+                  "$" : false
+                },
+                "trust" : {
+                  "$" : "0.900"
+                },
+                "inferenceprovenance" : {
+                  "$" : "null"
+                },
+                "provenanceaction" : {
+                  "@classid" : "sysimport:crosswalk:entityregistry",
+                  "@classname" : "Harvested",
+                  "@schemeid" : "dnet:provenanceActions",
+                  "@schemename" : "dnet:provenanceActions"
+                }
+              },
+              "rels" : null,
+              "children" : {
+                "instance" : {
+                  "accessright" : {
+                    "@classid" : "UNKNOWN",
+                    "@classname" : "unspecified",
+                    "@schemeid" : "dnet:access_modes",
+                    "@schemename" : "dnet:access_modes"
+                  },
+                  "collectedfrom" : {
+                    "@id" : "openaire____::5b0a44e9440d46c9597500f1bbfd2643",
+                    "@name" : "PubScholar"
+                  },
+                  "hostedby" : {
+                    "@id" : "openaire____::55045bd2a65019fd8e6741a755395c8c",
+                    "@name" : "Unknown Repository"
+                  },
+                  "dateofacceptance" : {
+                    "$" : "2024-01-01"
+                  },
+                  "instancetype" : {
+                    "@classid" : "Article",
+                    "@classname" : "Article",
+                    "@schemeid" : "dnet:publication_resource",
+                    "@schemename" : "dnet:publication_resource"
+                  },
+                  "refereed" : {
+                    "@classid" : "peerReviewed",
+                    "@classname" : "peerReviewed",
+                    "@schemeid" : "dnet:review_levels",
+                    "@schemename" : "dnet:review_levels"
+                  },
+                  "url" : {
+                    "$" : "http://xwxt.sict.ac.cn/CN/Y2024/V45/I2/319"
+                  },
+                  "webresource" : {
+                    "url" : {
+                      "$" : "http://xwxt.sict.ac.cn/CN/Y2024/V45/I2/319"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      } ]
+    },
+    "browseResults" : null
+  }
+}

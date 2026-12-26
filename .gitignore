@@ -1,0 +1,39 @@
+# build output
+/serxng
+/serxng.exe
+/metasucherengine
+/metasucherengine.exe
+/bin/
+*.test
+
+# coverage
+coverage.out
+coverage.html
+*.coverprofile
+
+# scratch captures from engine parser work
+r1.json
+page.html
+.livetmp/
+
+# local configuration overrides and secrets
+*.local.yml
+settings.local.yml
+.env
+.env.*
+!.env.example
+
+# editor and OS noise
+.DS_Store
+.idea/
+.vscode/
+
+# scratch captures at the repo root (real assets live under docs/)
+/*.html
+/*.svg
+/*.json
+
+# local scratch
+*.log
+/tmp/
+frame_*.png

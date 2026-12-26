@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="{{.Locale}}" data-theme="{{.Theme}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{.T "footer.about"}} — {{.InstanceName}}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="searchbar">
+    <a class="brand" href="/">{{.InstanceName}}</a>
+    <span class="crumb">{{.T "footer.about"}}</span>
+  </div>
+</header>
+
+<main class="single about">
+  <h1>{{.InstanceName}}</h1>
+  <p class="muted">
+    A metasearch engine: one query, many engines, one merged and re-ranked
+    answer. No account, no profile, no advertising.
+  </p>
+
+  <dl class="facts">
+    <dt>Version</dt><dd>serxng {{.Version}}</dd>
+    <dt>Build</dt><dd>{{.GoVersion}}</dd>
+    <dt>Uptime</dt><dd>{{.Uptime}}</dd>
+    <dt>Engines</dt><dd>{{.EngineCount}} compiled in, {{.EnabledEngines}} enabled</dd>
+    <dt>Categories</dt><dd>{{.CategoryCount}}</dd>
+    <dt>Output formats</dt><dd>{{join .Formats ", "}}</dd>
+    <dt>Licence</dt><dd>AGPL-3.0-or-later</dd>
+  </dl>
+
+  <h2>{{.T "about.privacy_heading"}}</h2>
+  <ul class="plain">
+    <li>It is sent to the engines that serve the requested category — nothing else.</li>
+    <li>Nothing is written to disk; per-engine counters live in memory and reset on restart.</li>
+    <li>No cookie is set unless you save preferences, and that cookie is signed.</li>
+    <li>Result links are cleaned of tracking parameters before they are shown.</li>
+  </ul>
+
+  <h2>{{.T "about.by_category"}}</h2>
+  <table class="engines-table">
+    <thead>
+      <tr><th>Category</th><th>Engines</th></tr>
+    </thead>
+    <tbody>
+      {{range .AboutCategories}}
+        <tr>
+          <td>{{.Label}}</td>
+          <td>{{.Value}}</td>
+        </tr>
+      {{end}}
+    </tbody>
+  </table>
+
+  <h2>{{.T "about.credits"}}</h2>
+  <p class="muted small">
+    An independent Go implementation inspired by
+    <a href="https://github.com/searxng/searxng" rel="noopener noreferrer">SearXNG</a>
+    (AGPL-3.0-or-later). Engine request and parse knowledge was ported from it;
+    the Go implementation is original. This instance is distributed under the
+    same licence.
+  </p>
+</main>
+
+<footer class="bottom">
+  <span>{{.InstanceName}} · serxng {{.Version}}</span>
+  <span>·</span>
+  <a href="/">search</a>
+  <a href="/preferences">preferences</a>
+  <a href="/config">config</a>
+  <a href="/stats">stats</a>
+</footer>
+</body>
+</html>

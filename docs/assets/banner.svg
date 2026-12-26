@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="MetaSearchEngine — one binary, many engines, no tracking">
+  <title>MetaSearchEngine</title>
+  <defs>
+    <linearGradient id="b-bg" x1="0" y1="0" x2="1200" y2="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#070b16"/>
+      <stop offset="0.55" stop-color="#0b1226"/>
+      <stop offset="1" stop-color="#101a3a"/>
+    </linearGradient>
+    <linearGradient id="b-mark" x1="40" y1="40" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3b82f6"/>
+      <stop offset="0.55" stop-color="#4f46e5"/>
+      <stop offset="1" stop-color="#7c3aed"/>
+    </linearGradient>
+    <linearGradient id="b-text" x1="0" y1="0" x2="520" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#c7d2fe"/>
+    </linearGradient>
+    <pattern id="b-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0v32" fill="none" stroke="#ffffff" stroke-opacity="0.035" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="320" fill="url(#b-bg)"/>
+  <rect width="1200" height="320" fill="url(#b-grid)"/>
+  <circle cx="1060" cy="52" r="190" fill="#4f46e5" fill-opacity="0.16"/>
+  <circle cx="128" cy="308" r="160" fill="#3b82f6" fill-opacity="0.12"/>
+
+  <g transform="translate(72 82)">
+    <rect x="0" y="0" width="128" height="128" rx="30" fill="url(#b-mark)"/>
+    <g transform="translate(32 32) scale(2.6667)">
+      <g fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M19.07 4.93A10 10 0 0 0 6.99 3.34"/>
+        <path d="M4 6h.01"/>
+        <path d="M2.29 9.62a10 10 0 1 0 19.02-1.27"/>
+        <path d="M16.24 7.76a6 6 0 1 0-8.01 8.91"/>
+        <path d="M12 18h.01"/>
+        <path d="M17.99 11.66a6 6 0 0 1-2.22 5.01"/>
+        <path d="m13.41 10.59 5.66-5.66"/>
+      </g>
+    </g>
+  </g>
+
+  <text x="252" y="148" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="62" font-weight="700" letter-spacing="-1.6" fill="url(#b-text)">MetaSearchEngine</text>
+  <text x="254" y="192" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="23" fill="#94a3b8">One binary. Many engines. No tracking.</text>
+  <text x="254" y="236" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="17" fill="#a5b4fc">83 engines · 70 enabled · 20 locales · 816 tests</text>
+  <text x="254" y="272" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" fill="#64748b">Crafted by Tantra AI Labs</text>
+  <rect x="72" y="246" width="150" height="3" rx="1.5" fill="url(#b-mark)" opacity="0.85"/>
+</svg>

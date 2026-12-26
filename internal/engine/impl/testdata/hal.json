@@ -1,0 +1,228 @@
+{
+  "response":{
+    "numFound":1208,
+    "start":0,
+    "maxScore":12.070677,
+    "numFoundExact":true,
+    "docs":[{
+      "docid":"4642650",
+      "title_s":["Graph Neural Network, ChebNet, Graph Convolutional Network, and Graph Autoencoder: Tutorial and Survey"],
+      "abstract_s":["This is a tutorial paper on graph neural networks including ChebNet, graph convolutional network, graph attention network, and graph autoencoder. It starts with Laplacian of graph, graph Fourier transform, and graph convolution. Then, it is explained how Chebyshev polynomials are used in graph networks to have ChebNet. Afterwards, graph convolutional network and its general framework are introduced. Then, graph attention network is explained as a combination of attention mechanism and graph neural networks. Finally, graph reconstruction autoencoder and graph variational autoencoder are introduced."],
+      "authFullName_s":["Benyamin Ghojogh","Ali Ghodsi"],
+      "language_s":["en"],
+      "uri_s":"https://hal.science/hal-04642650v1",
+      "docType_s":"UNDEFINED",
+      "producedDate_s":"2024-07-10",
+      "producedDateY_i":2024
+    },{
+      "docid":"4827162",
+      "title_s":["Accelerate Model Parallel Deep Learning Training Using Effective Graph Traversal Order in Device Placement"],
+      "abstract_s":["Modern neural networks require long training to reach decent performance on massive datasets. One common approach to speed up training is model parallelization, where large neural networks are split across multiple devices. However, different device placements of the same neural network lead to different training times. Most of the existing device placement solutions treat the problem as sequential decision-making by traversing neural network graphs and assigning their neurons to different devices. This work studies the impact of neural network graph traversal orders on device placement. In particular, we empirically study how different graph traversal orders of neural networks lead to different device placements, which in turn affects the training time of the neural network. Our experiment results show that the best graph traversal order depends on the type of neural networks and their computation graphs features. In this work, we also provide recommendations on choosing effective graph traversal orders in device placement for various neural network families to improve the training time in model parallelization."],
+      "authFullName_s":["Tianze Wang","Amir H. Payberah","Desta Haileselassie Hagos","Vladimir Vlassov"],
+      "language_s":["en"],
+      "uri_s":"https://inria.hal.science/hal-04827162v1",
+      "docType_s":"COMM",
+      "doiId_s":"10.1007/978-3-031-16092-9_8",
+      "producedDate_s":"2022-06-13",
+      "producedDateY_i":2022
+    },{
+      "docid":"3247184",
+      "title_s":["GraphMix: Improved Training of GNNs for Semi-Supervised Learning"],
+      "abstract_s":["We present GraphMix, a regularization method for Graph Neural Network based semi-supervised object classification, whereby we propose to train a fully-connected network jointly with the graph neural network via parameter sharing and interpolation-based regularization. Further, we provide a theoretical analysis of how GraphMix improves the generalization bounds of the underlying graph neural network, without making any assumptions about the \"aggregation\" layer or the depth of the graph neural networks. We experimentally validate this analysis by applying GraphMix to various architectures such as Graph Convolutional Networks, Graph Attention Networks and Graph-U-Net. Despite its simplicity, we demonstrate that GraphMix can consistently improve or closely match state-of-the-art performance using even simpler architectures such as Graph Convolutional Networks, across three established graph benchmarks: Cora, Citeseer and Pubmed citation network datasets, as well as three newly proposed datasets: Cora-Full, Co-author-CS and Co-author-Physics."],
+      "authFullName_s":["Vikas Verma","Meng Qu","Kenji Kawaguchi","Alex Lamb","Yoshua Bengio","Juho Kannala","Jian Tang"],
+      "language_s":["en"],
+      "uri_s":"https://hal.science/hal-03247184v1",
+      "docType_s":"COMM",
+      "producedDate_s":"2021-02-02",
+      "producedDateY_i":2021
+    },{
+      "docid":"4018740",
+      "title_s":["Energy-Efficient VNF Deployment for Graph-Structured SFC Based on Graph Neural Network and Constrained Deep Reinforcement Learning"],
+      "abstract_s":["Network Function Virtualization (NFV), which decouples network functions from hardware and transforms them into hardware-independent Virtual Network Functions (VNF), is a crucial technology for many emerging networking domains, such as 5G, edge computing and data-center network. Service Function Chaining (SFC) is the ordered set of VNFs. The VNF deployment problem is to find the optimal deployment strategy of VNFs in SFC while guaranteeing the Service-Level Agreements (SLAs). Existing VNF deployment researches mainly focus on sequences of VNFs without energy consideration. However, with the rapid development of application requirement, the SFCs evolve from sequence to dynamic graph and the service providers become more and more sensitive to the energy consumption in NFV. Therefore, in this paper, we identify the Energy-efficient Graph-structured SFC problem (EG-SFC) and formulate it as a Combinatorial Optimization Problem (COP). Benefiting from the recent advances in machine learning for COP, we propose an end-to-end Graph Neural Network (GNN) based on constrained Deep Reinforcement Learning (DRL) method to solve EG-SFC. Our method leverages the Graph Convolutional Network (GCN) to represent the Q-network of Double Deep Q-Network (DDQN) in DRL. The mask mechanism is proposed to deal with the resources constraints in COP. The experimental results show that the proposed method can deal with unseen SFC graphs and achieve better performances than greedy algorithm and traditional DDQN."],
+      "authFullName_s":["Siyu Qi","Shuopeng Li","Shaofu Lin","Mohand Yazid Saidi","Ken Chen"],
+      "language_s":["en"],
+      "uri_s":"https://hal.science/hal-04018740v1",
+      "docType_s":"COMM",
+      "doiId_s":"10.23919/APNOMS52696.2021.9562610",
+      "producedDate_s":"2021-09-08",
+      "producedDateY_i":2021
+    },{
+      "docid":"4652014",
+      "title_s":["MARKOV PROCESSES AND BRAIN NETWORK HUBS"],
+      "abstract_s":["Current concepts of neural networks have emerged over two centuries of progress beginning with the neural doctrine to the idea of neural cell assemblies. Presently the model of neural networks involves distributed neural circuits of nodes, hubs, and connections that are dynamic in different states of brain function. Advances in neurophysiology, neuroimaging and the field of connectomics have given impetus to the application of mathematical concepts of graph theory. Current approaches do carry limitations and inconsistency in results achieved. We model the neural network of the brain as a directed graph and attach a matrix (called the Markov matrix) of transition probabilities (determined by the synaptic strengths) to every pair of distinct nodes giving rise to a discrete Markov process. We postulate that the network hubs are the nodes with the highest probabilities given by the stationary distribution of Markov theory. We also derive a new upper bound for the diameter of a graph in terms of the eigenvalues of the Markov matrix."],
+      "authFullName_s":["Ram Murty","Narayan Prasad"],
+      "language_s":["en"],
+      "uri_s":"https://hal.science/hal-04652014v1",
+      "docType_s":"UNDEFINED",
+      "producedDate_s":"2024-07-17",
+      "producedDateY_i":2024
+    },{
+      "docid":"2526440",
+      "title_s":["Reduced Bond Graph via machine learning for nonlinear multiphysics dynamic systems"],
+      "abstract_s":["We propose a machine learning approach aiming at reducing Bond Graphs. The output of the machine learning is a hybrid modeling that contains a reduced Bond Graph coupled to a simple artificial neural network. The proposed coupling enables knowledge continuity in machine learning. In this paper, a neural network is obtained by a linear calibration procedure. We propose a method that contains two training steps. First, the method selects the components of the original Bond Graph that are kept in the Reduced Bond Graph. Secondly, the method builds an artificial neural network that supplements the reduced Bond Graph. Because the output of the machine learning is a hybrid model, not solely data, it becomes difficult to use a usual Backpropagation Through Time to calibrate the weights of the neural network. So, in a first attempt, a very simple neural network is proposed by following a model reduction approach. We consider the modeling of the automotive cabins thermal behavior. The data used for the training step are obtained via solutions of differential algebraic equations by using a design of experiment. Simple cooling simulations are run during the training step. We show a simulation speed-up when the reduced bond graph is used to simulate the driving cycle of the WLTP vehicles homologation procedure, while preserving accuracy on output variables. The variables of the original Bond Graph are split into a set of primary variables, a set of secondary variables and a set of tertiary variables. The reduced bond graph contains all the primary variables, but none of the tertiary variables. Secondary variables are coupled to primary ones via an artificial neural network. We discuss the extension of this coupling approach to more complex artificial neural networks."],
+      "authFullName_s":["Youssef Hammadi","David Ryckelynck","Amin El-Bakkali"],
+      "language_s":["en"],
+      "uri_s":"https://minesparis-psl.hal.science/hal-02526440v1",
+      "docType_s":"UNDEFINED",
+      "producedDate_s":"2020-03-28",
+      "producedDateY_i":2020
+    },{
+      "docid":"5507758",
+      "title_s":["Graph Neural Networks-Based Multilabel Classification of Citation Network"],
+      "abstract_s":["There is an increasing number of applications where data can be represented as graphs. Besides, it is well-known that artificial intelligence approaches have become a very active and promising research field, mostly due to deep learning technologies. However popular deep learning architectures were designed to treat mostly image and text data. Graph Neural Network is the branch of machine learning which builds neural networks for graph data. In this context, many authors have recently proposed to adapt existing approaches to graphs and networks. In this paper we train three models of Graph Neural Networks on an academic citation network of Computer Science papers, and we explore the advantages of turning the problem into a multilabel classification problem."],
+      "authFullName_s":["Guillaume Lachaud","Patricia Conde-Cespedes","Maria Trocan"],
+      "language_s":["en"],
+      "uri_s":"https://hal.science/hal-05507758v1",
+      "docType_s":"COMM",
+      "doiId_s":"10.1007/978-3-031-21967-2_11",
+      "producedDate_s":"2022-11-28",
+      "producedDateY_i":2022
+    },{
+      "docid":"4447629",
+      "title_s":["Sparsifying the Update Step in Graph Neural Networks"],
+      "abstract_s":["Message-Passing Neural Networks (MPNNs), the most prominent Graph Neural Network (GNN) framework, celebrate much success in the analysis of graph-structured data. Concurrently, the sparsification of Neural Network models attracts a great amount of academic and industrial interest. In this paper we conduct a structured, empirical study of the effect of sparsification on the trainable part of MPNNs known as the Update step. To this end, we design a series of models to successively sparsify the linear transform in the Update step. Specifically, we propose the ExpanderGNN model with a tuneable sparsification rate and the Activation-Only GNN, which has no linear transform in the Update step. In agreement with a growing trend in the literature the sparsification paradigm is changed by initialising sparse neural network architectures rather than expensively sparsifying already trained architectures. Our novel benchmark models enable a better understanding of the influence of the Update step on model performance and outperform existing simplified benchmark models such as the Simple Graph Convolution. The ExpanderGNNs, and in some cases the Activation-Only models, achieve performance on par with their vanilla counterparts on several downstream tasks, while containing significantly fewer trainable parameters. Our code is publicly available at: https://github.com/ChangminWu/ExpanderGNN."],
+      "authFullName_s":["Johannes Lutzeyer","Changmin Wu","Michalis Vazirgiannis"],
+      "language_s":["en"],
+      "uri_s":"https://hal.science/hal-04447629v1",
+      "docType_s":"COMM",
+      "producedDate_s":"2022-04-29",
+      "producedDateY_i":2022
+    },{
+      "docid":"4731936",
+      "title_s":["Implementing a CTL Model Checker with $\\mu \\mathcal {G}$, a Language for Programming Graph Neural Networks"],
+      "abstract_s":["A graph neural network is a deep learning architecture operating on graph-structured data. While they have achieved impressive results in many application domains, their applicability is limited when one needs to perform symbolic and semantic reasoning, for example, in model checking. We propose an approach based on the idea that graph neural networks can be programmed. We introduce $\\mu \\mathcal {G}$, a simple language inspired by modal $\\mu $-calculus that can be compiled, via TensorFlow, in a graph neural network that can be efficiently run on parallel architectures. To demonstrate our method, we use our language to implement a Computation Tree Logic model checker. A benchmark from the Model Checking Contest is used to show that the performance of the resulting tool outperforms that of other model checkers."],
+      "authFullName_s":["Matteo Belenchia","Flavio Corradini","Michela Quadrini","Michele Loreti"],
+      "language_s":["en"],
+      "uri_s":"https://inria.hal.science/hal-04731936v1",
+      "docType_s":"COMM",
+      "doiId_s":"10.1007/978-3-031-35355-0_4",
+      "producedDate_s":"2023-06-19",
+      "producedDateY_i":2023
+    },{
+      "docid":"4994262",
+      "title_s":["Spatial domain prediction of optimal MIMO beam alignment pairs in D2D networks"],
+      "abstract_s":["<div><p>The problem of resource-efficient beam alignment is a long standing one within massive MIMO (mMIMO) enabled wireless communication networks. In device-to-device enabled networks, the beam alignment problem is repeated for every new pair that appears and wishes to communicate, leading to a seemingly unbounded resource expenditure as the network grows dense. In this paper, we develop a new approach that uses the implicit geometric structure of such networks to break the spell. Instead of combatting it, our method exploits densification to facilitate alignment with minimal resources. Assuming a static (or slow varying) network, the intuition behind our approach is to utilize the beam alignment solutions at prior device pairs to predict optimal alignment in future pairs at independent new locations. We show the equivalence between this problem and a non-linear matrix completion (MC) problem under some sparsity condition. In order to solve it, we design a MC technique based on attention-based graph neural network (GNN) which proves effective to predict optimal beam pairs with little sideinformation.</p></div>"],
+      "authFullName_s":["Chenyuan Feng","David Gesbert"],
+      "language_s":["en"],
+      "uri_s":"https://hal.science/hal-04994262v1",
+      "docType_s":"COMM",
+      "doiId_s":"10.1109/GLOBECOM52923.2024.10901404",
+      "producedDate_s":"2024-12-08",
+      "producedDateY_i":2024
+    },{
+      "docid":"4515171",
+      "title_s":["The application of heterogeneous graph neural network and deep reinforcement learning in hybrid flow shop scheduling problem"],
+      "abstract_s":["The hybrid flow shop scheduling problem (HFSP) is a fundamental optimization problem in the process industries. HFSP needs to consider both job selection and machine allocation. The existing HFSP solution methods represented by deep reinforcement learning (DRL) are challenging to extract complex state features and lack certain adaptability in dealing with large-scale HFSP. To solve HFSP with a large scale and relatively strong flexibility, we propose an end-to-end DRL architecture based on the heterogeneous graph neural network to learn an optimal scheduling policy. First of all, by adding a set of machine nodes, the disjunctive graph of the traditional flexible scheduling problem is extended and transformed into a heterogeneous graph, which intuitively represents the allocation relationship between operations and machines, and it is regarded as the scheduling state at different times; secondly, a new HFSP heterogeneous graph neural network (HGNN) algorithm is established to embed potential relationships between different types of nodes and edges, and an embedding of the entire graph is generated; finally, we use the graph-level representation vectors of heterogeneous graphs as input to the proximal policy optimization (PPO) algorithm for learning the optimal scheduling policy. The experimental results show that compared with several well-known heuristic algorithms, the scheduling policy obtained by the architecture through learning can have good generalization performance in simple and complex problems, respectively, and has a relatively high solution efficiency."],
+      "journalTitle_s":"Computers & Industrial Engineering",
+      "authFullName_s":["Yejian Zhao","Xiaochuan Luo","Yulin Zhang"],
+      "language_s":["en"],
+      "uri_s":"https://u-picardie.hal.science/hal-04515171v1",
+      "docType_s":"ART",
+      "doiId_s":"10.1016/j.cie.2023.109802",
+      "producedDate_s":"2024-01",
+      "producedDateY_i":2024
+    },{
+      "docid":"5416765",
+      "title_s":["A deep reinforcement learning optimization algorithm based on heterogeneous graph neural network for hybrid flow shop scheduling problem with finite transportation resources"],
+      "abstract_s":["In many actual process industries, transportation equipment represented by automated guided vehicles (AGVs) is widely used. However, current related research rarely considers the coordinated scheduling optimization of AGVs and production equipment. To this end, the hybrid flow shop scheduling problem (HFSP) with finite transportation resources (HFSP-FTR) in process industries is considered in this paper. Since it is necessary to consider the coordinated scheduling optimization of machines and AGVs at the same time, an end-to-end deep reinforcement learning scheduling method based on a heterogeneous graph neural network is proposed. First, a heterogeneous graph model capable of expressing any HFSP-FTR instance is constructed to visually represent the allocation relationship among jobs, machines, and AGVs. Second, a Markov decision process is formulated for solving HFSP-FTR, which specifically encompasses state features based on the heterogeneous graph model and a novel representation method for composite scheduling actions. Then, a novel heterogeneous graph neural network framework that can parallelly embed nodes of various types is proposed, aiming to derive graph-level embeddings for HFSP-FTR instances. Finally, a policy network is designed to obtain the probability distribution of each composite scheduling action being executed, and a deep reinforcement learning framework based on the multi-actor network is proposed for training. The results of numerical simulation experiments conducted on test instances with varying types demonstrate that the proposed method can acquire effective and highly generalized scheduling strategies in terms of makespan performance, outperforming other scheduling algorithms that are widely applied regarding the quality of scheduling solutions and other aspects."],
+      "journalTitle_s":"Engineering Applications of Artificial Intelligence",
+      "authFullName_s":["Yejian Zhao","Xiaochuan Luo","Weixiang Xu","Yulin Zhang"],
+      "language_s":["en"],
+      "uri_s":"https://hal.science/hal-05416765v1",
+      "docType_s":"ART",
+      "doiId_s":"10.1016/j.engappai.2025.112096",
+      "producedDate_s":"2025-12",
+      "producedDateY_i":2025
+    },{
+      "docid":"3346018",
+      "title_s":["Analyzing and improving graph neural networks","Réseaux de neurones sur graphes : analyse et contributions"],
+      "abstract_s":["Although theorised about fifteen years ago, the scientific community’s interest for graph neural networks has only really taken off recently. Those models aim to transpose the representation learning capacity inherent in deep neural network onto graph data, via the learning of hidden states associated with the graph nodes. These hidden states are computed and updated according to the information contained in the neighborhoud of each node.This recent interest for graph neural networks (GNNs) has led to a \"jungle\" of models and frameworks, making this field of research sometimes confusing. Historically, two main strategies have been explored : the spatial GNNs on one side and the spectral GNNs on the other side. Spatial GNNs, sometimes also called Message Passing Neural Network, are based on the computation of a message which agregates the information contained in the neighborhoud of each node. On the other side, spectral GNNs are based on the spectral graph theory and thus on the graph Laplacian. The eigendecomposition of the graph Laplacian allows to define a graph Fourier transform and its inverse. From these transforms, different filters can be applied on the graph, leading to similar result than filtering on images or signals. In this thesis, we begin by introducing a third category, called spectral rooted spatial convolution. Indeed, some recent methods are taking root in the spectral domain while avoiding to compute the eigendecomposition of the graph Laplacian. This third category leads to question about the fundamental difference between spectral and spatial GNNs. We answer this question by proposing a general model unifying both strategies, showing notably that spectral GNNs are a particular case of spatial GNNs. This unified model also allowed us to propose a spectral analysis of some popular GNNs in the scientificcommunitic, namely GCN, GIN, GAT, ChebNet and CayleyNet. This analysis shows that spatial models are limited to low-pass and high-pass filtering, while spectral models can produce any kind of filters. Those results are then found with the presentation of a toy problem, showing in the first instance the limitation of spatial models to define pass-band filters, and the importance of designing such filters. Those results have led us to propose a method allowing any kind of filter, while limiting the network’s number of parameters. Indeed, even though spectral models are able to design any kind of filtering, each new filter require the add of a new weight matrix in the neural network. In order to reduce the number of parameters, we propose to adapt Depthwise Separable Convolution to graphs through a method called Depthwise Separable Graph Convolution Network. This method is evaluated on both transductive and inductive learning, outperforming state-of-the-arts results.Finally, we propose a method defined in the spatial domain in order to take into account edge attributes. Indeed, this issue has been little studied by the scientific community, and the number of methods allowing to include edge attributes is very small. Our proposal, called Edge Embedding Graph Neural Network, consists in embedding edge attributes into a new space through a first neural network, before using the extracted features in a GNN. This method is evaluated on a particular problem of symbol detection in a graph.","Bien que théorisés il y a une quinzaine d’années, l’intérêt de la communauté scientifique pour les réseaux de neurones sur graphes n’a connu un réel essor que très récemment. De tels modèles visent à transposer les capacités d’apprentissage de représentation inhérentes aux réseaux de neurones profonds sur des données de type graphes, via l’apprentissage d’états cachés associés aux nœuds du graphe. Ces états cachés sont calculés et mis à jour en fonction des informations contenues dans le voisinage de chacun des nœuds. Ce récent intérêt pour les réseaux de neurones sur graphes (GNN) a conduit à une \"jungle\" de modèles et de méthodes, rendant le domaine de recherche parfois confus. Historiquement, deux principales stratégies ont été explorées : les réseaux spatiaux et les réseaux spectraux. Les réseaux spatiaux, parfois appelés \"message passing neural network\", sont basés sur le calcul d’un message agrégeant l’information contenue dans le voisinage de chacun des nœuds. Ce message est ensuite utilisé afin de mettre à jour les états cachés des différents nœuds du graphe. Les réseaux spectraux quant à eux sont basés sur la théorie spectrale des graphes et reposent donc sur le Laplacien du graphe. La décomposition en valeurs/vecteurs propres du Laplacien permet notamment de définir une transformée de Fourier sur graphe ainsi qu’une transformée inverse. À partir de ces transformées, différents filtrages peuvent être appliqués sur le graphe, obtenant des résultats similaires au filtrage sur une image ou sur un signal. Dans cette thèse, nous commençons par introduire une troisième catégorie, appelée spectral-rooted spatial convolution. En effet, certaines méthodes récentes prennent racine dans le domaine spectral tout en évitant le calcul de la décomposition en vecteurs propres du Laplacien. Cette troisième catégorie nous amène à nous poser la question de la différence fondamentale entre les réseaux de neurones spatiaux et réseaux de neurones spectraux. Nous répondons à cette question par la proposition d’un modèle général unifiant les deux stratégies, montrant notamment que les modèles spectraux sont un cas particulier des modèles spatiaux. Ce cadre unifié nous a par ailleurs permis de proposer une analyse spectrale de plusieurs modèles de GNN populaires dans la communauté scientifique, à savoir GCN, GIN, GAT, Chebnet et CayleyNet. Cette analyse montre que les modèles spatiaux sont limités aux filtrages passe-bas et passe haut, tandis que les modèles spectraux sont capables de réaliser n’importe quel type de filtres. Ces résultats sont ensuite retrouvés avec la présentation d’un problème jouet, montrant dans un premier temps la limitation des modèles spatiaux à définir des filtres passe-bande et l’importance que peut revêtir l’utilisation de tels filtres.Ces résultats nous ont amenés à proposer une méthode capable de réaliser n’importe quel type de filtrage, tout en limitant le nombre de paramètres du réseau. En effet, bien que les modèles spectraux soient capables de réaliser tout type de filtrage, l’ajout d’un nouveau filtre requiert l’ajout d’une nouvelle matrice de poids dans le réseau de neurones. Afin de réduire le nombre de paramètres, nous proposons l’adaptation des Depthwise Separable Convolution aux graphes via une méthode intitulée Depthwise Separable Graph Convolution Network. Cette méthode a été évaluée à la fois en apprentissage transductif et en apprentissage inductif, et obtient des résultats supérieurs à l’état de l’art sur les datasets testés. Enfin, nous proposons une méthode définie dans le domaine spatial afin de prendre en compte les attributs d’arcs. En effet, cette problématique a été peu étudiée par la communauté scientifique, et le nombre de méthodes proposant d’inclure ces informations est très réduit."],
+      "authFullName_s":["Guillaume Renton"],
+      "language_s":["en"],
+      "uri_s":"https://theses.hal.science/tel-03346018v1",
+      "docType_s":"THESE",
+      "doiId_s":"10.70675/e5978f02z5c61z4768zb855z5c9574d2cea4",
+      "producedDate_s":"2021-07-08",
+      "producedDateY_i":2021
+    },{
+      "docid":"4994357",
+      "title_s":["Coordinated Machine Learning for Energy Efficient D2D Communication"],
+      "abstract_s":["<div xmlns=\"http://www.tei-c.org/ns/1.0\"><p>The problem of resource-efficient beam alignment is a long standing one within massive MIMO (mMIMO) enabled wireless communication networks. In device-to-device enabled networks, the beam alignment problem is repeated for every new pair that appears and wishes to communicate, leading to a seemingly unbounded resource expenditure as the network grows dense. In this paper, we develop a new approach that uses the implicit geometric structure of such networks to break the spell. Instead of combatting it, our method exploits densification to facilitate alignment with minimal resources. Assuming a static (or slow varying) network, the intuition behind our approach is to utilize the beam alignment solutions at prior device pairs to predict optimal alignment in future pairs at independent new locations. We show the equivalence between this problem and a non-linear matrix completion (MC) problem under some sparsity condition. In order to solve it, we design a MC technique based on attention-based graph neural network (GNN) which proves effective to predict optimal beam pairs with little sideinformation.</p></div>"],
+      "journalTitle_s":"IEEE Wireless Communications Letters",
+      "authFullName_s":["Ishtiaq Ahmad","Zdenek Becvar","Pavel Mach","David Gesbert"],
+      "language_s":["en"],
+      "uri_s":"https://hal.science/hal-04994357v1",
+      "docType_s":"ART",
+      "doiId_s":"10.1109/LWC.2024.3377444",
+      "producedDate_s":"2024-03-14",
+      "producedDateY_i":2024
+    },{
+      "docid":"5892390",
+      "title_s":["C-TGN+: A Continuous-Time Dynamic Graph Neural Network with Temporal Centrality Enrichment for Intrusion Detection in IoT Networks"],
+      "abstract_s":["Network intrusion detection in IoT environments faces a fundamental trade-off between detection accuracy and deployability. Recent graph-based intrusion detection systems achieve high accuracy by enriching graph neural networks with centrality measures computed on a static communication graph. However, these approaches rely on a graph constructed once from the training data, preventing them from handling previously unseen devices and processing network traffic in real time. This paper addresses these limitations in three stages: first, by extending the static centrality-enrichment paradigm with temporal graph descriptors; second, by identifying two inherent limitations of static graph representations, non-inductivity and structural staleness, that motivate the transition toward continuous-time dynamic graphs; and finally, by proposing C-TGN+, a continuoustime dynamic graph neural network that combines a Temporal Graph Network backbone with temporal centrality derivatives. The proposed architecture preserves the high detection accuracy of static centrality-based methods while enabling fully streaming, inductive intrusion detection on commodity hardware. On CIC-IDS-2017, C-TGN+ achieves an FPR of 0.086%, an FNR of 0.000%, and an AUC of 1.0000 with an average inference latency of 0.0775 ms per flow (12,901 flows/s) on a single RTX 3060 GPU. On the cross-dataset benchmark NF-UQ-NIDS-v2, it further demonstrates strong adaptability after retraining, achieving an AP of 0.9686. The proposed system is additionally validated through an end-to-end deployment comprising a virtual attack-simulation environment and a real-time monitoring dashboard operating on live network traffic."],
+      "authFullName_s":["Lydia Houyem Bouchelarem","Hamdan Bensenane","Zakariya Ghalmane","Mohamed El Amine Brahmia"],
+      "language_s":["en"],
+      "uri_s":"https://hal.science/hal-05892390v1",
+      "docType_s":"COMM",
+      "doiId_s":"10.1109/CyMaEn69506.2026.11798519",
+      "producedDate_s":"2026-10-11",
+      "producedDateY_i":2026
+    },{
+      "docid":"5550996",
+      "title_s":["Guiding Word Equation Solving using Graph Neural Networks"],
+      "abstract_s":["This paper proposes a Graph Neural Network-guided algorithm for solving word equations, based on the well-known Nielsen transformation for splitting equations. The algorithm iteratively rewrites the first terms of each side of an equation, giving rise to a tree-like search space. The choice of path at each split point of the tree significantly impacts solving time, motivating the use of Graph Neural Networks (GNNs) for efficient split decision-making. Split decisions are encoded as multiclassification tasks, and five graph representations of word equations are introduced to encode their structural information for GNNs. The algorithm is implemented as a solver named DragonLi. Experiments are conducted on artificial and real-world benchmarks. The algorithm performs particularly well on satisfiable problems. For single word equations, DragonLi can solve significantly more problems than well-established string solvers. For the conjunction of multiple word equations, DragonLi is competitive with state-of-the-art string solvers."],
+      "authFullName_s":["Parosh Aziz Abdulla","Mohamed Faouzi Atig","Julie Cailler","Chencheng Liang","Philipp Rümmer"],
+      "language_s":["en"],
+      "uri_s":"https://hal.science/hal-05550996v1",
+      "docType_s":"COMM",
+      "doiId_s":"10.1007/978-3-031-78709-6_14",
+      "producedDate_s":"2024-10-21",
+      "producedDateY_i":2024
+    },{
+      "docid":"4680759",
+      "title_s":["Hypergraph based learning method : Embedding, Clustering, and Classification","Méthode d'apprentissage basée sur l'hypergraphes : intégration, regroupement et classification"],
+      "abstract_s":["From 2000 to 2010, graph Laplacians had been widely used in dimensional reduction methods, clustering methods, and semi-supervised learning (i.e., Laplacian Eigenmaps, spectral clustering, and graph-based semi-supervised learning). The applications of these methods are huge such as image retrieval (Laplacian Eigenmaps), speech separation (spectral clustering), and protein function prediction (graph Laplacian based semi-supervised learning method). In this thesis, the dimensional reduction methods, clustering methods, and classification methods for hypergraph data structure (i.e., utilizing the hypergraph Laplacian) will be developed. This work includes the classic machine learning methods and modern deep learning methods for hypergraph data structure.In specific, first, the definitions of the three hypergraph Laplacians will be represented clearly. Next, the novel weighted un-normalized hypergraph Laplacian Eigenmaps and the weighted un-normalized hypergraph Laplacian based semi-supervised learning method will be developed and represented clearly. Last but not least, these proposed algorithms will be tested on the zoo dataset available from UCI repository and the tiny version of the 20 newsgroups dataset.Second, the definitions of the gradient and divergence operators of hypergraph will be introduced. Next, the definition of Laplace operator of hypergraph and its properties will be represented. Then, the definition of the curvature operator of hypergraph and its properties will be shown clearly. Next, the definition of the p-Laplace operator of hypergraph and its properties will be presented. Then, we will show how to derive the algorithm of the un-normalized hypergraph p-Laplacian based semi-supervised learning method from the regularization framework. Finally, the accuracy performance measures of the un-normalized hypergraph Laplacian based semi-supervised learning algorithm (i.e., the current state of art method) will be compared with the un-normalized hypergraph p-Laplacian based semi-supervised learning algorithms (i.e., our proposed methods).Third, the clustering problem will be defined and the novel graph/hypergraph convolutional neural network-based clustering technique will be represented clearly. Next, the two Citeseer dataset and the Cora dataset that will be used in this part will be described. Finally, the performance of the hypergraph convolutional neural network based-clustering technique (i.e., our proposed method) will be compared with the performances of the graph convolutional neural network based-clustering technique, the k-means clustering technique and the spectral clustering technique testing on these two Citeseer and Cora datasets.Fourth, the neural network/deep learning methods for hypergraph data structure are developed and represented clearly and will be utilized to solve the classification task. In details, these methods are utilized to solve the image classification task.Finally, the neural network/deep learning methods for directed hypergraph data structure are developed and represented clearly and will be utilized to solve the classification task."],
+      "authFullName_s":["Loc Tran"],
+      "language_s":["en"],
+      "uri_s":"https://theses.hal.science/tel-04680759v1",
+      "docType_s":"THESE",
+      "doiId_s":"10.70675/ff3c4d6bz5497z4571z9527zcab59661158e",
+      "producedDate_s":"2023-03-25",
+      "producedDateY_i":2023
+    },{
+      "docid":"2175989",
+      "title_s":["Graph Neural Solver for Power Systems"],
+      "abstract_s":["We propose a neural network architecture that emulates the behavior of a physics solver that solves electricity differential equations to compute electricity flow in power grids (so-called \"load flow\"). Load flow computation is a well studied and understood problem, but current methods (based on Newton-Raphson) are slow. With increasing usage expectations of the current infrastructure, it is important to find methods to accelerate computations. One avenue we are pursuing in this paper is to use proxies based on \"graph neural networks\". In contrast with previous neural network approaches, which could only handle fixed grid topologies, our novel graph-based method, trained on data from power grids of a given size, generalizes to larger or smaller ones. We experimentally demonstrate viability of the method on randomly connected artificial grids of size 30 nodes. We achieve better accuracy than the DC-approximation (a standard benchmark linearizing physical equations) on random power grids whose size range from 10 nodes to 110 nodes, the scale of real-world power grids. Our neural network learns to solve the load flow problem without overfitting to a specific instance of the problem."],
+      "authFullName_s":["Balthazar Donon","Benjamin Donnot","Isabelle Guyon","Antoine Marot"],
+      "language_s":["en"],
+      "uri_s":"https://hal.science/hal-02175989v1",
+      "docType_s":"COMM",
+      "doiId_s":"10.1109/IJCNN.2019.8851855",
+      "producedDate_s":"2019-07-14",
+      "producedDateY_i":2019
+    },{
+      "docid":"4929581",
+      "title_s":["GNN graph structures in network anomaly detection","Structure de graph pour GNN dans les réseaux en détection d'anomalies"],
+      "abstract_s":["<div><p>The rise of xG networks has brought unprecedented capabilities in wireless communication, but the complexity of 5G and beyond 5G networks introduces challenges in ensuring reliability and performance. In this article, we propose a new approach to network anomaly detection by leveraging Graph Neural Networks (GNNs) and graph structure learning. GNNs are well-suited for capturing relationships in graph-structured data, making them an effective tool for detecting complex patterns in network behavior. We introduce a novel graph structure extracting feature semantics and demonstrate the effectiveness of GNNs in network anomaly detection. We show we can improve the accuracy up to 4% thanks to the proposed graph structure. The source code is available at https://github.com/Killiancressant/graph4 anomaly detection.</p></div>"],
+      "authFullName_s":["Killian Cressant","Pedro Braconnot Velloso","Stefano Secci"],
+      "language_s":["en"],
+      "uri_s":"https://hal.science/hal-04929581v1",
+      "docType_s":"COMM",
+      "doiId_s":"10.1109/NOMS57970.2025.11073640",
+      "producedDate_s":"2025-05-12",
+      "producedDateY_i":2025
+    },{
+      "docid":"5514287",
+      "title_s":["ADAP-GNN: Adaptive property-aware graph neural network for intrusion detection in IoT networks"],
+      "abstract_s":["New and sophisticated attacks are threatening Internet of Things (IoT) networks, compromising the security and trustworthiness of devices. Consequently, Network Intrusion Detection Systems (NIDS) have become critical for protecting these networks, and AI-based NIDS have emerged as a promising solution. A relatively new subfield of deep learning, Graph Neural Networks (GNNs), has further advanced this field by capturing the complex relational patterns in network data. Architectures like GraphSAGE, which employs neighborhood sampling at the node level, and Graph Attention Networks (GAT), which use an attention mechanism to emphasize important nodes, have demonstrated impressive performance across various applications. However, these architectures have not yet been fully explored in the context of NIDS. Additionally, no single GNN architecture is universally optimal across all networks, as their performance depends on the specific graph properties of the network. To address these challenges, a novel framework is proposed encompassing two main aspects: (i) adaptation of the GNN architectures for Intrusion Detection in IoT networks, (ii) dynamic selection of the most suitable GNN configuration based on graph properties of the IoT network using the so-called ”Adaptive Property-Aware Graph Neural Network (ADAP-GNN)”. This method can deploy neighbor sampling safely in datasets with a large fraction of malicious nodes, as the risk of missing information about rare attacks is low. Also, attention mechanism proves advantageous in networks with high centrality entropy. Experimental results demonstrate the importance of property-aware model selection for developing robust GNN-based NIDS, highlighting the adaptability and effectiveness of the proposed approach compared to existing methods."],
+      "journalTitle_s":"Computers and Electrical Engineering",
+      "authFullName_s":["Mortada Termos","Zakariya Ghalmane","Mohamed El Amine Brahmia","Ahmad Fadlallah","Ali Jaber","Mourad Zghal"],
+      "language_s":["en"],
+      "uri_s":"https://hal.science/hal-05514287v1",
+      "docType_s":"ART",
+      "doiId_s":"10.1016/j.compeleceng.2026.111051",
+      "producedDate_s":"2026-05",
+      "producedDateY_i":2026
+    }]
+  }
+}

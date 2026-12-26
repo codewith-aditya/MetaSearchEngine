@@ -1,0 +1,83 @@
+name: Feature request
+description: Ask for behaviour that exists upstream in SearXNG, or for something this port does not do yet.
+title: "[feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        metasucherengine tracks SearXNG module by module; `PORTING.md` records what is
+        ported, what is partial and what is missing, and a gap that is already
+        written down there is a known item rather than a surprise. The first
+        field below is the important one: naming the upstream behaviour turns a
+        wish into a scoped change with a reference implementation.
+
+  - type: input
+    id: upstream
+    attributes:
+      label: Which SearXNG behaviour does this map to?
+      description: |
+        The upstream module or file that does it (for example
+        `searx/plugins/unit_converter.py`, `searx/limiter.py`,
+        `searx/webutils.py:image_proxy`, `searx/engines/qwant.py`), or
+        "not in SearXNG" if this is an addition of its own.
+      placeholder: searx/plugins/unit_converter.py
+    validations:
+      required: true
+
+  - type: dropdown
+    id: parity
+    attributes:
+      label: How is it recorded in PORTING.md today?
+      description: Check the module's status row in PORTING.md first; "missing" and "partial" are expected, "ported" means you think the behaviour differs from what is written.
+      options:
+        - missing — the module has no home here yet
+        - partial — it works but narrower than upstream
+        - ported — it exists here but behaves differently
+        - not listed in PORTING.md
+        - not in SearXNG at all
+    validations:
+      required: true
+
+  - type: textarea
+    id: today
+    attributes:
+      label: What happens today
+      description: |
+        What the instance does now, with the request or UI path that shows it.
+        If an upstream instance behaves differently, say which instance and what
+        it returns (a link or a short excerpt is ideal).
+      render: shell
+      placeholder: 'curl -sS "http://127.0.0.1:8894/search?q=10km+in+miles&format=json"'
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you want it to do
+      description: |
+        The behaviour, not the implementation. If you know which package would
+        grow (engine, plugin, search, web, i18n, imgproxy…), say so — see the
+        package table in ARCHITECTURE.md.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives and constraints
+      description: |
+        Anything you already tried, and constraints that matter: no new
+        dependencies, no network at query time if it can be avoided, offline
+        tests, AGPL-compatible behaviour (re-derive, do not copy Python).
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I checked PORTING.md and the existing issues for this item.
+          required: true
+        - label: This is a single behaviour, not a bundle of unrelated requests.
+          required: false

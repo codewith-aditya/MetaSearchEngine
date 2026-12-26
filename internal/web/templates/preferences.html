@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="{{.Locale}}" data-theme="{{.Theme}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{.T "common.preferences"}} — {{.InstanceName}}</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="search" type="application/opensearchdescription+xml" href="/opensearch.xml" title="{{.InstanceName}}">
+</head>
+<body>
+<header class="top">
+  <div class="searchbar">
+    <a class="brand" href="/">{{.InstanceName}}</a>
+    <span class="crumb">{{.T "common.preferences"}}</span>
+  </div>
+</header>
+
+<main class="single prefs">
+  <h1>{{.T "common.preferences"}}</h1>
+  <p class="muted">
+    {{.T "preferences.intro"}}
+  </p>
+
+  {{if .ErrorMessage}}
+    <div class="notice error" role="alert">{{.ErrorMessage}}</div>
+  {{end}}
+  {{if .Saved}}
+    <div class="notice ok" role="status">Preferences saved.</div>
+  {{end}}
+
+  <form method="POST" action="/preferences" class="prefs-form">
+    <input type="hidden" name="next" value="{{.PrefsNext}}">
+
+    <fieldset>
+      <legend>{{.T "preferences.theme"}}</legend>
+      {{range .PrefThemes}}
+        <label class="radio">
+          <input type="radio" name="theme" value="{{.Value}}" {{if .Selected}}checked{{end}}>
+          <span>{{.Label}}</span>
+        </label>
+      {{end}}
+    </fieldset>
+
+    <fieldset>
+      <legend>{{.T "sidebar.safe_search"}}</legend>
+      {{range .PrefSafeSearch}}
+        <label class="radio">
+          <input type="radio" name="safesearch" value="{{.Value}}" {{if .Selected}}checked{{end}}>
+          <span>{{.Label}}</span>
+        </label>
+      {{end}}
+    </fieldset>
+
+    <fieldset>
+      <legend>{{.T "sidebar.language"}}</legend>
+      <label class="select">
+        <select name="language">
+          {{range .PrefLanguages}}
+            <option value="{{.Value}}" {{if .Selected}}selected{{end}}>{{.Label}}</option>
+          {{end}}
+        </select>
+      </label>
+    </fieldset>
+
+    <fieldset>
+      <legend>{{.T "preferences.default_category"}}</legend>
+      <label class="select">
+        <select name="category">
+          {{range .PrefCategories}}
+            <option value="{{.Value}}" {{if .Selected}}selected{{end}}>{{.Label}}</option>
+          {{end}}
+        </select>
+      </label>
+    </fieldset>
+
+    <fieldset>
+      <legend>{{.T "preferences.form_method"}}</legend>
+      {{range .PrefMethods}}
+        <label class="radio">
+          <input type="radio" name="method" value="{{.Value}}" {{if .Selected}}checked{{end}}>
+          <span>{{.Label}}</span>
+        </label>
+      {{end}}
+    </fieldset>
+
+    <div class="prefs-actions">
+      <button type="submit">{{.T "preferences.save"}}</button>
+      <a class="button ghost" href="/clear_cookies">{{.T "preferences.reset"}}</a>
+      <a class="button ghost" href="/">{{.T "preferences.back"}}</a>
+    </div>
+  </form>
+
+  <p class="muted small">
+    Cookies on this instance: <code>serxng_prefs</code> — the only one we set.
+    It is HMAC-signed, so editing it invalidates it instead of changing your
+    settings.
+  </p>
+</main>
+
+<footer class="bottom">
+  <span>{{.InstanceName}} · serxng {{.Version}}</span>
+  <span>·</span>
+  <a href="/">search</a>
+  <a href="/about">about</a>
+  <a href="/config">config</a>
+</footer>
+</body>
+</html>

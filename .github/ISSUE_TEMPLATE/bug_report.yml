@@ -1,0 +1,94 @@
+name: Bug report
+description: Something in the instance itself is wrong — a route, output format, preference, template or build.
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This template is for metasucherengine itself. If a single engine stopped answering
+        or returns the wrong results, use the **Engine broken** template instead
+        — it asks for the engine-specific diagnostics that this one does not.
+
+        For a security problem, stop here and follow SECURITY.md (repository
+        root): never a public issue.
+
+  - type: input
+    id: version
+    attributes:
+      label: metasucherengine version
+      description: Output of `metasucherengine -version` (add the tag or commit if you built it yourself).
+      placeholder: metasucherengine 0.1.0 (go1.27.0 linux/amd64)
+    validations:
+      required: true
+
+  - type: input
+    id: os
+    attributes:
+      label: OS and platform
+      description: Operating system, architecture, and how you run it (binary, Docker image, systemd, reverse proxy).
+      placeholder: Debian 13, amd64, Docker image behind Caddy
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: |
+        The smallest sequence that shows the bug — the exact command or URL,
+        the settings that matter, and any state (cookie, preference) needed.
+        A numbered list is fine; "run it and click around" is not reproducible.
+      placeholder: |
+        1. Start with the shipped settings.yml
+        2. curl -sS 'http://127.0.0.1:8894/search?q=golang&format=csv'
+        3. Observe the header row is missing
+      render: shell
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+      description: The behaviour you expected, and where you expected to see it (route, format, page).
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: What actually happened
+      description: |
+        The observed output. Paste the response body or the log lines, not a
+        summary of them; redact cookies, `secret_key`, API keys and proxy URLs.
+      render: shell
+    validations:
+      required: true
+
+  - type: textarea
+    id: config
+    attributes:
+      label: Relevant configuration
+      description: |
+        The settings that could affect this, with secrets removed: `server.limiter`,
+        `server.image_proxy`, `server.trusted_proxies`, `search.formats`,
+        `outgoing.impersonate`, and any `METASUCHERENGINE_*` environment variable names (not values).
+      render: yaml
+      placeholder: |
+        server:
+          limiter: false
+          image_proxy: false
+          trusted_proxies: []
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched the existing issues for this symptom.
+          required: true
+        - label: This is not an engine-specific breakage (that has its own template).
+          required: true
+        - label: I removed secrets, cookies and personal data from logs and configuration.
+          required: true

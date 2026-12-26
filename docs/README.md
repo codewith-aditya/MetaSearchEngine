@@ -1,0 +1,27 @@
+# Documentation
+
+Short index of what lives where. Every document here is written to be read on
+its own; nothing is a placeholder.
+
+| Document | Read it when you want to… |
+|---|---|
+| [`../README.md`](../README.md) | see what the project is, quickly |
+| [`../SETUP.md`](../SETUP.md) | get a working instance in two minutes |
+| [`../ARCHITECTURE.md`](../ARCHITECTURE.md) | understand the layers, contracts, ranking maths, failure model |
+| [`../CONTRIBUTING.md`](../CONTRIBUTING.md) | add an engine, a locale or a plugin |
+| [`../AGENTS.md`](../AGENTS.md) | work in this repo with an AI coding agent |
+| [`../SECURITY.md`](../SECURITY.md) | report a vulnerability, read the threat model |
+| [`../PORTING.md`](../PORTING.md) | know what is ported, partial or missing vs SearXNG |
+| [`API.md`](API.md) | call the HTTP API: routes, parameters, formats, errors |
+| [`CONFIGURATION.md`](CONFIGURATION.md) | set a key: defaults, meanings, recipes |
+| [`DEPLOYMENT.md`](DEPLOYMENT.md) | run it on a server: systemd, Docker, nginx, monitoring |
+| [`ENGINES.md`](ENGINES.md) | look up an engine: key, shortcut, categories, weight, state |
+| [`ENGINES_QUALITY.md`](ENGINES_QUALITY.md) | see measured latency/relevance per engine and why weights are what they are |
+
+## Conventions used in these documents
+
+- **Measured, not remembered.** Numbers (latency, result counts, sizes) come from
+  a run on this machine, with the date and method stated.
+- **Gaps are named.** Anywhere a feature is missing, the document says so and
+  points at `PORTING.md` rather than implying parity.
+- **Commands are copy-pasteable** and use `metasucherengine` for the binary.

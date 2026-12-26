@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="{{.Locale}}" data-theme="{{.Theme}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{if .Query}}{{.Query}} — {{end}}{{.InstanceName}}</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="search" type="application/opensearchdescription+xml" href="/opensearch.xml" title="{{.InstanceName}}">
+</head>
+<body>
+<header class="top">
+  <form class="searchbar" method="{{.FormMethod}}" action="/search" role="search">
+    <a class="brand" href="/" title="Home">{{.InstanceName}}</a>
+    <input class="q" type="search" name="q" value="{{.SearchText}}" placeholder="{{.T "index.placeholder"}}" autofocus autocomplete="off" spellcheck="false">
+    <input type="hidden" name="category" value="{{.Category}}">
+    {{if .TimeRange}}<input type="hidden" name="time_range" value="{{.TimeRange}}">{{end}}
+    {{if ne .SafeSearch 0}}<input type="hidden" name="safesearch" value="{{.SafeSearch}}">{{end}}
+    <button type="submit">Search</button>
+  </form>
+  <nav class="tabs" aria-label="Categories">
+    {{range .Tabs}}
+      <a href="{{.URL}}" class="{{if .Active}}active{{end}}">{{.Label}}</a>
+    {{end}}
+  </nav>
+</header>
+
+{{if .ErrorMessage}}
+  <main class="single">
+    <div class="notice error" role="alert">{{.ErrorMessage}}</div>
+  </main>
+{{else if not .Query}}
+  <main class="single">
+    <h1 class="tagline">{{.T "index.tagline"}}<br>{{.T "index.tagline_note"}}</h1>
+    <p class="muted">{{.T "index.stats" (len .EngineList) (len .Tabs)}}</p>
+    <div class="cards">
+      {{range .Tabs}}<a class="card" href="{{.URL}}">{{.Label}}</a>{{end}}
+    </div>
+  </main>
+{{else}}
+<main class="layout">
+  <div class="results-col">
+    <div class="result-meta">
+      {{if .Response}}
+        <span>{{.Plural (len .Response.Results) "results.count_one" "results.count"}}</span>
+        <span>{{printf "%.0f" .ElapsedMs}} ms</span>
+        {{if .Response.UnresponsiveEngines}}
+          <span class="warn" title="These engines did not answer">{{.Plural (len .Response.UnresponsiveEngines) "results.unavailable_one" "results.unavailable"}}</span>
+        {{end}}
+      {{end}}
+    </div>
+
+    {{if .Response}}
+      {{range .Response.Answers}}
+        <div class="answer"><strong>{{$.T "results.answer"}}</strong> {{.Answer}}</div>
+      {{end}}
+
+      {{range .Response.Infoboxes}}
+        <section class="infobox">
+          {{if .Content}}<p>{{.Content}}</p>{{end}}
+          {{if .Attributes}}
+            <dl>
+              {{range .Attributes}}<dt>{{.Label}}</dt><dd>{{.Value}}</dd>{{end}}
+            </dl>
+          {{end}}
+        </section>
+      {{end}}
+
+      {{if .HasResults}}
+        {{if or (eq .Category "images") (eq .Category "videos")}}
+        <ol class="cards-grid" aria-label="{{.T "results.count" (len .Results)}}">
+          {{range .Results}}
+          {{$display := displayType $.Category .}}
+          {{$poster := .ThumbnailSrc}}{{if not $poster}}{{$poster = .ImgSrc}}{{end}}
+          {{$duration := ""}}{{if .Metadata}}{{$duration = or (index .Metadata "length") (index .Metadata "duration") (index .Metadata "duration_seconds")}}{{end}}
+          <li class="media-card{{if not $poster}} media-card-text{{end}}{{if eq $display "video"}} media-card-video{{end}}">
+            <a class="media-card-link" href="{{.URL}}" target="_blank" rel="noopener noreferrer nofollow">
+              {{if $poster}}
+              <span class="media-card-poster">
+                <img class="media-card-thumb" src="{{$poster}}" alt="" loading="lazy" referrerpolicy="no-referrer">
+                {{if and (eq $display "video") $duration}}<span class="media-card-duration">{{$duration}}</span>{{end}}
+              </span>
+              {{end}}
+              <span class="media-card-body">
+                <span class="media-card-title">{{.Title}}</span>
+                <span class="media-card-host">{{if .PrettyURL}}{{.PrettyURL}}{{else}}{{host .URL}}{{end}}</span>
+              </span>
+            </a>
+          </li>
+          {{end}}
+        </ol>
+        {{else}}
+        <ol class="results">
+          {{range .Results}}
+          <li>
+            {{if .ThumbnailSrc}}<a href="{{.URL}}" target="_blank" rel="noopener noreferrer nofollow"><img class="thumb" src="{{.ThumbnailSrc}}" alt="" loading="lazy" referrerpolicy="no-referrer"></a>{{end}}
+            <a class="result-title" href="{{.URL}}" target="_blank" rel="noopener noreferrer nofollow">{{.Title}}</a>
+            <div class="result-url">{{if .PrettyURL}}{{.PrettyURL}}{{else}}{{host .URL}}{{end}}</div>
+            {{if .Content}}<p class="result-content">{{.Content}}</p>{{end}}
+            {{if .PublishedDate}}<div class="result-date">{{ago .PublishedDate}}</div>{{end}}
+            <div class="result-engines">
+              {{range .Engines}}<span class="badge" title="weight {{$.Category}}">{{.}}</span>{{end}}
+            </div>
+          </li>
+          {{end}}
+        </ol>
+        {{end}}
+      {{else}}
+        <div class="notice">
+          <strong>{{.T "results.none"}}</strong>
+          {{.T "results.none_hint"}}
+          {{if .Response.UnresponsiveEngines}}
+            <ul class="unresponsive">
+              {{range .Response.UnresponsiveEngines}}<li>{{index . 0}} — {{index . 1}}</li>{{end}}
+            </ul>
+          {{end}}
+        </div>
+      {{end}}
+
+      <nav class="pagination" aria-label="Pagination">
+        {{if .PrevURL}}<a href="{{.PrevURL}}" rel="prev">{{.T "results.previous"}}</a>{{end}}
+        <span>{{.T "results.page" .Pageno}}</span>
+        {{if .NextURL}}<a href="{{.NextURL}}" rel="next">{{.T "results.next"}}</a>{{end}}
+      </nav>
+
+      {{if .Response.Corrections}}
+        <div class="notice">{{$.T "results.did_you_mean"}} {{range $i, $c := .Response.Corrections}}{{if $i}}, {{end}}<em>{{$c}}</em>{{end}}?</div>
+      {{end}}
+    {{end}}
+  </div>
+
+  <aside class="sidebar">
+    {{if .TimeRanges}}
+    <section>
+      <h2>{{.T "sidebar.time_range"}}</h2>
+      <ul class="filters">
+        {{range .TimeRanges}}<li><a href="{{.URL}}" class="{{if .Selected}}active{{end}}">{{.Label}}</a></li>{{end}}
+      </ul>
+    </section>
+    {{end}}
+
+    <section>
+      <h2>{{.T "sidebar.safe_search"}}</h2>
+      <ul class="filters">
+        {{range .SafeSearchChoices}}<li><a href="{{.URL}}" class="{{if .Selected}}active{{end}}">{{.Label}}</a></li>{{end}}
+      </ul>
+    </section>
+
+    <section>
+      <h2>{{.T "sidebar.language"}}</h2>
+      <ul class="filters scroll">
+        {{range .Languages}}<li><a href="{{.URL}}" class="{{if .Selected}}active{{end}}">{{.Label}}</a></li>{{end}}
+      </ul>
+    </section>
+
+    <section>
+      <h2>{{.T "sidebar.engines" (len .EngineList)}}</h2>
+      <ul class="engines">
+        {{range .EngineList}}
+          <li><code>!{{.Shortcut}}</code> {{.Name}}<span class="muted-cat">{{join .Categories ", "}}</span></li>
+        {{end}}
+      </ul>
+    </section>
+
+    {{if .Response}}
+    <section>
+      <h2>{{.T "sidebar.timings"}}</h2>
+      <ul class="timings">
+        {{range .Response.Timings}}<li><span>{{.Engine}}</span><span>{{printf "%.2f" .Total}}s</span></li>{{end}}
+      </ul>
+    </section>
+    {{end}}
+  </aside>
+</main>
+{{end}}
+
+<footer class="bottom">
+  <span>{{.InstanceName}} · serxng {{.Version}}</span>
+  <span>·</span>
+  <a href="/preferences">{{.T "footer.preferences"}}</a>
+  <a href="/about">{{.T "footer.about"}}</a>
+  <a href="/config">{{.T "footer.config"}}</a>
+  <a href="/stats">{{.T "footer.stats"}}</a>
+  <a href="/search?q={{.SearchText}}&amp;format=json">json</a>
+  <a href="/search?q={{.SearchText}}&amp;format=rss">rss</a>
+  <a href="/opensearch.xml">opensearch</a>
+</footer>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!--
+  NOT A LIVE CAPTURE. Mojeek answers every /search request from a non-browser
+  client with an ALTCHA proof-of-work wall (see testdata/mojeek.html for that
+  real response, and the note in mojeek_test.go). This file therefore carries a
+  hand-built result list that follows the structure SearXNG's mojeek.py parses
+  (//ul[@class="results-standard"]/li/a[@class="ob"], ../h2/a, ..//p[@class="s"])
+  and uses only class names that are still present in Mojeek's live stylesheet
+  (results-standard, .ob, .s, .i, serp-meta). Replace it with a real capture as
+  soon as one is obtainable.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>golang concurrency - Mojeek</title>
+</head>
+<body data-theme="light" class="serp">
+<div class="container">
+<main class="results">
+<form id="search" action="/search" method="get"><input type="text" name="q" value="golang concurrency" /></form>
+<div class="top-info"><p class="top-info spell">Did you mean: <em><a href="/search?q=golang+concurrence">golang concurrence</a></em></p></div>
+<ul class="results-standard">
+<li>
+<a class="ob" href="https://go.dev/tour/concurrency/11"></a>
+<h2><a href="https://go.dev/tour/concurrency/11" title="A Tour of Go - Concurrency">A Tour of Go<span style="font-weight:100; color:inherit">...</span></a></h2>
+<p class="i">go.dev</p>
+<p class="s">Go's concurrency model is built on goroutines and channels: goroutines are lightweight threads managed by the Go runtime, channels pass values between them.</p>
+</li>
+<li>
+<a class="ob" href="https://go.dev/doc/effective_go#concurrency"></a>
+<h2><a href="https://go.dev/doc/effective_go#concurrency">Effective Go: Concurrency</a></h2>
+<p class="i">go.dev &bull; 1 Jan 2026</p>
+<p class="s">Share memory by communicating; do not communicate by sharing memory. This chapter covers goroutines, channels and the select statement.</p>
+</li>
+<li>
+<a class="ob" href="https://en.wikipedia.org/wiki/Go_(programming_language)"></a>
+<h2><a href="https://en.wikipedia.org/wiki/Go_(programming_language)">Go (programming language) - Wikipedia</a></h2>
+<p class="i">en.wikipedia.org</p>
+<p class="s">Go is a statically typed, compiled language designed at Google with first-class support for concurrent programming.</p>
+</li>
+<li>
+<h2><a href="https://github.com/golang/go/wiki/LearnConcurrency">Learn Concurrency - The Go Programming Language</a></h2>
+<p class="s">A collection of links that cover concurrent programming in Go, including talks, blog posts and exercises.</p>
+</li>
+<li>
+<a class="ob" href="https://blog.golang.org/pipelines"></a>
+<h2><a href="https://blog.golang.org/pipelines">Go Concurrency Patterns: Pipelines and cancellation</a></h2>
+<p class="i">blog.golang.org &bull; 13 Mar 2014</p>
+<p class="s">Go's concurrency primitives make it easy to construct streaming data pipelines that make efficient use of I/O and multiple CPUs.</p>
+</li>
+<li class="no-results"><p class="s">Some results are missing because this is a test fixture.</p></li>
+</ul>
+<div class="pagination"><a class="next" href="/search?q=golang+concurrency&amp;s=10">Next</a></div>
+</main>
+</div>
+</body>
+</html>

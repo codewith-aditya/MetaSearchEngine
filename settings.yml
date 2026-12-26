@@ -1,0 +1,706 @@
+# metasucherengine settings — a Go metasearch instance, SearXNG compatible in spirit.
+#
+# Only keys this binary understands are consumed; engine specific options
+# (base_url, api_key, site, language, ...) are passed through to the engine
+# untouched, so this file stays the single place where an instance is defined.
+
+use_default_settings: false
+
+general:
+  instance_name: "metasucherengine"
+  debug: false
+  enable_metrics: true
+  public_instance: false
+
+brand:
+  new_style: true
+
+search:
+  safe_search: 0
+  default_lang: "auto"
+  # Suggestion backend(s) for /autocompleter: any of duckduckgo, google, brave,
+  # bing, wikipedia — or a list. Empty disables suggestions.
+  autocomplete: "duckduckgo"
+  autocomplete_min: 3
+  max_page: 10
+  formats:
+    - html
+    - json
+    - csv
+    - rss
+  # Uncomment to restrict the language picker.
+  # languages:
+  #   - en
+  #   - de
+  #   - fr
+
+server:
+  port: 8888
+  bind_address: "127.0.0.1"
+  base_url: false
+  secret_key: "change-me-in-production"
+  # The limiter is the gate that makes a public instance survivable. It is off
+  # here because this file binds to localhost; turn it on before exposing the
+  # service to the internet.
+  limiter: false
+  # Burst of requests one client may make back to back, and the sustained
+  # refill rate per minute (burst 30 / rate 60 is a reasonable public default).
+  limiter_burst: 30
+  limiter_rate: 60
+  # Reject clients whose headers do not look like a browser. Applies to HTML
+  # pages only: a script asking for ?format=json is a supported client.
+  limiter_bot_check: true
+  # Only trust X-Forwarded-For from these CIDRs. Empty ignores the header,
+  # which is correct when the instance is reachable directly. Set it to your
+  # reverse proxy range, e.g. ["127.0.0.1/32", "10.0.0.0/8"].
+  trusted_proxies: []
+  # Optional: clients presenting this key (X-API-Key or Authorization: Bearer)
+  # skip the limiter. Keep it out of version control.
+  api_key: ""
+  image_proxy: false
+  method: POST
+  cors: false
+
+outgoing:
+  request_timeout: 4.0
+  max_request_timeout: 8.0
+  pool_connections: 100
+  pool_maxsize: 20
+  useragent_suffix: ""
+  enable_http2: true
+  verify: true
+  # Browser TLS fingerprint used towards the engines: chrome, firefox, safari,
+  # edge, random or "" (plain Go TLS). Impersonation is what makes Google and
+  # Brave hand out real result links instead of cloaked ones.
+  impersonate: chrome
+
+  # Proxies. NEVER put credentials in this file: point at an environment
+  # variable instead. Values are used as "all" > "https" > "http".
+  #   export METASUCHERENGINE_PROXY_URL='http://user:pass@gw.example.com:443'
+  #   (socks5h:// is accepted; DNS is resolved by the proxy, so no leak)
+  proxies:
+    # all: "env:METASUCHERENGINE_PROXY_URL"
+    # https: "env:METASUCHERENGINE_PROXY_HTTPS"
+  # A newline-separated list of proxies ("#" comments allowed), relative to
+  # this file. Used together with proxies above, deduplicated.
+  # proxy_file: "proxies.txt"
+  # round_robin (default) | random | least_used
+  proxy_strategy: round_robin
+  # A proxy that fails this many times is taken out of rotation for the
+  # cooldown, so one dead IP cannot slow every search down.
+  proxy_max_failures: 3
+  proxy_cooldown: 120
+  # Optional traffic cap for the whole pool, in GB (0 = unlimited).
+  proxy_budget_gb: 0
+  # Force everything through the local Tor SOCKS port.
+  using_tor_proxy: false
+
+# Query-time answer plugins. They run before the engines and add an answer
+# (a calculation, a conversion, a digest) without an extra request.
+plugins:
+  calculator: true
+  units: true
+  hash: true
+  self_info: true
+  # Fetches the Tor exit list once an hour (3s timeout, cached, tolerates a
+  # failed refresh). Off by default: it is a courtesy, not a requirement.
+  tor_check: false
+  # Rewrites known video hosts to their privacy-preserving equivalents.
+  hostnames: false
+  # Spots a DOI in the query and answers with the canonical resolver link.
+  oa_doi_rewrite: true
+  # Answers "time in tokyo" by asking wttr.in once (2s cap).
+  time_zone: false
+  # Drops onion services on the abuse blocklist. Only active together with
+  # outgoing.using_tor_proxy: true.
+  ahmia_filter: false
+
+# Bound for the whole answer pipeline, in seconds. A plugin that exceeds its
+# share is skipped and the search continues.
+plugin_timeout: 1.5
+
+# Optional: refresh engine language/region tables from SearXNG's data file at
+# runtime. Off by default so an offline instance starts deterministically.
+traits:
+  enabled: false
+  url: "https://raw.githubusercontent.com/searxng/searxng/master/searx/data/engine_traits.json"
+  interval: 86400        # seconds
+
+categories_as_tabs:
+  - general
+  - images
+  - videos
+  - news
+  - map
+  - music
+  - it
+  - science
+  - files
+  - social media
+
+# Engines whose upstream operator gates scripted clients behind bot protection
+# are shipped disabled: enabling them only adds an entry to
+# unresponsive_engines. Each one says what it hit, so turning it on is an
+# informed decision, and the parser is still unit-tested against a saved page.
+engines:
+  # ------------------------------------------------------------------ general
+  - name: google
+    engine: google
+    shortcut: go
+    categories: [general, web]
+    paging: true
+
+  - name: bing
+    weight: 1.15
+    engine: bing
+    shortcut: bi
+    categories: [general, web]
+    paging: true
+
+  - name: duckduckgo
+    weight: 1.15
+    engine: duckduckgo
+    shortcut: ddg
+    categories: [general, web]
+
+  - name: brave
+    engine: brave
+    shortcut: br
+    categories: [general, web]
+    paging: true
+    # Brave cloaks organic links in /go/v1/<token> and decodes them in WASM,
+    # so result URLs are rebuilt from the visible breadcrumb: domain-accurate,
+    # path sometimes truncated.
+
+  - name: wikipedia
+    weight: 0.80
+    engine: wikipedia
+    shortcut: wp
+    categories: [general, science]
+    paging: true
+    # language: en          # pin the wiki, otherwise the query language wins
+
+  - name: qwant
+    engine: qwant
+    shortcut: qw
+    categories: [general, web]
+    disabled: true
+    # api.qwant.com answers 403 (DataDome, error_code 50) to non-browser clients.
+
+  - name: yahoo
+    engine: yahoo
+    shortcut: yh
+    categories: [general, web]
+    disabled: true
+    # search.yahoo.com sits behind an Akamai challenge that rejects Go's TLS
+    # fingerprint (500 / connection reset). The parser is tested on a capture.
+
+  - name: mojeek
+    engine: mojeek
+    shortcut: mj
+    categories: [general, web]
+    disabled: true
+    # Mojeek serves an ALTCHA proof-of-work wall with a 16 byte key prefix,
+    # which no client can solve.
+
+  - name: startpage
+    engine: startpage
+    shortcut: sp
+    categories: [general, web]
+    disabled: true
+    # Anubis proof-of-work challenge on a bare connection. Verified to work
+    # through a residential proxy with impersonation: 10 results, no challenge.
+
+  - name: wikisource
+    weight: 0.80
+    engine: wikisource
+    shortcut: ws
+    categories: [general, files]
+    paging: true
+    # language: en
+
+  - name: wikiquote
+    weight: 0.80
+    engine: wikiquote
+    shortcut: wq
+    categories: [general]
+    paging: true
+
+  - name: wikidata
+    engine: wikidata
+    shortcut: wd
+    categories: [general]
+    disabled: true
+
+  - name: wikiversity
+    engine: wikiversity
+    shortcut: wv
+    categories: [general]
+    paging: true
+    # language: en
+
+  - name: gutenberg
+    weight: 0.55
+    engine: gutenberg
+    shortcut: pg
+    categories: [files, general]
+    paging: true
+
+  - name: rightdao
+    weight: 1.15
+    engine: rightdao
+    shortcut: rd
+    categories: [general, web]
+    paging: true
+
+  - name: seznam
+    engine: seznam
+    shortcut: szn
+    categories: [general, web]
+    paging: true
+    # Czech index; `language:` only sets Accept-Language.
+
+  - name: mwmbl
+    engine: mwmbl
+    shortcut: mwm
+    categories: [general, web]
+
+  # ------------------------------------------------------------------- images
+  - name: bing images
+    engine: bing_images
+    shortcut: bii
+    categories: [images]
+    paging: true
+
+  - name: google images
+    engine: google_images
+    shortcut: goi
+    categories: [images]
+
+  - name: wikimedia commons
+    engine: wikimedia_commons
+    shortcut: wc
+    categories: [images, files]
+    paging: true
+
+  - name: openverse
+    engine: openverse
+    shortcut: opv
+    categories: [images]
+    paging: true
+
+  - name: duckduckgo images
+    engine: duckduckgo_images
+    shortcut: ddi
+    categories: [images]
+    disabled: true
+    # Needs a vqd token minted per query; engines get one request, so this
+    # reports "vqd token missing" until a token is set here:
+    # vqd: "4-xxxxxxxxxxxxxxxxxxxxxxxxxxx"
+
+  # --------------------------------------------------------------------- news
+  - name: bing news
+    engine: bing_news
+    shortcut: bin
+    categories: [news]
+    paging: true
+
+  - name: hackernews
+    engine: hackernews
+    shortcut: hn
+    categories: [it, news]
+    paging: true
+
+  - name: wikinews
+    weight: 0.60
+    engine: wikinews
+    shortcut: wk
+    categories: [news]
+    paging: true
+    # language: en
+
+  # ----------------------------------------------------------------------- it
+  - name: github
+    engine: github
+    shortcut: gh
+    categories: [it, repos]
+    paging: true
+
+  - name: gitlab
+    engine: gitlab
+    shortcut: gl
+    categories: [it, repos]
+
+  - name: stackoverflow
+    weight: 1.15
+    engine: stackoverflow
+    shortcut: so
+    categories: [it]
+    paging: true
+
+  - name: stackexchange
+    weight: 1.15
+    engine: stackexchange
+    shortcut: se
+    categories: [it]
+    paging: true
+    site: stackoverflow
+
+  - name: npm
+    weight: 1.15
+    engine: npm
+    shortcut: npm
+    categories: [it, repos]
+    paging: true
+
+  - name: crates
+    engine: crates
+    shortcut: crt
+    categories: [it, repos]
+    paging: true
+
+  - name: dockerhub
+    engine: dockerhub
+    shortcut: dh
+    categories: [it, repos]
+    paging: true
+
+  - name: rubygems
+    engine: rubygems
+    shortcut: rg
+    categories: [it, repos]
+    paging: true
+
+  - name: packagist
+    engine: packagist
+    shortcut: pk
+    categories: [it, repos]
+    paging: true
+
+  - name: nuget
+    engine: nuget
+    shortcut: ng
+    categories: [it, repos]
+    paging: true
+
+  - name: pypi
+    engine: pypi
+    shortcut: pypi
+    categories: [it, repos]
+    disabled: true
+    # pypi.org/search answers a Fastly JS "Client Challenge" to every client.
+
+  - name: maven
+    engine: maven
+    shortcut: mvn
+    categories: [it, repos]
+    paging: true
+
+  - name: hex
+    engine: hex
+    shortcut: hex
+    categories: [it, repos]
+    paging: true
+    # user_agent: "metasucherengine/1.0 (+https://example.org)"   # hex answers 400 without one
+
+  - name: luarocks
+    engine: luarocks
+    shortcut: lrc
+    categories: [it, repos]
+
+  - name: metacpan
+    engine: metacpan
+    shortcut: cpan
+    categories: [it, repos]
+    paging: true
+
+  - name: gopkg
+    engine: gopkg
+    shortcut: gopkg
+    categories: [it, repos]
+
+  # ------------------------------------------------------------------ science
+  - name: arxiv
+    engine: arxiv
+    shortcut: arx
+    categories: [science, scientific publications]
+    paging: true
+
+  - name: crossref
+    engine: crossref
+    shortcut: cr
+    categories: [science, scientific publications]
+    paging: true
+    timeout: 8.0            # the Crossref API is frequently slow
+    # mailto: you@example.org   # joins the polite pool
+
+  - name: pubmed
+    engine: pubmed
+    shortcut: pm
+    categories: [science]
+    paging: true
+
+  - name: europepmc
+    engine: europepmc
+    shortcut: epmc
+    categories: [science, scientific publications]
+    paging: true
+
+  - name: doi
+    engine: doi
+    shortcut: doi
+    categories: [science, scientific publications]
+    # resolver: auto            # auto | crossref | handle
+    # mailto: you@example.org   # joins the Crossref polite pool
+
+  - name: dblp
+    engine: dblp
+    shortcut: dblp
+    categories: [science]
+    paging: true
+    disabled: true
+    # dblp.org answers an Anubis proof-of-work challenge to scripted clients;
+    # the parser is tested against the documented schema and reports the gate.
+
+  - name: openalex
+    engine: openalex
+    shortcut: oa
+    categories: [science, scientific publications]
+    paging: true
+
+  - name: semantic scholar
+    engine: semantic_scholar
+    shortcut: ss
+    categories: [science, scientific publications]
+    disabled: true
+    # The keyless API answers 429 almost always from a shared egress.
+
+  - name: zenodo
+    engine: zenodo
+    shortcut: zen
+    categories: [science]
+    paging: true
+    timeout: 8.0             # measured 4.1s, right at the old default
+
+  - name: doaj
+    engine: doaj
+    shortcut: doaj
+    categories: [science, scientific publications]
+    paging: true
+
+  - name: hal
+    engine: hal
+    shortcut: hal
+    categories: [science, scientific publications]
+    paging: true
+
+  - name: datacite
+    engine: datacite
+    shortcut: dc
+    categories: [science, scientific publications]
+    paging: true
+    timeout: 10.0            # the API regularly takes 2-14s
+
+  - name: openaire
+    engine: openaire
+    shortcut: oair
+    categories: [science, scientific publications]
+    paging: true
+    timeout: 15.0
+    disabled: true
+    # Warm answers 4-10s, cold answers up to 60s. Too slow for the default
+    # fan-out; enable when repository coverage matters more than latency.
+
+  - name: core
+    engine: core
+    shortcut: core
+    categories: [science, scientific publications]
+    paging: true
+    # api_key: "..."          # lifts the 10-request anonymous quota
+
+  - name: gdelt
+    engine: gdelt
+    shortcut: gd
+    categories: [news]
+    # GDELT throttles hard per IP (about one request per 5s).
+
+  # ------------------------------------------------------------------ social
+  - name: lemmy
+    engine: lemmy
+    shortcut: ly
+    categories: [social media]
+    paging: true
+    # base_url: "https://lemmy.world"   # any instance works
+
+  - name: reddit
+    engine: reddit
+    shortcut: re
+    categories: [social media]
+    disabled: true
+    # reddit.com/search.json answers 403 to non-browser clients; the parser is
+    # kept for instances that can reach it.
+
+  # ------------------------------------------------------------------- videos
+  - name: dailymotion
+    engine: dailymotion
+    shortcut: dm
+    categories: [videos]
+    paging: true
+
+  - name: vimeo
+    engine: vimeo
+    shortcut: vm
+    categories: [videos]
+    paging: true
+    timeout: 8.0
+    weight: 0.5              # 2/6 answered; the JWT warm-up costs a query
+    # Vimeo needs an anonymous JWT. Without one the first query warms it and
+    # returns nothing; pin a token here to skip that warm-up:
+    # jwt: "..."
+
+  - name: odysee
+    engine: odysee
+    shortcut: od
+    categories: [videos]
+    paging: true
+
+  - name: lobsters
+    engine: lobsters
+    shortcut: lob
+    categories: [it, news]
+    paging: true
+
+  - name: devto
+    engine: devto
+    shortcut: dt
+    categories: [it]
+    paging: true
+    # Tag index, not full text: "machine learning" matches the tag machinelearning.
+
+  - name: tildes
+    engine: tildes
+    shortcut: ti
+    categories: [social media]
+
+  - name: discourse
+    engine: discourse
+    shortcut: dc
+    categories: [social media]
+    # base_url: https://meta.discourse.org   (any Discourse forum works)
+
+  # -------------------------------------------------------------------- music
+  - name: itunes
+    engine: itunes
+    shortcut: it
+    categories: [music]
+    paging: true
+
+  - name: deezer
+    engine: deezer
+    shortcut: dz
+    categories: [music]
+    disabled: true
+    # api.deezer.com/search returns {"data":[],"total":N} from this network: a
+    # valid 200 with zero results, so it silently contributes nothing.
+
+  # ------------------------------------------------------------------- batch B
+  - name: itchio
+    engine: itchio
+    shortcut: itch
+    categories: [general]
+    # Server-rendered HTML (~120 kB). itch.io ignores ?page=, so no paging.
+
+  - name: podcasts
+    engine: podcasts
+    shortcut: pod
+    categories: [music]
+    paging: true
+
+  - name: mediaccc
+    engine: mediaccc
+    shortcut: ccc
+    categories: [videos]
+    paging: true
+    timeout: 8.0
+
+  - name: huggingface
+    engine: huggingface
+    shortcut: hf
+    categories: [it]
+
+  - name: internet archive
+    engine: internet_archive
+    shortcut: ia
+    categories: [general, files]
+    paging: true
+    timeout: 10.0
+
+  - name: standard ebooks
+    engine: standardebooks
+    shortcut: seb
+    categories: [files, general]
+
+  - name: open library
+    engine: openlibrary
+    shortcut: ol
+    categories: [files, general]
+    paging: true
+
+  - name: flickr
+    engine: flickr
+    shortcut: fl
+    categories: [images]
+    paging: true
+
+  - name: deviantart
+    engine: deviantart
+    shortcut: da
+    categories: [images]
+    paging: false            # ?page=N answers 403; the host also rate-limits bursts
+
+  - name: genius
+    engine: genius
+    shortcut: gen
+    categories: [music]
+
+  # --------------------------------------------------------------------- maps
+  - name: openstreetmap
+    engine: openstreetmap
+    shortcut: osm
+    categories: [map]
+
+  - name: photon
+    engine: photon
+    shortcut: ph
+    categories: [map]
+
+  - name: radio browser
+    engine: radio_browser
+    shortcut: rb
+    categories: [music]
+    paging: true
+    # base_url: https://de1.api.radio-browser.info
+
+  # -------------------------------------------------------------------- other
+  - name: currency
+    engine: currency
+    shortcut: cur
+    categories: [general]
+
+  - name: timezone
+    engine: timezone
+    shortcut: tz
+    categories: [general]
+
+  # A config driven engine: point it at any site with a query string and
+  # describe the result markup with XPath. No Go code needed.
+  - name: marginalia
+    engine: marginalia
+    shortcut: mg
+    categories: [general]
+    paging: true
+    timeout: 8.0
+    disabled: true
+    # JSON API (api.marginalia.nu/public/search/<q>), no key. Verified live:
+    # 20 hits in ~0.8 s, but the endpoint has a per-IP budget and then hangs
+    # silently for ~10 minutes. Enable it on a quiet instance.

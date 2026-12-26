@@ -1,0 +1,97 @@
+# goreleaser configuration for metasucherengine.
+#
+# Used by .github/workflows/release.yml on a `v*` tag:
+#   goreleaser release --clean
+#
+# Six static binaries (linux/darwin/windows × amd64/arm64), CGO off, so the
+# deployable unit stays "one binary plus settings.yml". Archives carry the
+# licence, the notice and the shipped settings file, because AGPL distribution
+# means the source offer and the notices travel with the binary.
+version: 2
+
+project_name: metasucherengine
+
+before:
+  hooks:
+    # Verifies the module cache against go.sum. No `go mod tidy` here on
+    # purpose: a release must not rewrite go.mod/go.sum.
+    - go mod verify
+
+builds:
+  - id: metasucherengine
+    main: ./cmd/metasucherengine
+    binary: metasucherengine
+    env:
+      - CGO_ENABLED=0
+    flags:
+      - -trimpath
+    # -s -w strip the symbol table and DWARF data. The -X line injects the tag
+    # as the version. NOTE: internal/version.Version is a `const` today, and
+    # -X only rewrites string *variables*, so this flag builds cleanly but the
+    # binary still reports the value compiled into internal/version/version.go
+    # (verified locally: `go build -ldflags "-X metasucherengine/internal/version.Version=9.9.9"`
+    # then `metasucherengine -version` prints 0.1.0). The moment that const becomes
+    # `var Version = "0.1.0"`, tagged builds carry the tag with no other change.
+    ldflags:
+      - -s -w
+      - -X metasucherengine/internal/version.Version={{ .Version }}
+    goos:
+      - linux
+      - darwin
+      - windows
+    goarch:
+      - amd64
+      - arm64
+    # Reproducible mtimes: the commit time, not the build time.
+    mod_timestamp: "{{ .CommitTimestamp }}"
+
+archives:
+  - id: metasucherengine
+    formats: [tar.gz]
+    format_overrides:
+      - goos: windows
+        formats: [zip]
+    name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    files:
+      - LICENSE
+      - NOTICE
+      - README.md
+      - settings.yml
+      - docs/*
+
+checksum:
+  name_template: checksums.txt
+  algorithm: sha256
+
+snapshot:
+  version_template: "{{ incpatch .Version }}-next"
+
+changelog:
+  sort: asc
+  filters:
+    exclude:
+      - "^docs:"
+      - "^test:"
+      - "^ci:"
+      - "^chore:"
+
+release:
+  draft: false
+  # v0.1.0-rc.1 is published as a prerelease, v0.1.0 as a full release.
+  prerelease: auto
+  footer: |
+    ## Verifying a download
+
+    ```
+    sha256sum --check checksums.txt --ignore-missing
+    ./metasucherengine -version
+    ```
+
+    Binaries are static (CGO_ENABLED=0) and contain no external assets: the
+    templates and the stylesheet are embedded.
+
+    ## Licence
+
+    metasucherengine is AGPL-3.0-or-later (see LICENSE and NOTICE). Running a modified
+    build as a public service means offering its source to your users, per
+    section 13 of the licence.

@@ -1,0 +1,2245 @@
+{
+   "_shards" : {
+      "failed" : 0,
+      "skipped" : 0,
+      "successful" : 1,
+      "total" : 1
+   },
+   "hits" : {
+      "hits" : [
+         {
+            "_id" : "O5pDgLU6i_7wHRHsE9ak0L_5M1Q",
+            "_index" : "release_01",
+            "_score" : 8.362808,
+            "_source" : {
+               "abstract" : "(halfway) server implementation of JSON-RPC protocol",
+               "archive" : "JSON-0.98.tar.gz",
+               "author" : "MAKAMAKA",
+               "authorized" : true,
+               "changes_file" : "Changes",
+               "checksum_md5" : "8387ace8e26740c8c3fa273adf11969b",
+               "checksum_sha256" : "edbee008e4dee73b073570d63a8e5810fbe6dd8bbcf5e19a95f1bcbb867e26fc",
+               "date" : "2005-07-18T01:53:41",
+               "dependency" : [
+                  {
+                     "module" : "Test::More",
+                     "phase" : "runtime",
+                     "relationship" : "requires",
+                     "version" : "0"
+                  }
+               ],
+               "deprecated" : false,
+               "distribution" : "JSON",
+               "download_url" : "https://cpan.metacpan.org/authors/id/M/MA/MAKAMAKA/JSON-0.98.tar.gz",
+               "first" : false,
+               "id" : "O5pDgLU6i_7wHRHsE9ak0L_5M1Q",
+               "license" : [
+                  "unknown"
+               ],
+               "main_module" : "JSON",
+               "maturity" : "released",
+               "metadata" : {
+                  "abstract" : "unknown",
+                  "author" : [
+                     "unknown"
+                  ],
+                  "dynamic_config" : 1,
+                  "generated_by" : "ExtUtils::MakeMaker version 6.28, CPAN::Meta::Converter version 2.150005",
+                  "license" : [
+                     "unknown"
+                  ],
+                  "meta-spec" : {
+                     "url" : "http://search.cpan.org/perldoc?CPAN::Meta::Spec",
+                     "version" : "2"
+                  },
+                  "name" : "JSON",
+                  "no_index" : {
+                     "directory" : [
+                        "t",
+                        "xt",
+                        "inc",
+                        "local",
+                        "perl5",
+                        "fatlib",
+                        "example",
+                        "blib",
+                        "examples",
+                        "eg"
+                     ]
+                  },
+                  "prereqs" : {
+                     "runtime" : {
+                        "requires" : {
+                           "Test::More" : "0"
+                        }
+                     }
+                  },
+                  "release_status" : "stable",
+                  "version" : "0.98",
+                  "x_installdirs" : "site",
+                  "x_version_from" : "lib/JSON.pm"
+               },
+               "name" : "JSON-0.98",
+               "provides" : [
+                  "JSON",
+                  "JSON::Converter",
+                  "JSON::NotString",
+                  "JSON::Parser",
+                  "JSONRPC",
+                  "JSONRPC::Transport::HTTP",
+                  "JSONRPC::Transport::HTTP::CGI",
+                  "JSONRPC::Transport::HTTP::Daemon",
+                  "JSONRPC::Transport::HTTP::Server"
+               ],
+               "resources" : {},
+               "stat" : {
+                  "gid" : 1009,
+                  "mode" : 33188,
+                  "mtime" : 1121651621,
+                  "size" : 9674,
+                  "uid" : 1009
+               },
+               "status" : "backpan",
+               "tests" : {
+                  "fail" : 0,
+                  "na" : 0,
+                  "pass" : 4,
+                  "unknown" : 0
+               },
+               "version" : "0.98",
+               "version_numified" : 0.98
+            }
+         },
+         {
+            "_id" : "nzpRA2FUeX1Gk39IDX6x5H8QgFA",
+            "_index" : "release_01",
+            "_score" : 8.362808,
+            "_source" : {
+               "abstract" : "Perl implementation of JSON-RPC protocol",
+               "archive" : "JSON-1.00.tar.gz",
+               "author" : "MAKAMAKA",
+               "authorized" : true,
+               "changes_file" : "Changes",
+               "checksum_md5" : "1915ad570304b61cabdcf80c1291add3",
+               "checksum_sha256" : "d7b5f6bc2fc3c381217a88cf341781355845fb0f71f1fe1955705f3143dba5e0",
+               "date" : "2005-09-29T22:03:34",
+               "dependency" : [
+                  {
+                     "module" : "HTTP::Response",
+                     "phase" : "runtime",
+                     "relationship" : "requires",
+                     "version" : "0"
+                  },
+                  {
+                     "module" : "Test::More",
+                     "phase" : "runtime",
+                     "relationship" : "requires",
+                     "version" : "0"
+                  },
+                  {
+                     "module" : "HTTP::Request",
+                     "phase" : "runtime",
+                     "relationship" : "requires",
+                     "version" : "0"
+                  }
+               ],
+               "deprecated" : false,
+               "distribution" : "JSON",
+               "download_url" : "https://cpan.metacpan.org/authors/id/M/MA/MAKAMAKA/JSON-1.00.tar.gz",
+               "first" : false,
+               "id" : "nzpRA2FUeX1Gk39IDX6x5H8QgFA",
+               "license" : [
+                  "unknown"
+               ],
+               "main_module" : "JSON",
+               "maturity" : "released",
+               "metadata" : {
+                  "abstract" : "unknown",
+                  "author" : [
+                     "unknown"
+                  ],
+                  "dynamic_config" : 1,
+                  "generated_by" : "ExtUtils::MakeMaker version 6.28, CPAN::Meta::Converter version 2.150005",
+                  "license" : [
+                     "unknown"
+                  ],
+                  "meta-spec" : {
+                     "url" : "http://search.cpan.org/perldoc?CPAN::Meta::Spec",
+                     "version" : "2"
+                  },
+                  "name" : "JSON",
+                  "no_index" : {
+                     "directory" : [
+                        "t",
+                        "xt",
+                        "inc",
+                        "local",
+                        "perl5",
+                        "fatlib",
+                        "example",
+                        "blib",
+                        "examples",
+                        "eg"
+                     ]
+                  },
+                  "prereqs" : {
+                     "runtime" : {
+                        "requires" : {
+                           "HTTP::Request" : "0",
+                           "HTTP::Response" : "0",
+                           "Test::More" : "0"
+                        }
+                     }
+                  },
+                  "release_status" : "stable",
+                  "version" : "1.00",
+                  "x_installdirs" : "site",
+                  "x_version_from" : "lib/JSON.pm"
+               },
+               "name" : "JSON-1.00",
+               "provides" : [
+                  "Apache::JSONRPC",
+                  "JSON",
+                  "JSON::Converter",
+                  "JSON::NotString",
+                  "JSON::Parser",
+                  "JSONRPC",
+                  "JSONRPC::Client",
+                  "JSONRPC::Response",
+                  "JSONRPC::Transport::HTTP",
+                  "JSONRPC::Transport::HTTP::Apache",
+                  "JSONRPC::Transport::HTTP::CGI",
+                  "JSONRPC::Transport::HTTP::Client",
+                  "JSONRPC::Transport::HTTP::Daemon",
+                  "JSONRPC::Transport::HTTP::Server"
+               ],
+               "resources" : {},
+               "stat" : {
+                  "gid" : 1009,
+                  "mode" : 33204,
+                  "mtime" : 1128031414,
+                  "size" : 19005,
+                  "uid" : 1009
+               },
+               "status" : "backpan",
+               "tests" : {
+                  "fail" : 1,
+                  "na" : 0,
+                  "pass" : 19,
+                  "unknown" : 0
+               },
+               "version" : "1.00",
+               "version_numified" : 1
+            }
+         },
+         {
+            "_id" : "pT0PaRgiK98391uBAXJd2lhgie4",
+            "_index" : "release_01",
+            "_score" : 8.362808,
+            "_source" : {
+               "abstract" : "parse and convert to JSON (JavaScript Object Notation).",
+               "archive" : "JSON-0.9.tar.gz",
+               "author" : "MAKAMAKA",
+               "authorized" : true,
+               "changes_file" : "Changes",
+               "checksum_md5" : "558eaacfd838ea5c6c0459eb4cca01f3",
+               "checksum_sha256" : "40aaf208b933455ffc0b5dac0669dd20d9bb54d0515933353c60b60791c72b86",
+               "date" : "2005-04-12T12:41:09",
+               "dependency" : [],
+               "deprecated" : false,
+               "distribution" : "JSON",
+               "download_url" : "https://cpan.metacpan.org/authors/id/M/MA/MAKAMAKA/JSON-0.9.tar.gz",
+               "first" : true,
+               "id" : "pT0PaRgiK98391uBAXJd2lhgie4",
+               "license" : [
+                  "unknown"
+               ],
+               "main_module" : "JSON",
+               "maturity" : "released",
+               "metadata" : {
+                  "abstract" : "unknown",
+                  "author" : [
+                     "unknown"
+                  ],
+                  "dynamic_config" : 1,
+                  "generated_by" : "CPAN::Meta::Converter version 2.150005",
+                  "license" : [
+                     "unknown"
+                  ],
+                  "meta-spec" : {
+                     "url" : "http://search.cpan.org/perldoc?CPAN::Meta::Spec",
+                     "version" : "2"
+                  },
+                  "name" : "JSON",
+                  "no_index" : {
+                     "directory" : [
+                        "t",
+                        "xt",
+                        "inc",
+                        "local",
+                        "perl5",
+                        "fatlib",
+                        "example",
+                        "blib",
+                        "examples",
+                        "eg"
+                     ]
+                  },
+                  "prereqs" : {},
+                  "release_status" : "stable",
+                  "version" : "0.9"
+               },
+               "name" : "JSON-0.9",
+               "provides" : [
+                  "JSON",
+                  "JSON::Converter",
+                  "JSON::NotString",
+                  "JSON::Parser"
+               ],
+               "resources" : {},
+               "stat" : {
+                  "gid" : 1009,
+                  "mode" : 33188,
+                  "mtime" : 1113309669,
+                  "size" : 4242,
+                  "uid" : 1009
+               },
+               "status" : "backpan",
+               "tests" : {
+                  "fail" : 0,
+                  "na" : 0,
+                  "pass" : 2,
+                  "unknown" : 0
+               },
+               "version" : "0.9",
+               "version_numified" : 0.9
+            }
+         },
+         {
+            "_id" : "CmgQ_Y_9FzEPZNoXsqbrfTuh2zg",
+            "_index" : "release_01",
+            "_score" : 8.362808,
+            "_source" : {
+               "abstract" : "(halfway) server implementation of JSON-RPC protocol",
+               "archive" : "JSON-0.99.tar.gz",
+               "author" : "MAKAMAKA",
+               "authorized" : true,
+               "changes_file" : "Changes",
+               "checksum_md5" : "24a0c501a462d72f342733cfc0a7e468",
+               "checksum_sha256" : "ad5d1829088db1c0b2a39d43004b4ef3b6401a02044b3ce417f967b9931205a4",
+               "date" : "2005-07-23T11:11:16",
+               "dependency" : [
+                  {
+                     "module" : "Test::More",
+                     "phase" : "runtime",
+                     "relationship" : "requires",
+                     "version" : "0"
+                  }
+               ],
+               "deprecated" : false,
+               "distribution" : "JSON",
+               "download_url" : "https://cpan.metacpan.org/authors/id/M/MA/MAKAMAKA/JSON-0.99.tar.gz",
+               "first" : false,
+               "id" : "CmgQ_Y_9FzEPZNoXsqbrfTuh2zg",
+               "license" : [
+                  "unknown"
+               ],
+               "main_module" : "JSON",
+               "maturity" : "released",
+               "metadata" : {
+                  "abstract" : "unknown",
+                  "author" : [
+                     "unknown"
+                  ],
+                  "dynamic_config" : 1,
+                  "generated_by" : "ExtUtils::MakeMaker version 6.28, CPAN::Meta::Converter version 2.150005",
+                  "license" : [
+                     "unknown"
+                  ],
+                  "meta-spec" : {
+                     "url" : "http://search.cpan.org/perldoc?CPAN::Meta::Spec",
+                     "version" : "2"
+                  },
+                  "name" : "JSON",
+                  "no_index" : {
+                     "directory" : [
+                        "t",
+                        "xt",
+                        "inc",
+                        "local",
+                        "perl5",
+                        "fatlib",
+                        "example",
+                        "blib",
+                        "examples",
+                        "eg"
+                     ]
+                  },
+                  "prereqs" : {
+                     "runtime" : {
+                        "requires" : {
+                           "Test::More" : "0"
+                        }
+                     }
+                  },
+                  "release_status" : "stable",
+                  "version" : "0.99",
+                  "x_installdirs" : "site",
+                  "x_version_from" : "lib/JSON.pm"
+               },
+               "name" : "JSON-0.99",
+               "provides" : [
+                  "JSON",
+                  "JSON::Converter",
+                  "JSON::NotString",
+                  "JSON::Parser",
+                  "JSONRPC",
+                  "JSONRPC::Transport::HTTP",
+                  "JSONRPC::Transport::HTTP::CGI",
+                  "JSONRPC::Transport::HTTP::Daemon",
+                  "JSONRPC::Transport::HTTP::Server"
+               ],
+               "resources" : {},
+               "stat" : {
+                  "gid" : 1009,
+                  "mode" : 33188,
+                  "mtime" : 1122117076,
+                  "size" : 12891,
+                  "uid" : 1009
+               },
+               "status" : "backpan",
+               "tests" : {
+                  "fail" : 0,
+                  "na" : 0,
+                  "pass" : 11,
+                  "unknown" : 0
+               },
+               "version" : "0.99",
+               "version_numified" : 0.99
+            }
+         },
+         {
+            "_id" : "zgqD_CiAOQ_zhuFa1CkUiOZJA3U",
+            "_index" : "release_01",
+            "_score" : 8.362808,
+            "_source" : {
+               "abstract" : "(halfway) server implementation of JSON-RPC protocol",
+               "archive" : "JSON-0.91.tar.gz",
+               "author" : "MAKAMAKA",
+               "authorized" : true,
+               "changes_file" : "Changes",
+               "checksum_md5" : "e8f270afc11736a878ff6d5604a71b0b",
+               "checksum_sha256" : "ab872269e5ed4e043cda0ce358709315348f64add9fad82af503259db3d244f8",
+               "date" : "2005-04-13T09:10:53",
+               "dependency" : [],
+               "deprecated" : false,
+               "distribution" : "JSON",
+               "download_url" : "https://cpan.metacpan.org/authors/id/M/MA/MAKAMAKA/JSON-0.91.tar.gz",
+               "first" : false,
+               "id" : "zgqD_CiAOQ_zhuFa1CkUiOZJA3U",
+               "license" : [
+                  "unknown"
+               ],
+               "main_module" : "JSON",
+               "maturity" : "released",
+               "metadata" : {
+                  "abstract" : "unknown",
+                  "author" : [
+                     "unknown"
+                  ],
+                  "dynamic_config" : 1,
+                  "generated_by" : "CPAN::Meta::Converter version 2.150005",
+                  "license" : [
+                     "unknown"
+                  ],
+                  "meta-spec" : {
+                     "url" : "http://search.cpan.org/perldoc?CPAN::Meta::Spec",
+                     "version" : "2"
+                  },
+                  "name" : "JSON",
+                  "no_index" : {
+                     "directory" : [
+                        "t",
+                        "xt",
+                        "inc",
+                        "local",
+                        "perl5",
+                        "fatlib",
+                        "example",
+                        "blib",
+                        "examples",
+                        "eg"
+                     ]
+                  },
+                  "prereqs" : {},
+                  "release_status" : "stable",
+                  "version" : "0.91"
+               },
+               "name" : "JSON-0.91",
+               "provides" : [
+                  "JSON",
+                  "JSON::Converter",
+                  "JSON::NotString",
+                  "JSON::Parser",
+                  "JSONRPC",
+                  "JSONRPC::Transport::HTTP",
+                  "JSONRPC::Transport::HTTP::CGI",
+                  "JSONRPC::Transport::HTTP::Server"
+               ],
+               "resources" : {},
+               "stat" : {
+                  "gid" : 1009,
+                  "mode" : 33188,
+                  "mtime" : 1113383453,
+                  "size" : 6134,
+                  "uid" : 1009
+               },
+               "status" : "backpan",
+               "tests" : {
+                  "fail" : 0,
+                  "na" : 0,
+                  "pass" : 3,
+                  "unknown" : 0
+               },
+               "version" : "0.91",
+               "version_numified" : 0.91
+            }
+         },
+         {
+            "_id" : "L47pW6t10Wr2vP_vxOCuAv88QfE",
+            "_index" : "release_01",
+            "_score" : 8.362808,
+            "_source" : {
+               "abstract" : "(halfway) server implementation of JSON-RPC protocol",
+               "archive" : "JSON-0.991.tar.gz",
+               "author" : "MAKAMAKA",
+               "authorized" : true,
+               "changes_file" : "Changes",
+               "checksum_md5" : "96397ab8fa8bef9f233f0ea8205d6548",
+               "checksum_sha256" : "13c788e1f1e5879f9ff187c13baa5cd7a41a1d06ee58df235cba7d2eaff8cb8b",
+               "date" : "2005-09-02T08:30:38",
+               "dependency" : [
+                  {
+                     "module" : "Test::More",
+                     "phase" : "runtime",
+                     "relationship" : "requires",
+                     "version" : "0"
+                  }
+               ],
+               "deprecated" : false,
+               "distribution" : "JSON",
+               "download_url" : "https://cpan.metacpan.org/authors/id/M/MA/MAKAMAKA/JSON-0.991.tar.gz",
+               "first" : false,
+               "id" : "L47pW6t10Wr2vP_vxOCuAv88QfE",
+               "license" : [
+                  "unknown"
+               ],
+               "main_module" : "JSON",
+               "maturity" : "released",
+               "metadata" : {
+                  "abstract" : "unknown",
+                  "author" : [
+                     "unknown"
+                  ],
+                  "dynamic_config" : 1,
+                  "generated_by" : "ExtUtils::MakeMaker version 6.28, CPAN::Meta::Converter version 2.150005",
+                  "license" : [
+                     "unknown"
+                  ],
+                  "meta-spec" : {
+                     "url" : "http://search.cpan.org/perldoc?CPAN::Meta::Spec",
+                     "version" : "2"
+                  },
+                  "name" : "JSON",
+                  "no_index" : {
+                     "directory" : [
+                        "t",
+                        "xt",
+                        "inc",
+                        "local",
+                        "perl5",
+                        "fatlib",
+                        "example",
+                        "blib",
+                        "examples",
+                        "eg"
+                     ]
+                  },
+                  "prereqs" : {
+                     "runtime" : {
+                        "requires" : {
+                           "Test::More" : "0"
+                        }
+                     }
+                  },
+                  "release_status" : "stable",
+                  "version" : "0.991",
+                  "x_installdirs" : "site",
+                  "x_version_from" : "lib/JSON.pm"
+               },
+               "name" : "JSON-0.991",
+               "provides" : [
+                  "JSON",
+                  "JSON::Converter",
+                  "JSON::NotString",
+                  "JSON::Parser",
+                  "JSONRPC",
+                  "JSONRPC::Transport::HTTP",
+                  "JSONRPC::Transport::HTTP::CGI",
+                  "JSONRPC::Transport::HTTP::Daemon",
+                  "JSONRPC::Transport::HTTP::Server"
+               ],
+               "resources" : {},
+               "stat" : {
+                  "gid" : 1009,
+                  "mode" : 33204,
+                  "mtime" : 1125649838,
+                  "size" : 13929,
+                  "uid" : 1009
+               },
+               "status" : "backpan",
+               "tests" : {
+                  "fail" : 0,
+                  "na" : 0,
+                  "pass" : 12,
+                  "unknown" : 0
+               },
+               "version" : "0.991",
+               "version_numified" : 0.991
+            }
+         },
+         {
+            "_id" : "_c0tI_N11UOWbCUwJEPk830Dc70",
+            "_index" : "release_01",
+            "_score" : 8.362808,
+            "_source" : {
+               "abstract" : "Perl implementation of JSON-RPC protocol",
+               "archive" : "JSON-1.04.tar.gz",
+               "author" : "MAKAMAKA",
+               "authorized" : true,
+               "changes_file" : "Changes",
+               "checksum_md5" : "99b48a2c55c312c2bcf9391e3c105fbf",
+               "checksum_sha256" : "31a11ac54d75472f8430c4f1f213118fa58ff20317847f029aa97fd6086c6dbc",
+               "date" : "2006-02-16T08:35:26",
+               "dependency" : [
+                  {
+                     "module" : "HTTP::Response",
+                     "phase" : "runtime",
+                     "relationship" : "requires",
+                     "version" : "0"
+                  },
+                  {
+                     "module" : "Test::More",
+                     "phase" : "runtime",
+                     "relationship" : "requires",
+                     "version" : "0"
+                  },
+                  {
+                     "module" : "HTTP::Request",
+                     "phase" : "runtime",
+                     "relationship" : "requires",
+                     "version" : "0"
+                  }
+               ],
+               "deprecated" : false,
+               "distribution" : "JSON",
+               "download_url" : "https://cpan.metacpan.org/authors/id/M/MA/MAKAMAKA/JSON-1.04.tar.gz",
+               "first" : false,
+               "id" : "_c0tI_N11UOWbCUwJEPk830Dc70",
+               "license" : [
+                  "unknown"
+               ],
+               "main_module" : "JSON",
+               "maturity" : "released",
+               "metadata" : {
+                  "abstract" : "unknown",
+                  "author" : [
+                     "unknown"
+                  ],
+                  "dynamic_config" : 1,
+                  "generated_by" : "ExtUtils::MakeMaker version 6.28, CPAN::Meta::Converter version 2.150005",
+                  "license" : [
+                     "unknown"
+                  ],
+                  "meta-spec" : {
+                     "url" : "http://search.cpan.org/perldoc?CPAN::Meta::Spec",
+                     "version" : "2"
+                  },
+                  "name" : "JSON",
+                  "no_index" : {
+                     "directory" : [
+                        "t",
+                        "xt",
+                        "inc",
+                        "local",
+                        "perl5",
+                        "fatlib",
+                        "example",
+                        "blib",
+                        "examples",
+                        "eg"
+                     ]
+                  },
+                  "prereqs" : {
+                     "runtime" : {
+                        "requires" : {
+                           "HTTP::Request" : "0",
+                           "HTTP::Response" : "0",
+                           "Test::More" : "0"
+                        }
+                     }
+                  },
+                  "release_status" : "stable",
+                  "version" : "1.04",
+                  "x_installdirs" : "site",
+                  "x_version_from" : "lib/JSON.pm"
+               },
+               "name" : "JSON-1.04",
+               "provides" : [
+                  "Apache::JSONRPC",
+                  "JSON",
+                  "JSON::Converter",
+                  "JSON::NotString",
+                  "JSON::Parser",
+                  "JSONRPC",
+                  "JSONRPC::Client",
+                  "JSONRPC::Response",
+                  "JSONRPC::Transport::HTTP",
+                  "JSONRPC::Transport::HTTP::Apache",
+                  "JSONRPC::Transport::HTTP::CGI",
+                  "JSONRPC::Transport::HTTP::Client",
+                  "JSONRPC::Transport::HTTP::Daemon",
+                  "JSONRPC::Transport::HTTP::Server"
+               ],
+               "resources" : {},
+               "stat" : {
+                  "gid" : 1009,
+                  "mode" : 33204,
+                  "mtime" : 1140078926,
+                  "size" : 25405,
+                  "uid" : 1009
+               },
+               "status" : "backpan",
+               "tests" : {
+                  "fail" : 0,
+                  "na" : 0,
+                  "pass" : 6,
+                  "unknown" : 0
+               },
+               "version" : "1.04",
+               "version_numified" : 1.04
+            }
+         },
+         {
+            "_id" : "tFRbL434bhQuxBZ_aOEym_pDWpg",
+            "_index" : "release_01",
+            "_score" : 8.362808,
+            "_source" : {
+               "abstract" : "Perl implementation of JSON-RPC protocol",
+               "archive" : "JSON-1.03.tar.gz",
+               "author" : "MAKAMAKA",
+               "authorized" : true,
+               "changes_file" : "Changes",
+               "checksum_md5" : "4042fb08683f37bd845582a6f0583085",
+               "checksum_sha256" : "854cd871caae55dcc26cf059b6f6927a1ee7849c47a08950514a38b26a05f9dd",
+               "date" : "2005-12-29T08:37:11",
+               "dependency" : [
+                  {
+                     "module" : "Test::More",
+                     "phase" : "runtime",
+                     "relationship" : "requires",
+                     "version" : "0"
+                  },
+                  {
+                     "module" : "HTTP::Response",
+                     "phase" : "runtime",
+                     "relationship" : "requires",
+                     "version" : "0"
+                  },
+                  {
+                     "module" : "HTTP::Request",
+                     "phase" : "runtime",
+                     "relationship" : "requires",
+                     "version" : "0"
+                  }
+               ],
+               "deprecated" : false,
+               "distribution" : "JSON",
+               "download_url" : "https://cpan.metacpan.org/authors/id/M/MA/MAKAMAKA/JSON-1.03.tar.gz",
+               "first" : false,
+               "id" : "tFRbL434bhQuxBZ_aOEym_pDWpg",
+               "license" : [
+                  "unknown"
+               ],
+               "main_module" : "JSON",
+               "maturity" : "released",
+               "metadata" : {
+                  "abstract" : "unknown",
+                  "author" : [
+                     "unknown"
+                  ],
+                  "dynamic_config" : 1,
+                  "generated_by" : "ExtUtils::MakeMaker version 6.17, CPAN::Meta::Converter version 2.150005",
+                  "license" : [
+                     "unknown"
+                  ],
+                  "meta-spec" : {
+                     "url" : "http://search.cpan.org/perldoc?CPAN::Meta::Spec",
+                     "version" : "2"
+                  },
+                  "name" : "JSON",
+                  "no_index" : {
+                     "directory" : [
+                        "t",
+                        "xt",
+                        "inc",
+                        "local",
+                        "perl5",
+                        "fatlib",
+                        "example",
+                        "blib",
+                        "examples",
+                        "eg"
+                     ]
+                  },
+                  "prereqs" : {
+                     "runtime" : {
+                        "requires" : {
+                           "HTTP::Request" : "0",
+                           "HTTP::Response" : "0",
+                           "Test::More" : "0"
+                        }
+                     }
+                  },
+                  "release_status" : "stable",
+                  "version" : "1.03",
+                  "x_installdirs" : "site",
+                  "x_version_from" : "lib/JSON.pm"
+               },
+               "name" : "JSON-1.03",
+               "provides" : [
+                  "Apache::JSONRPC",
+                  "JSON",
+                  "JSON::Converter",
+                  "JSON::NotString",
+                  "JSON::Parser",
+                  "JSONRPC",
+                  "JSONRPC::Client",
+                  "JSONRPC::Response",
+                  "JSONRPC::Transport::HTTP",
+                  "JSONRPC::Transport::HTTP::Apache",
+                  "JSONRPC::Transport::HTTP::CGI",
+                  "JSONRPC::Transport::HTTP::Client",
+                  "JSONRPC::Transport::HTTP::Daemon",
+                  "JSONRPC::Transport::HTTP::Server"
+               ],
+               "resources" : {},
+               "stat" : {
+                  "gid" : 1009,
+                  "mode" : 33204,
+                  "mtime" : 1135845431,
+                  "size" : 23747,
+                  "uid" : 1009
+               },
+               "status" : "backpan",
+               "tests" : {
+                  "fail" : 0,
+                  "na" : 0,
+                  "pass" : 11,
+                  "unknown" : 0
+               },
+               "version" : "1.03",
+               "version_numified" : 1.03
+            }
+         },
+         {
+            "_id" : "K_KYtjg_LKvru3M94yetiI4dMdc",
+            "_index" : "release_01",
+            "_score" : 8.362808,
+            "_source" : {
+               "abstract" : "Perl implementation of JSON-RPC protocol",
+               "archive" : "JSON-1.05.tar.gz",
+               "author" : "MAKAMAKA",
+               "authorized" : true,
+               "changes_file" : "Changes",
+               "checksum_md5" : "f7d25807249bf357ea4843cbadcabe2d",
+               "checksum_sha256" : "c56455d36cf4cb61d3af77fb7cb3dddc049a32169ef8af12cb3e3571c0764a3e",
+               "date" : "2006-02-21T02:52:22",
+               "dependency" : [
+                  {
+                     "module" : "HTTP::Request",
+                     "phase" : "runtime",
+                     "relationship" : "requires",
+                     "version" : "0"
+                  },
+                  {
+                     "module" : "HTTP::Response",
+                     "phase" : "runtime",
+                     "relationship" : "requires",
+                     "version" : "0"
+                  },
+                  {
+                     "module" : "Test::More",
+                     "phase" : "runtime",
+                     "relationship" : "requires",
+                     "version" : "0"
+                  }
+               ],
+               "deprecated" : false,
+               "distribution" : "JSON",
+               "download_url" : "https://cpan.metacpan.org/authors/id/M/MA/MAKAMAKA/JSON-1.05.tar.gz",
+               "first" : false,
+               "id" : "K_KYtjg_LKvru3M94yetiI4dMdc",
+               "license" : [
+                  "unknown"
+               ],
+               "main_module" : "JSON",
+               "maturity" : "released",
+               "metadata" : {
+                  "abstract" : "unknown",
+                  "author" : [
+                     "unknown"
+                  ],
+                  "dynamic_config" : 1,
+                  "generated_by" : "ExtUtils::MakeMaker version 6.28, CPAN::Meta::Converter version 2.150005",
+                  "license" : [
+                     "unknown"
+                  ],
+                  "meta-spec" : {
+                     "url" : "http://search.cpan.org/perldoc?CPAN::Meta::Spec",
+                     "version" : "2"
+                  },
+                  "name" : "JSON",
+                  "no_index" : {
+                     "directory" : [
+                        "t",
+                        "xt",
+                        "inc",
+                        "local",
+                        "perl5",
+                        "fatlib",
+                        "example",
+                        "blib",
+                        "examples",
+                        "eg"
+                     ]
+                  },
+                  "prereqs" : {
+                     "runtime" : {
+                        "requires" : {
+                           "HTTP::Request" : "0",
+                           "HTTP::Response" : "0",
+                           "Test::More" : "0"
+                        }
+                     }
+                  },
+                  "release_status" : "stable",
+                  "version" : "1.05",
+                  "x_installdirs" : "site",
+                  "x_version_from" : "lib/JSON.pm"
+               },
+               "name" : "JSON-1.05",
+               "provides" : [
+                  "Apache::JSONRPC",
+                  "JSON",
+                  "JSON::Converter",
+                  "JSON::NotString",
+                  "JSON::Parser",
+                  "JSONRPC",
+                  "JSONRPC::Client",
+                  "JSONRPC::Response",
+                  "JSONRPC::Transport::HTTP",
+                  "JSONRPC::Transport::HTTP::Apache",
+                  "JSONRPC::Transport::HTTP::CGI",
+                  "JSONRPC::Transport::HTTP::Client",
+                  "JSONRPC::Transport::HTTP::Daemon",
+                  "JSONRPC::Transport::HTTP::Server"
+               ],
+               "resources" : {},
+               "stat" : {
+                  "gid" : 1009,
+                  "mode" : 33204,
+                  "mtime" : 1140490342,
+                  "size" : 25499,
+                  "uid" : 1009
+               },
+               "status" : "backpan",
+               "tests" : {
+                  "fail" : 0,
+                  "na" : 0,
+                  "pass" : 19,
+                  "unknown" : 0
+               },
+               "version" : "1.05",
+               "version_numified" : 1.05
+            }
+         },
+         {
+            "_id" : "A_56TTokkNWoEhtVYF1XoyJtcW0",
+            "_index" : "release_01",
+            "_score" : 8.362808,
+            "_source" : {
+               "abstract" : "Perl implementation of JSON-RPC protocol",
+               "archive" : "JSON-1.11.tar.gz",
+               "author" : "MAKAMAKA",
+               "authorized" : true,
+               "changes_file" : "Changes",
+               "checksum_md5" : "c1e50efa98c9f7c1907b0dfd6b2656a9",
+               "checksum_sha256" : "e2a3cb86be6e636f0d3dfeb15efdb22c07da38f50ec02085b023cf55e5cc0934",
+               "date" : "2007-04-23T04:41:04",
+               "dependency" : [
+                  {
+                     "module" : "Test::More",
+                     "phase" : "runtime",
+                     "relationship" : "requires",
+                     "version" : "0"
+                  },
+                  {
+                     "module" : "HTTP::Response",
+                     "phase" : "runtime",
+                     "relationship" : "requires",
+                     "version" : "0"
+                  },
+                  {
+                     "module" : "HTTP::Request",
+                     "phase" : "runtime",
+                     "relationship" : "requires",
+                     "version" : "0"
+                  }
+               ],
+               "deprecated" : false,
+               "distribution" : "JSON",
+               "download_url" : "https://cpan.metacpan.org/authors/id/M/MA/MAKAMAKA/JSON-1.11.tar.gz",
+               "first" : false,
+               "id" : "A_56TTokkNWoEhtVYF1XoyJtcW0",
+               "license" : [
+                  "unknown"
+               ],
+               "main_module" : "JSON",
+               "maturity" : "released",
+               "metadata" : {
+                  "abstract" : "unknown",
+                  "author" : [
+                     "unknown"
+                  ],
+                  "dynamic_config" : 1,
+                  "generated_by" : "ExtUtils::MakeMaker version 6.30, CPAN::Meta::Converter version 2.150005",
+                  "license" : [
+                     "unknown"
+                  ],
+                  "meta-spec" : {
+                     "url" : "http://search.cpan.org/perldoc?CPAN::Meta::Spec",
+                     "version" : "2"
+                  },
+                  "name" : "JSON",
+                  "no_index" : {
+                     "directory" : [
+                        "t",
+                        "xt",
+                        "inc",
+                        "local",
+                        "perl5",
+                        "fatlib",
+                        "example",
+                        "blib",
+                        "examples",
+                        "eg"
+                     ]
+                  },
+                  "prereqs" : {
+                     "runtime" : {
+                        "requires" : {
+                           "HTTP::Request" : "0",
+                           "HTTP::Response" : "0",
+                           "Test::More" : "0"
+                        }
+                     }
+                  },
+                  "release_status" : "stable",
+                  "version" : "1.11",
+                  "x_installdirs" : "site",
+                  "x_version_from" : "lib/JSON.pm"
+               },
+               "name" : "JSON-1.11",
+               "provides" : [
+                  "Apache::JSONRPC",
+                  "JSON",
+                  "JSON::Converter",
+                  "JSON::NotString",
+                  "JSON::NotString",
+                  "JSON::PP",
+                  "JSON::Parser",
+                  "JSON::false",
+                  "JSON::null",
+                  "JSON::true",
+                  "JSONRPC",
+                  "JSONRPC::Client",
+                  "JSONRPC::Response",
+                  "JSONRPC::Transport::HTTP",
+                  "JSONRPC::Transport::HTTP::Apache",
+                  "JSONRPC::Transport::HTTP::CGI",
+                  "JSONRPC::Transport::HTTP::Client",
+                  "JSONRPC::Transport::HTTP::Daemon",
+                  "JSONRPC::Transport::HTTP::Server"
+               ],
+               "resources" : {},
+               "stat" : {
+                  "gid" : 1009,
+                  "mode" : 33204,
+                  "mtime" : 1177303264,
+                  "size" : 32278,
+                  "uid" : 1009
+               },
+               "status" : "backpan",
+               "tests" : {
+                  "fail" : 0,
+                  "na" : 0,
+                  "pass" : 25,
+                  "unknown" : 0
+               },
+               "version" : "1.11",
+               "version_numified" : 1.11
+            }
+         },
+         {
+            "_id" : "2rwEbi8yLvwx8SroAgThq5CvIjI",
+            "_index" : "release_01",
+            "_score" : 8.362808,
+            "_source" : {
+               "abstract" : "(halfway) server implementation of JSON-RPC protocol",
+               "archive" : "JSON-0.92.tar.gz",
+               "author" : "MAKAMAKA",
+               "authorized" : true,
+               "changes_file" : "Changes",
+               "checksum_md5" : "19868f9d82f585caec5f948074f4ddd8",
+               "checksum_sha256" : "bf759f37de47121caef790bb7e37fd6175fd49a1c00a5df784f0d220f098dde8",
+               "date" : "2005-05-11T08:30:19",
+               "dependency" : [],
+               "deprecated" : false,
+               "distribution" : "JSON",
+               "download_url" : "https://cpan.metacpan.org/authors/id/M/MA/MAKAMAKA/JSON-0.92.tar.gz",
+               "first" : false,
+               "id" : "2rwEbi8yLvwx8SroAgThq5CvIjI",
+               "license" : [
+                  "unknown"
+               ],
+               "main_module" : "JSON",
+               "maturity" : "released",
+               "metadata" : {
+                  "abstract" : "unknown",
+                  "author" : [
+                     "unknown"
+                  ],
+                  "dynamic_config" : 1,
+                  "generated_by" : "CPAN::Meta::Converter version 2.150005",
+                  "license" : [
+                     "unknown"
+                  ],
+                  "meta-spec" : {
+                     "url" : "http://search.cpan.org/perldoc?CPAN::Meta::Spec",
+                     "version" : "2"
+                  },
+                  "name" : "JSON",
+                  "no_index" : {
+                     "directory" : [
+                        "t",
+                        "xt",
+                        "inc",
+                        "local",
+                        "perl5",
+                        "fatlib",
+                        "example",
+                        "blib",
+                        "examples",
+                        "eg"
+                     ]
+                  },
+                  "prereqs" : {},
+                  "release_status" : "stable",
+                  "version" : "0.92"
+               },
+               "name" : "JSON-0.92",
+               "provides" : [
+                  "JSON",
+                  "JSON::Converter",
+                  "JSON::NotString",
+                  "JSON::Parser",
+                  "JSONRPC",
+                  "JSONRPC::Transport::HTTP",
+                  "JSONRPC::Transport::HTTP::CGI",
+                  "JSONRPC::Transport::HTTP::Server"
+               ],
+               "resources" : {},
+               "stat" : {
+                  "gid" : 1009,
+                  "mode" : 33188,
+                  "mtime" : 1115800219,
+                  "size" : 6546,
+                  "uid" : 1009
+               },
+               "status" : "backpan",
+               "tests" : {
+                  "fail" : 0,
+                  "na" : 0,
+                  "pass" : 6,
+                  "unknown" : 0
+               },
+               "version" : "0.92",
+               "version_numified" : 0.92
+            }
+         },
+         {
+            "_id" : "arA9eIsuUczUfxVdLiteMX_UZdg",
+            "_index" : "release_01",
+            "_score" : 8.362808,
+            "_source" : {
+               "abstract" : "(halfway) server implementation of JSON-RPC protocol",
+               "archive" : "JSON-0.97.tar.gz",
+               "author" : "MAKAMAKA",
+               "authorized" : true,
+               "changes_file" : "Changes",
+               "checksum_md5" : "8cda46ce95c104efd91feec895213a29",
+               "checksum_sha256" : "4758e7d4d047cd5d6a3001e367a3742650f34ce76c75e6f633667d6f23e63eb8",
+               "date" : "2005-06-17T09:04:22",
+               "dependency" : [
+                  {
+                     "module" : "Test::More",
+                     "phase" : "runtime",
+                     "relationship" : "requires",
+                     "version" : "0"
+                  }
+               ],
+               "deprecated" : false,
+               "distribution" : "JSON",
+               "download_url" : "https://cpan.metacpan.org/authors/id/M/MA/MAKAMAKA/JSON-0.97.tar.gz",
+               "first" : false,
+               "id" : "arA9eIsuUczUfxVdLiteMX_UZdg",
+               "license" : [
+                  "unknown"
+               ],
+               "main_module" : "JSON",
+               "maturity" : "released",
+               "metadata" : {
+                  "abstract" : "unknown",
+                  "author" : [
+                     "unknown"
+                  ],
+                  "dynamic_config" : 1,
+                  "generated_by" : "ExtUtils::MakeMaker version 6.28, CPAN::Meta::Converter version 2.150005",
+                  "license" : [
+                     "unknown"
+                  ],
+                  "meta-spec" : {
+                     "url" : "http://search.cpan.org/perldoc?CPAN::Meta::Spec",
+                     "version" : "2"
+                  },
+                  "name" : "JSON",
+                  "no_index" : {
+                     "directory" : [
+                        "t",
+                        "xt",
+                        "inc",
+                        "local",
+                        "perl5",
+                        "fatlib",
+                        "example",
+                        "blib",
+                        "examples",
+                        "eg"
+                     ]
+                  },
+                  "prereqs" : {
+                     "runtime" : {
+                        "requires" : {
+                           "Test::More" : "0"
+                        }
+                     }
+                  },
+                  "release_status" : "stable",
+                  "version" : "0.97",
+                  "x_installdirs" : "site",
+                  "x_version_from" : "lib/JSON.pm"
+               },
+               "name" : "JSON-0.97",
+               "provides" : [
+                  "JSON",
+                  "JSON::Converter",
+                  "JSON::NotString",
+                  "JSON::Parser",
+                  "JSONRPC",
+                  "JSONRPC::Transport::HTTP",
+                  "JSONRPC::Transport::HTTP::CGI",
+                  "JSONRPC::Transport::HTTP::Daemon",
+                  "JSONRPC::Transport::HTTP::Server"
+               ],
+               "resources" : {},
+               "stat" : {
+                  "gid" : 1009,
+                  "mode" : 33188,
+                  "mtime" : 1118999062,
+                  "size" : 9107,
+                  "uid" : 1009
+               },
+               "status" : "backpan",
+               "tests" : {
+                  "fail" : 0,
+                  "na" : 0,
+                  "pass" : 6,
+                  "unknown" : 0
+               },
+               "version" : "0.97",
+               "version_numified" : 0.97
+            }
+         },
+         {
+            "_id" : "750VtBMep6O41l60ZeOyOiaXVS0",
+            "_index" : "release_01",
+            "_score" : 8.362808,
+            "_source" : {
+               "abstract" : "(halfway) server implementation of JSON-RPC protocol",
+               "archive" : "JSON-0.981.tar.gz",
+               "author" : "MAKAMAKA",
+               "authorized" : true,
+               "changes_file" : "Changes",
+               "checksum_md5" : "32182e58cb14dd3eac3afd53f3310436",
+               "checksum_sha256" : "78b420b98bcb0cf0ce6cc54a12a5b132aef32d680dc0674ccb023cfb73f75d21",
+               "date" : "2005-07-19T01:40:31",
+               "dependency" : [
+                  {
+                     "module" : "Test::More",
+                     "phase" : "runtime",
+                     "relationship" : "requires",
+                     "version" : "0"
+                  }
+               ],
+               "deprecated" : false,
+               "distribution" : "JSON",
+               "download_url" : "https://cpan.metacpan.org/authors/id/M/MA/MAKAMAKA/JSON-0.981.tar.gz",
+               "first" : false,
+               "id" : "750VtBMep6O41l60ZeOyOiaXVS0",
+               "license" : [
+                  "unknown"
+               ],
+               "main_module" : "JSON",
+               "maturity" : "released",
+               "metadata" : {
+                  "abstract" : "unknown",
+                  "author" : [
+                     "unknown"
+                  ],
+                  "dynamic_config" : 1,
+                  "generated_by" : "ExtUtils::MakeMaker version 6.28, CPAN::Meta::Converter version 2.150005",
+                  "license" : [
+                     "unknown"
+                  ],
+                  "meta-spec" : {
+                     "url" : "http://search.cpan.org/perldoc?CPAN::Meta::Spec",
+                     "version" : "2"
+                  },
+                  "name" : "JSON",
+                  "no_index" : {
+                     "directory" : [
+                        "t",
+                        "xt",
+                        "inc",
+                        "local",
+                        "perl5",
+                        "fatlib",
+                        "example",
+                        "blib",
+                        "examples",
+                        "eg"
+                     ]
+                  },
+                  "prereqs" : {
+                     "runtime" : {
+                        "requires" : {
+                           "Test::More" : "0"
+                        }
+                     }
+                  },
+                  "release_status" : "stable",
+                  "version" : "0.981",
+                  "x_installdirs" : "site",
+                  "x_version_from" : "lib/JSON.pm"
+               },
+               "name" : "JSON-0.981",
+               "provides" : [
+                  "JSON",
+                  "JSON::Converter",
+                  "JSON::NotString",
+                  "JSON::Parser",
+                  "JSONRPC",
+                  "JSONRPC::Transport::HTTP",
+                  "JSONRPC::Transport::HTTP::CGI",
+                  "JSONRPC::Transport::HTTP::Daemon",
+                  "JSONRPC::Transport::HTTP::Server"
+               ],
+               "resources" : {},
+               "stat" : {
+                  "gid" : 1009,
+                  "mode" : 33188,
+                  "mtime" : 1121737231,
+                  "size" : 9942,
+                  "uid" : 1009
+               },
+               "status" : "backpan",
+               "tests" : {
+                  "fail" : 0,
+                  "na" : 0,
+                  "pass" : 7,
+                  "unknown" : 0
+               },
+               "version" : "0.981",
+               "version_numified" : 0.981
+            }
+         },
+         {
+            "_id" : "X_ZQmNmrRxiHL4wXX9UhWdWDlRk",
+            "_index" : "release_01",
+            "_score" : 8.362808,
+            "_source" : {
+               "abstract" : "(halfway) server implementation of JSON-RPC protocol",
+               "archive" : "JSON-0.96.tar.gz",
+               "author" : "MAKAMAKA",
+               "authorized" : true,
+               "changes_file" : "Changes",
+               "checksum_md5" : "2b4402d11aa1a76df1d8928ac6f85f14",
+               "checksum_sha256" : "2d1a15c33ce50711c22f5b9cffc2faf8670cbcf4aa10a66e87e2e4275b708d27",
+               "date" : "2005-05-22T02:37:23",
+               "dependency" : [
+                  {
+                     "module" : "Test::More",
+                     "phase" : "runtime",
+                     "relationship" : "requires",
+                     "version" : "0"
+                  }
+               ],
+               "deprecated" : false,
+               "distribution" : "JSON",
+               "download_url" : "https://cpan.metacpan.org/authors/id/M/MA/MAKAMAKA/JSON-0.96.tar.gz",
+               "first" : false,
+               "id" : "X_ZQmNmrRxiHL4wXX9UhWdWDlRk",
+               "license" : [
+                  "unknown"
+               ],
+               "main_module" : "JSON",
+               "maturity" : "released",
+               "metadata" : {
+                  "abstract" : "unknown",
+                  "author" : [
+                     "unknown"
+                  ],
+                  "dynamic_config" : 1,
+                  "generated_by" : "ExtUtils::MakeMaker version 6.28, CPAN::Meta::Converter version 2.150005",
+                  "license" : [
+                     "unknown"
+                  ],
+                  "meta-spec" : {
+                     "url" : "http://search.cpan.org/perldoc?CPAN::Meta::Spec",
+                     "version" : "2"
+                  },
+                  "name" : "JSON",
+                  "no_index" : {
+                     "directory" : [
+                        "t",
+                        "xt",
+                        "inc",
+                        "local",
+                        "perl5",
+                        "fatlib",
+                        "example",
+                        "blib",
+                        "examples",
+                        "eg"
+                     ]
+                  },
+                  "prereqs" : {
+                     "runtime" : {
+                        "requires" : {
+                           "Test::More" : "0"
+                        }
+                     }
+                  },
+                  "release_status" : "stable",
+                  "version" : "0.96",
+                  "x_installdirs" : "site",
+                  "x_version_from" : "lib/JSON.pm"
+               },
+               "name" : "JSON-0.96",
+               "provides" : [
+                  "JSON",
+                  "JSON::Converter",
+                  "JSON::NotString",
+                  "JSON::Parser",
+                  "JSONRPC",
+                  "JSONRPC::Transport::HTTP",
+                  "JSONRPC::Transport::HTTP::CGI",
+                  "JSONRPC::Transport::HTTP::Daemon",
+                  "JSONRPC::Transport::HTTP::Server"
+               ],
+               "resources" : {},
+               "stat" : {
+                  "gid" : 1009,
+                  "mode" : 33188,
+                  "mtime" : 1116729443,
+                  "size" : 8948,
+                  "uid" : 1009
+               },
+               "status" : "backpan",
+               "tests" : {
+                  "fail" : 0,
+                  "na" : 0,
+                  "pass" : 3,
+                  "unknown" : 0
+               },
+               "version" : "0.96",
+               "version_numified" : 0.96
+            }
+         },
+         {
+            "_id" : "zEDU6Iv7w91C5R_7BUdq7Kr1HXQ",
+            "_index" : "release_01",
+            "_score" : 8.362808,
+            "_source" : {
+               "abstract" : "Perl implementation of JSON-RPC protocol",
+               "archive" : "JSON-1.08.tar.gz",
+               "author" : "MAKAMAKA",
+               "authorized" : true,
+               "changes_file" : "Changes",
+               "checksum_md5" : "0da66bfe4ef27c9918a2fb560b7a191c",
+               "checksum_sha256" : "2e03bec2c022edf6f5398bd9c04b9d03c11a9a0c0971a59fda2322c1b73c0d39",
+               "date" : "2007-03-26T12:07:14",
+               "dependency" : [
+                  {
+                     "module" : "HTTP::Request",
+                     "phase" : "runtime",
+                     "relationship" : "requires",
+                     "version" : "0"
+                  },
+                  {
+                     "module" : "HTTP::Response",
+                     "phase" : "runtime",
+                     "relationship" : "requires",
+                     "version" : "0"
+                  },
+                  {
+                     "module" : "Test::More",
+                     "phase" : "runtime",
+                     "relationship" : "requires",
+                     "version" : "0"
+                  }
+               ],
+               "deprecated" : false,
+               "distribution" : "JSON",
+               "download_url" : "https://cpan.metacpan.org/authors/id/M/MA/MAKAMAKA/JSON-1.08.tar.gz",
+               "first" : false,
+               "id" : "zEDU6Iv7w91C5R_7BUdq7Kr1HXQ",
+               "license" : [
+                  "unknown"
+               ],
+               "main_module" : "JSON",
+               "maturity" : "released",
+               "metadata" : {
+                  "abstract" : "unknown",
+                  "author" : [
+                     "unknown"
+                  ],
+                  "dynamic_config" : 1,
+                  "generated_by" : "ExtUtils::MakeMaker version 6.17, CPAN::Meta::Converter version 2.150005",
+                  "license" : [
+                     "unknown"
+                  ],
+                  "meta-spec" : {
+                     "url" : "http://search.cpan.org/perldoc?CPAN::Meta::Spec",
+                     "version" : "2"
+                  },
+                  "name" : "JSON",
+                  "no_index" : {
+                     "directory" : [
+                        "t",
+                        "xt",
+                        "inc",
+                        "local",
+                        "perl5",
+                        "fatlib",
+                        "example",
+                        "blib",
+                        "examples",
+                        "eg"
+                     ]
+                  },
+                  "prereqs" : {
+                     "runtime" : {
+                        "requires" : {
+                           "HTTP::Request" : "0",
+                           "HTTP::Response" : "0",
+                           "Test::More" : "0"
+                        }
+                     }
+                  },
+                  "release_status" : "stable",
+                  "version" : "1.08",
+                  "x_installdirs" : "site",
+                  "x_version_from" : "lib/JSON.pm"
+               },
+               "name" : "JSON-1.08",
+               "provides" : [
+                  "Apache::JSONRPC",
+                  "JSON",
+                  "JSON::Converter",
+                  "JSON::NotString",
+                  "JSON::Parser",
+                  "JSONRPC",
+                  "JSONRPC::Client",
+                  "JSONRPC::Response",
+                  "JSONRPC::Transport::HTTP",
+                  "JSONRPC::Transport::HTTP::Apache",
+                  "JSONRPC::Transport::HTTP::CGI",
+                  "JSONRPC::Transport::HTTP::Client",
+                  "JSONRPC::Transport::HTTP::Daemon",
+                  "JSONRPC::Transport::HTTP::Server"
+               ],
+               "resources" : {},
+               "stat" : {
+                  "gid" : 1009,
+                  "mode" : 33204,
+                  "mtime" : 1174910834,
+                  "size" : 26709,
+                  "uid" : 1009
+               },
+               "status" : "backpan",
+               "tests" : {
+                  "fail" : 1,
+                  "na" : 0,
+                  "pass" : 13,
+                  "unknown" : 0
+               },
+               "version" : "1.08",
+               "version_numified" : 1.08
+            }
+         },
+         {
+            "_id" : "FcvwWoZDvFpHlCEvmCab2ve5uRs",
+            "_index" : "release_01",
+            "_score" : 8.362808,
+            "_source" : {
+               "abstract" : "Perl implementation of JSON-RPC protocol",
+               "archive" : "JSON-1.01.tar.gz",
+               "author" : "MAKAMAKA",
+               "authorized" : true,
+               "changes_file" : "Changes",
+               "checksum_md5" : "50c7c733a268da5b2ed43b5b6717f8f3",
+               "checksum_sha256" : "24d4082b3e3dd3ebabee96143caaf9f3de3127a1ac0501958119a43a1010ebb7",
+               "date" : "2005-11-21T04:38:38",
+               "dependency" : [
+                  {
+                     "module" : "Test::More",
+                     "phase" : "runtime",
+                     "relationship" : "requires",
+                     "version" : "0"
+                  },
+                  {
+                     "module" : "HTTP::Response",
+                     "phase" : "runtime",
+                     "relationship" : "requires",
+                     "version" : "0"
+                  },
+                  {
+                     "module" : "HTTP::Request",
+                     "phase" : "runtime",
+                     "relationship" : "requires",
+                     "version" : "0"
+                  }
+               ],
+               "deprecated" : false,
+               "distribution" : "JSON",
+               "download_url" : "https://cpan.metacpan.org/authors/id/M/MA/MAKAMAKA/JSON-1.01.tar.gz",
+               "first" : false,
+               "id" : "FcvwWoZDvFpHlCEvmCab2ve5uRs",
+               "license" : [
+                  "unknown"
+               ],
+               "main_module" : "JSON",
+               "maturity" : "released",
+               "metadata" : {
+                  "abstract" : "unknown",
+                  "author" : [
+                     "unknown"
+                  ],
+                  "dynamic_config" : 1,
+                  "generated_by" : "ExtUtils::MakeMaker version 6.28, CPAN::Meta::Converter version 2.150005",
+                  "license" : [
+                     "unknown"
+                  ],
+                  "meta-spec" : {
+                     "url" : "http://search.cpan.org/perldoc?CPAN::Meta::Spec",
+                     "version" : "2"
+                  },
+                  "name" : "JSON",
+                  "no_index" : {
+                     "directory" : [
+                        "t",
+                        "xt",
+                        "inc",
+                        "local",
+                        "perl5",
+                        "fatlib",
+                        "example",
+                        "blib",
+                        "examples",
+                        "eg"
+                     ]
+                  },
+                  "prereqs" : {
+                     "runtime" : {
+                        "requires" : {
+                           "HTTP::Request" : "0",
+                           "HTTP::Response" : "0",
+                           "Test::More" : "0"
+                        }
+                     }
+                  },
+                  "release_status" : "stable",
+                  "version" : "1.01",
+                  "x_installdirs" : "site",
+                  "x_version_from" : "lib/JSON.pm"
+               },
+               "name" : "JSON-1.01",
+               "provides" : [
+                  "Apache::JSONRPC",
+                  "JSON",
+                  "JSON::Converter",
+                  "JSON::NotString",
+                  "JSON::Parser",
+                  "JSONRPC",
+                  "JSONRPC::Client",
+                  "JSONRPC::Response",
+                  "JSONRPC::Transport::HTTP",
+                  "JSONRPC::Transport::HTTP::Apache",
+                  "JSONRPC::Transport::HTTP::CGI",
+                  "JSONRPC::Transport::HTTP::Client",
+                  "JSONRPC::Transport::HTTP::Daemon",
+                  "JSONRPC::Transport::HTTP::Server"
+               ],
+               "resources" : {},
+               "stat" : {
+                  "gid" : 1009,
+                  "mode" : 33204,
+                  "mtime" : 1132547918,
+                  "size" : 21944,
+                  "uid" : 1009
+               },
+               "status" : "backpan",
+               "tests" : {
+                  "fail" : 0,
+                  "na" : 0,
+                  "pass" : 7,
+                  "unknown" : 0
+               },
+               "version" : "1.01",
+               "version_numified" : 1.01
+            }
+         },
+         {
+            "_id" : "DEGZQSYh7UWkbdwncs38vbRJ5dg",
+            "_index" : "release_01",
+            "_score" : 8.362808,
+            "_source" : {
+               "abstract" : "Perl implementation of JSON-RPC protocol",
+               "archive" : "JSON-1.02.tar.gz",
+               "author" : "MAKAMAKA",
+               "authorized" : true,
+               "changes_file" : "Changes",
+               "checksum_md5" : "ce014285642a10e3321ea79d60b6fdf1",
+               "checksum_sha256" : "26ac32fc8c7a326e76ebd94f97584d0a05d08d4ca482a29ae41bfb5ad1f19fd0",
+               "date" : "2005-11-24T02:39:31",
+               "dependency" : [
+                  {
+                     "module" : "Test::More",
+                     "phase" : "runtime",
+                     "relationship" : "requires",
+                     "version" : "0"
+                  },
+                  {
+                     "module" : "HTTP::Response",
+                     "phase" : "runtime",
+                     "relationship" : "requires",
+                     "version" : "0"
+                  },
+                  {
+                     "module" : "HTTP::Request",
+                     "phase" : "runtime",
+                     "relationship" : "requires",
+                     "version" : "0"
+                  }
+               ],
+               "deprecated" : false,
+               "distribution" : "JSON",
+               "download_url" : "https://cpan.metacpan.org/authors/id/M/MA/MAKAMAKA/JSON-1.02.tar.gz",
+               "first" : false,
+               "id" : "DEGZQSYh7UWkbdwncs38vbRJ5dg",
+               "license" : [
+                  "unknown"
+               ],
+               "main_module" : "JSON",
+               "maturity" : "released",
+               "metadata" : {
+                  "abstract" : "unknown",
+                  "author" : [
+                     "unknown"
+                  ],
+                  "dynamic_config" : 1,
+                  "generated_by" : "ExtUtils::MakeMaker version 6.28, CPAN::Meta::Converter version 2.150005",
+                  "license" : [
+                     "unknown"
+                  ],
+                  "meta-spec" : {
+                     "url" : "http://search.cpan.org/perldoc?CPAN::Meta::Spec",
+                     "version" : "2"
+                  },
+                  "name" : "JSON",
+                  "no_index" : {
+                     "directory" : [
+                        "t",
+                        "xt",
+                        "inc",
+                        "local",
+                        "perl5",
+                        "fatlib",
+                        "example",
+                        "blib",
+                        "examples",
+                        "eg"
+                     ]
+                  },
+                  "prereqs" : {
+                     "runtime" : {
+                        "requires" : {
+                           "HTTP::Request" : "0",
+                           "HTTP::Response" : "0",
+                           "Test::More" : "0"
+                        }
+                     }
+                  },
+                  "release_status" : "stable",
+                  "version" : "1.02",
+                  "x_installdirs" : "site",
+                  "x_version_from" : "lib/JSON.pm"
+               },
+               "name" : "JSON-1.02",
+               "provides" : [
+                  "Apache::JSONRPC",
+                  "JSON",
+                  "JSON::Converter",
+                  "JSON::NotString",
+                  "JSON::Parser",
+                  "JSONRPC",
+                  "JSONRPC::Client",
+                  "JSONRPC::Response",
+                  "JSONRPC::Transport::HTTP",
+                  "JSONRPC::Transport::HTTP::Apache",
+                  "JSONRPC::Transport::HTTP::CGI",
+                  "JSONRPC::Transport::HTTP::Client",
+                  "JSONRPC::Transport::HTTP::Daemon",
+                  "JSONRPC::Transport::HTTP::Server"
+               ],
+               "resources" : {},
+               "stat" : {
+                  "gid" : 1009,
+                  "mode" : 33204,
+                  "mtime" : 1132799971,
+                  "size" : 22199,
+                  "uid" : 1009
+               },
+               "status" : "backpan",
+               "tests" : {
+                  "fail" : 1,
+                  "na" : 0,
+                  "pass" : 12,
+                  "unknown" : 0
+               },
+               "version" : "1.02",
+               "version_numified" : 1.02
+            }
+         },
+         {
+            "_id" : "5nj53_d8TderSKfHKI4Mk69ILrc",
+            "_index" : "release_01",
+            "_score" : 8.362808,
+            "_source" : {
+               "abstract" : "Perl implementation of JSON-RPC protocol",
+               "archive" : "JSON-1.07.tar.gz",
+               "author" : "MAKAMAKA",
+               "authorized" : true,
+               "changes_file" : "Changes",
+               "checksum_md5" : "c7b385e35f37b4c8595c4f6e7eeb573e",
+               "checksum_sha256" : "a27490a3ad149a89bf3c9d5112d2d99cb222ded12bdd04352b5372e958b2d738",
+               "date" : "2006-06-04T15:23:25",
+               "dependency" : [
+                  {
+                     "module" : "HTTP::Response",
+                     "phase" : "runtime",
+                     "relationship" : "requires",
+                     "version" : "0"
+                  },
+                  {
+                     "module" : "Test::More",
+                     "phase" : "runtime",
+                     "relationship" : "requires",
+                     "version" : "0"
+                  },
+                  {
+                     "module" : "HTTP::Request",
+                     "phase" : "runtime",
+                     "relationship" : "requires",
+                     "version" : "0"
+                  }
+               ],
+               "deprecated" : false,
+               "distribution" : "JSON",
+               "download_url" : "https://cpan.metacpan.org/authors/id/M/MA/MAKAMAKA/JSON-1.07.tar.gz",
+               "first" : false,
+               "id" : "5nj53_d8TderSKfHKI4Mk69ILrc",
+               "license" : [
+                  "unknown"
+               ],
+               "main_module" : "JSON",
+               "maturity" : "released",
+               "metadata" : {
+                  "abstract" : "unknown",
+                  "author" : [
+                     "unknown"
+                  ],
+                  "dynamic_config" : 1,
+                  "generated_by" : "ExtUtils::MakeMaker version 6.17, CPAN::Meta::Converter version 2.150005",
+                  "license" : [
+                     "unknown"
+                  ],
+                  "meta-spec" : {
+                     "url" : "http://search.cpan.org/perldoc?CPAN::Meta::Spec",
+                     "version" : "2"
+                  },
+                  "name" : "JSON",
+                  "no_index" : {
+                     "directory" : [
+                        "t",
+                        "xt",
+                        "inc",
+                        "local",
+                        "perl5",
+                        "fatlib",
+                        "example",
+                        "blib",
+                        "examples",
+                        "eg"
+                     ]
+                  },
+                  "prereqs" : {
+                     "runtime" : {
+                        "requires" : {
+                           "HTTP::Request" : "0",
+                           "HTTP::Response" : "0",
+                           "Test::More" : "0"
+                        }
+                     }
+                  },
+                  "release_status" : "stable",
+                  "version" : "1.07",
+                  "x_installdirs" : "site",
+                  "x_version_from" : "lib/JSON.pm"
+               },
+               "name" : "JSON-1.07",
+               "provides" : [
+                  "Apache::JSONRPC",
+                  "JSON",
+                  "JSON::Converter",
+                  "JSON::NotString",
+                  "JSON::Parser",
+                  "JSONRPC",
+                  "JSONRPC::Client",
+                  "JSONRPC::Response",
+                  "JSONRPC::Transport::HTTP",
+                  "JSONRPC::Transport::HTTP::Apache",
+                  "JSONRPC::Transport::HTTP::CGI",
+                  "JSONRPC::Transport::HTTP::Client",
+                  "JSONRPC::Transport::HTTP::Daemon",
+                  "JSONRPC::Transport::HTTP::Server"
+               ],
+               "resources" : {},
+               "stat" : {
+                  "gid" : 1009,
+                  "mode" : 33204,
+                  "mtime" : 1149434605,
+                  "size" : 26070,
+                  "uid" : 1009
+               },
+               "status" : "backpan",
+               "tests" : {
+                  "fail" : 0,
+                  "na" : "0",
+                  "pass" : 87,
+                  "unknown" : "0"
+               },
+               "version" : "1.07",
+               "version_numified" : 1.07
+            }
+         },
+         {
+            "_id" : "9J4mD9afCbrX4Q_hphpkEPh33Sc",
+            "_index" : "release_01",
+            "_score" : 8.362808,
+            "_source" : {
+               "abstract" : "Perl implementation of JSON-RPC protocol",
+               "archive" : "JSON-1.09.tar.gz",
+               "author" : "MAKAMAKA",
+               "authorized" : true,
+               "changes_file" : "Changes",
+               "checksum_md5" : "eb0c78b65d69fdc1ce6e47c9d256e383",
+               "checksum_sha256" : "732cd459ac78bd339b8e2da6659614393fed7a3d9161d3996400f72980e21ee6",
+               "date" : "2007-03-27T21:49:40",
+               "dependency" : [
+                  {
+                     "module" : "HTTP::Response",
+                     "phase" : "runtime",
+                     "relationship" : "requires",
+                     "version" : "0"
+                  },
+                  {
+                     "module" : "Test::More",
+                     "phase" : "runtime",
+                     "relationship" : "requires",
+                     "version" : "0"
+                  },
+                  {
+                     "module" : "HTTP::Request",
+                     "phase" : "runtime",
+                     "relationship" : "requires",
+                     "version" : "0"
+                  }
+               ],
+               "deprecated" : false,
+               "distribution" : "JSON",
+               "download_url" : "https://cpan.metacpan.org/authors/id/M/MA/MAKAMAKA/JSON-1.09.tar.gz",
+               "first" : false,
+               "id" : "9J4mD9afCbrX4Q_hphpkEPh33Sc",
+               "license" : [
+                  "unknown"
+               ],
+               "main_module" : "JSON",
+               "maturity" : "released",
+               "metadata" : {
+                  "abstract" : "unknown",
+                  "author" : [
+                     "unknown"
+                  ],
+                  "dynamic_config" : 1,
+                  "generated_by" : "ExtUtils::MakeMaker version 6.17, CPAN::Meta::Converter version 2.150005",
+                  "license" : [
+                     "unknown"
+                  ],
+                  "meta-spec" : {
+                     "url" : "http://search.cpan.org/perldoc?CPAN::Meta::Spec",
+                     "version" : "2"
+                  },
+                  "name" : "JSON",
+                  "no_index" : {
+                     "directory" : [
+                        "t",
+                        "xt",
+                        "inc",
+                        "local",
+                        "perl5",
+                        "fatlib",
+                        "example",
+                        "blib",
+                        "examples",
+                        "eg"
+                     ]
+                  },
+                  "prereqs" : {
+                     "runtime" : {
+                        "requires" : {
+                           "HTTP::Request" : "0",
+                           "HTTP::Response" : "0",
+                           "Test::More" : "0"
+                        }
+                     }
+                  },
+                  "release_status" : "stable",
+                  "version" : "1.09",
+                  "x_installdirs" : "site",
+                  "x_version_from" : "lib/JSON.pm"
+               },
+               "name" : "JSON-1.09",
+               "provides" : [
+                  "Apache::JSONRPC",
+                  "JSON",
+                  "JSON::Converter",
+                  "JSON::NotString",
+                  "JSON::Parser",
+                  "JSONRPC",
+                  "JSONRPC::Client",
+                  "JSONRPC::Response",
+                  "JSONRPC::Transport::HTTP",
+                  "JSONRPC::Transport::HTTP::Apache",
+                  "JSONRPC::Transport::HTTP::CGI",
+                  "JSONRPC::Transport::HTTP::Client",
+                  "JSONRPC::Transport::HTTP::Daemon",
+                  "JSONRPC::Transport::HTTP::Server"
+               ],
+               "resources" : {},
+               "stat" : {
+                  "gid" : 1009,
+                  "mode" : 33204,
+                  "mtime" : 1175032180,
+                  "size" : 26726,
+                  "uid" : 1009
+               },
+               "status" : "backpan",
+               "tests" : {
+                  "fail" : 0,
+                  "na" : "0",
+                  "pass" : 31,
+                  "unknown" : "0"
+               },
+               "version" : "1.09",
+               "version_numified" : 1.09
+            }
+         },
+         {
+            "_id" : "A6isqx_j1X0qhqRvqo5tcNRXecY",
+            "_index" : "release_01",
+            "_score" : 8.362808,
+            "_source" : {
+               "abstract" : "Perl implementation of JSON-RPC protocol",
+               "archive" : "JSON-1.10.tar.gz",
+               "author" : "MAKAMAKA",
+               "authorized" : true,
+               "changes_file" : "Changes",
+               "checksum_md5" : "3b9f39a200b0f348c8dd9ed89129251f",
+               "checksum_sha256" : "63f7d04453a3693f515a7aa0fd1f8970dc0f53750f9c69fa55b66af9b609ba25",
+               "date" : "2007-04-18T07:01:23",
+               "dependency" : [
+                  {
+                     "module" : "HTTP::Response",
+                     "phase" : "runtime",
+                     "relationship" : "requires",
+                     "version" : "0"
+                  },
+                  {
+                     "module" : "Test::More",
+                     "phase" : "runtime",
+                     "relationship" : "requires",
+                     "version" : "0"
+                  },
+                  {
+                     "module" : "HTTP::Request",
+                     "phase" : "runtime",
+                     "relationship" : "requires",
+                     "version" : "0"
+                  }
+               ],
+               "deprecated" : false,
+               "distribution" : "JSON",
+               "download_url" : "https://cpan.metacpan.org/authors/id/M/MA/MAKAMAKA/JSON-1.10.tar.gz",
+               "first" : false,
+               "id" : "A6isqx_j1X0qhqRvqo5tcNRXecY",
+               "license" : [
+                  "unknown"
+               ],
+               "main_module" : "JSON",
+               "maturity" : "released",
+               "metadata" : {
+                  "abstract" : "unknown",
+                  "author" : [
+                     "unknown"
+                  ],
+                  "dynamic_config" : 1,
+                  "generated_by" : "ExtUtils::MakeMaker version 6.30, CPAN::Meta::Converter version 2.150005",
+                  "license" : [
+                     "unknown"
+                  ],
+                  "meta-spec" : {
+                     "url" : "http://search.cpan.org/perldoc?CPAN::Meta::Spec",
+                     "version" : "2"
+                  },
+                  "name" : "JSON",
+                  "no_index" : {
+                     "directory" : [
+                        "t",
+                        "xt",
+                        "inc",
+                        "local",
+                        "perl5",
+                        "fatlib",
+                        "example",
+                        "blib",
+                        "examples",
+                        "eg"
+                     ]
+                  },
+                  "prereqs" : {
+                     "runtime" : {
+                        "requires" : {
+                           "HTTP::Request" : "0",
+                           "HTTP::Response" : "0",
+                           "Test::More" : "0"
+                        }
+                     }
+                  },
+                  "release_status" : "stable",
+                  "version" : "1.10",
+                  "x_installdirs" : "site",
+                  "x_version_from" : "lib/JSON.pm"
+               },
+               "name" : "JSON-1.10",
+               "provides" : [
+                  "Apache::JSONRPC",
+                  "JSON",
+                  "JSON::Converter",
+                  "JSON::Decoder",
+                  "JSON::Encoder",
+                  "JSON::NotString",
+                  "JSON::NotString",
+                  "JSON::PP",
+                  "JSON::Parser",
+                  "JSON::false",
+                  "JSON::null",
+                  "JSON::true",
+                  "JSONRPC",
+                  "JSONRPC::Client",
+                  "JSONRPC::Response",
+                  "JSONRPC::Transport::HTTP",
+                  "JSONRPC::Transport::HTTP::Apache",
+                  "JSONRPC::Transport::HTTP::CGI",
+                  "JSONRPC::Transport::HTTP::Client",
+                  "JSONRPC::Transport::HTTP::Daemon",
+                  "JSONRPC::Transport::HTTP::Server"
+               ],
+               "resources" : {},
+               "stat" : {
+                  "gid" : 1009,
+                  "mode" : 33204,
+                  "mtime" : 1176879683,
+                  "size" : 31438,
+                  "uid" : 1009
+               },
+               "status" : "backpan",
+               "tests" : {
+                  "fail" : 0,
+                  "na" : "0",
+                  "pass" : 17,
+                  "unknown" : "0"
+               },
+               "version" : "1.10",
+               "version_numified" : 1.1
+            }
+         }
+      ],
+      "max_score" : 8.362808,
+      "total" : 4446
+   },
+   "timed_out" : false,
+   "took" : 9
+}

@@ -1,0 +1,109 @@
+{
+  "result": {
+    "query": "transformer",
+    "status": { "@code": "200", "text": "OK" },
+    "time": { "@unit": "msecs", "text": "12.75" },
+    "completions": { "@total": "0", "@computed": "0", "@sent": "0", "c": [] },
+    "hits": {
+      "@total": "41201",
+      "@computed": "4",
+      "@sent": "4",
+      "@first": "0",
+      "hit": [
+        {
+          "@score": "7",
+          "@id": "156447",
+          "info": {
+            "authors": {
+              "author": [
+                { "@pid": "v/AshishVaswani", "text": "Ashish Vaswani" },
+                { "@pid": "s/NoamShazeer", "text": "Noam Shazeer" },
+                { "@pid": "p/NikiParmar", "text": "Niki Parmar" },
+                { "@pid": "u/JakobUszkoreit", "text": "Jakob Uszkoreit" },
+                { "@pid": "j/LlionJones", "text": "Llion Jones" },
+                { "@pid": "g/AidanNGomez", "text": "Aidan N. Gomez" },
+                { "@pid": "k/LukaszKaiser", "text": "Lukasz Kaiser" },
+                { "@pid": "p/IlliaPolosukhin", "text": "Illia Polosukhin" }
+              ]
+            },
+            "title": "Attention is All you Need.",
+            "venue": "NeurIPS",
+            "pages": "5998-6008",
+            "year": "2017",
+            "type": "Conference and Workshop Papers",
+            "access": "open",
+            "key": "conf/nips/VaswaniSPUJGKP17",
+            "ee": "https://proceedings.neurips.cc/paper/2017/hash/3f5ee243547dee91fbd053c1c4a845aa-Abstract.html",
+            "url": "https://dblp.org/rec/conf/nips/VaswaniSPUJGKP17.html"
+          }
+        },
+        {
+          "@score": "5",
+          "@id": "1105301",
+          "info": {
+            "authors": {
+              "author": [
+                { "@pid": "d/JacobDevlin", "text": "Jacob Devlin" },
+                { "@pid": "c/MingWeiChang", "text": "Ming-Wei Chang" },
+                { "@pid": "l/KentonLee", "text": "Kenton Lee" },
+                { "@pid": "t/KristinaToutanova", "text": "Kristina Toutanova" }
+              ]
+            },
+            "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding.",
+            "venue": ["NAACL-HLT", "CoRR"],
+            "year": "2019",
+            "type": "Conference and Workshop Papers",
+            "access": "open",
+            "key": "conf/naacl/DevlinCLT19",
+            "doi": "10.18653/v1/N19-1423",
+            "ee": [
+              "https://doi.org/10.18653/v1/N19-1423",
+              "https://arxiv.org/abs/1810.04805"
+            ],
+            "url": "https://dblp.org/rec/conf/naacl/DevlinCLT19.html"
+          }
+        },
+        {
+          "@score": "3",
+          "@id": "1332493",
+          "info": {
+            "authors": {
+              "author": [
+                { "@pid": "d/AlexeyDosovitskiy", "text": "Alexey Dosovitskiy" },
+                { "@pid": "b/LucasBeyer", "text": "Lucas Beyer" },
+                { "@pid": "k/AlexanderKolesnikov", "text": "Alexander Kolesnikov" },
+                { "@pid": "w/DirkWeissenborn", "text": "Dirk Weissenborn" }
+              ]
+            },
+            "title": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale.",
+            "venue": "ICLR",
+            "year": "2021",
+            "type": "Conference and Workshop Papers",
+            "access": "open",
+            "key": "conf/iclr/DosovitskiyB0WZ21",
+            "ee": "https://openreview.net/forum?id=YicbFdNTTy",
+            "url": "https://dblp.org/rec/conf/iclr/DosovitskiyB0WZ21.html"
+          }
+        },
+        {
+          "@score": "1",
+          "@id": "1",
+          "info": {
+            "authors": {
+              "author": { "@pid": "t/AlanMTuring", "text": "Alan M. Turing" }
+            },
+            "title": "Computing Machinery and Intelligence.",
+            "venue": "Mind",
+            "year": "1950",
+            "type": "Journal Articles",
+            "access": "closed",
+            "key": "journals/mind/Turing50",
+            "doi": "10.1093/mind/LIX.236.433",
+            "ee": "https://doi.org/10.1093/mind/LIX.236.433",
+            "url": "https://dblp.org/rec/journals/mind/Turing50.html"
+          }
+        }
+      ]
+    }
+  }
+}

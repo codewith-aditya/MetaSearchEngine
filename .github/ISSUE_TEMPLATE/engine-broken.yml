@@ -1,0 +1,107 @@
+name: Engine broken
+description: One engine returns nothing, the wrong results, or an error. Needs the /stats/errors JSON and a raw capture.
+title: "[engine] "
+labels: ["engine", "bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        One engine misbehaving is nearly always one of three things, and the
+        three answers below tell them apart:
+
+        - **our parser** broke because the engine's markup/JSON changed;
+        - the engine **blocked** this instance (403, 429, CAPTCHA, proof of
+          work) — visible as a reason in `/stats/errors`;
+        - the engine **moved or renamed** something (new host, new path).
+
+        Please fill in the two diagnostic fields (`/stats/errors` and the raw
+        capture) even if they look boring: without them the report can only be
+        answered with "cannot reproduce".
+
+  - type: input
+    id: version
+    attributes:
+      label: metasucherengine version
+      description: Output of `metasucherengine -version` (version, Go version, OS/arch).
+      placeholder: metasucherengine 0.1.0 (go1.27.0 linux/amd64)
+    validations:
+      required: true
+
+  - type: input
+    id: engine
+    attributes:
+      label: Engine name and key
+      description: The `name:` field from the settings entry plus the `engine:` key, so the implementation file is unambiguous.
+      placeholder: mojeek / mojeek
+    validations:
+      required: true
+
+  - type: textarea
+    id: query
+    attributes:
+      label: Query and request that reproduces it
+      description: |
+        The exact query string or URL, including category, engine, language,
+        page and format parameters. Say whether it is every query or only this one.
+      placeholder: /search?q=golang+concurrency&engines=mojeek&format=json
+      render: shell
+    validations:
+      required: true
+
+  - type: textarea
+    id: stats-errors
+    attributes:
+      label: /stats/errors JSON
+      description: |
+        Paste the whole document from `/stats/errors?format=json` on this
+        instance (it includes per-engine error counts, the last reason, and the
+        circuit-breaker state). If the instance does not expose it, say so.
+      render: json
+    validations:
+      required: true
+
+  - type: textarea
+    id: raw-capture
+    attributes:
+      label: Raw capture from the shell
+      description: |
+        Ask the engine directly, from the same host, with a browser User-Agent,
+        so we can see whether the response is a result page, a bot wall or an
+        error. Replace `<engine-host>` and `<query>` from the engine's source
+        (`internal/engine/impl/<key>.go`); keep the redirect flag if the engine
+        uses one. Trim the body to the interesting part.
+      value: |
+        curl -sS -D headers.txt -o body.html \
+          -A 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36' \
+          -H 'Accept-Language: en-US,en;q=0.9' \
+          'https://<engine-host>/search?q=<query>'
+
+        head -20 headers.txt
+        wc -c body.html
+        head -c 2000 body.html
+      render: shell
+    validations:
+      required: true
+
+  - type: textarea
+    id: outgoing
+    attributes:
+      label: Unusual things about the outgoing path
+      description: |
+        `outgoing.impersonate` (chrome/firefox/safari/edge/none), whether
+        requests go through a proxy or Tor, a non-default `base_url` for this
+        engine, and anything else that differs from a stock `settings.yml`.
+        Describe proxies as "configured", never paste credentials.
+      placeholder: "impersonate=chrome, no proxy, default base_url"
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I removed cookies, session ids, IP addresses and proxy credentials from the capture.
+          required: true
+        - label: The same query still works on a different engine from the same instance.
+          required: false
+        - label: I checked docs/ENGINES.md — this engine is listed as enabled on my instance.
+          required: false

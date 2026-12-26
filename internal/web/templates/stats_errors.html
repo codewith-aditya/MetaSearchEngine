@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="{{.Locale}}" data-theme="{{.Theme}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Engine errors — {{.InstanceName}}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="searchbar">
+    <a class="brand" href="/">{{.InstanceName}}</a>
+    <span class="crumb">Engine errors</span>
+  </div>
+</header>
+
+<main class="single about">
+  <h1>Engine errors</h1>
+  <p class="muted">
+    Which engines failed, how often and why, since this instance started. The
+    counters live in memory and reset on restart; an engine that keeps failing
+    is skipped for a while instead of being hammered.
+  </p>
+
+  <dl class="facts">
+    <dt>Uptime</dt><dd>{{.Uptime}}</dd>
+    <dt>Engines reporting failures</dt><dd>{{len .Rows}}</dd>
+    <dt>Failures recorded</dt><dd>{{.TotalErrors}}</dd>
+    <dt>Suspended now</dt><dd>{{.SuspendedEngines}}</dd>
+    <dt>Generated</dt><dd>{{.Generated}}</dd>
+    <dt>Same data as</dt><dd><a href="/stats/errors?format=json">json</a> · <a href="/stats">runtime counters</a></dd>
+  </dl>
+
+  <h2>Failures per engine</h2>
+  {{if .HasRows}}
+  <div class="table-scroll stats-errors">
+  <table class="engines-table">
+    <thead>
+      <tr>
+        <th scope="col">Engine</th>
+        <th scope="col">Errors</th>
+        <th scope="col">Reasons</th>
+        <th scope="col">Suspended</th>
+        <th scope="col">Last error</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{range .Rows}}
+        <tr>
+          <td>{{.Engine}}</td>
+          <td>{{.Errors}}</td>
+          <td>
+            {{if .ReasonList}}
+              <ul class="plain small reasons">
+                {{range .ReasonList}}<li class="reason"><span class="reason-label">{{.Reason}}</span> <span class="reason-count">× {{.Count}}</span></li>{{end}}
+              </ul>
+            {{else}}
+              <span class="muted">unclassified</span>
+            {{end}}
+          </td>
+          <td>
+            {{if .Breaker.Suspended}}<span class="badge">suspended</span> {{.Breaker.RemainingSeconds}}s left{{else}}no{{end}}
+          </td>
+          <td>{{if .Last}}{{.Last}}{{else}}<span class="muted">unknown</span>{{end}}</td>
+        </tr>
+      {{end}}
+    </tbody>
+  </table>
+  </div>
+  {{else}}
+  <p class="notice ok">No engine has failed since start-up.</p>
+  {{end}}
+
+  <h2>Reading the table</h2>
+  <ul class="plain">
+    <li><strong>Errors</strong> counts failed requests — timeouts, bot walls, bad
+      status codes, unparsable bodies — not queries an engine simply had no
+      results for.</li>
+    <li><strong>Reasons</strong> are the transport classes the orchestrator
+      reports: <code>timeout</code>, <code>access denied</code>,
+      <code>too many requests</code>, <code>CAPTCHA</code>,
+      <code>token required</code>, <code>unexpected crash</code>.</li>
+    <li><strong>Suspended</strong> is the circuit breaker: after three
+      consecutive failures the engine is skipped for a growing backoff, and one
+      trial request decides whether it comes back.</li>
+  </ul>
+</main>
+
+<footer class="bottom">
+  <span>{{.InstanceName}} · serxng {{.Version}}</span>
+  <span>·</span>
+  <a href="/">search</a>
+  <a href="/about">about</a>
+  <a href="/config">config</a>
+  <a href="/stats">stats</a>
+  <a href="/stats/errors?format=json">json</a>
+</footer>
+</body>
+</html>

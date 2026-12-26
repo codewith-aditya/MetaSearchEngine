@@ -1,0 +1,82 @@
+{
+  "status": "success",
+  "data": {
+    "error_code": 0,
+    "query": {
+      "query": "golang channels",
+      "locale": "en_US",
+      "offset": 0
+    },
+    "result": {
+      "total": 5,
+      "items": [
+        {
+          "_id": "5f0f8c1e4b8e4a3d9c1a2b30",
+          "type": "web",
+          "url": "https://gobyexample.com/channels",
+          "title": "Go by Example: Channels",
+          "desc": "Channels are the pipes that connect concurrent goroutines. You can send values into channels from one goroutine and receive those values into another goroutine.",
+          "source": "gobyexample.com",
+          "favicon": "https://api.qwant.com/v3/avatars/gobyexample.com",
+          "media": "",
+          "date": ""
+        },
+        {
+          "_id": "5f0f8c1e4b8e4a3d9c1a2b31",
+          "type": "web",
+          "url": "https://go.dev/tour/concurrency/2",
+          "title": "Channels - A Tour of Go",
+          "desc": "Like maps and slices, channels must be created before use. By default, sends and receives block until the other side is ready.",
+          "source": "go.dev",
+          "favicon": "https://api.qwant.com/v3/avatars/go.dev",
+          "media": "",
+          "date": ""
+        },
+        {
+          "_id": "5f0f8c1e4b8e4a3d9c1a2b32",
+          "type": "web",
+          "url": "https://go101.org/article/channel.html",
+          "title": "Channels in Go - Go 101",
+          "desc": "Channel mainly acts as a concurrency synchronization technique. This article will list all the channel related concepts and use cases in Go.",
+          "source": "go101.org",
+          "favicon": "https://api.qwant.com/v3/avatars/go101.org",
+          "media": "",
+          "date": "2023-05-11"
+        },
+        {
+          "_id": "5f0f8c1e4b8e4a3d9c1a2b33",
+          "type": "ads",
+          "url": "https://www.qwant.com/ad-redirect?target=https%3A%2F%2Fexample.invalid%2Fgo-course",
+          "title": "Learn Go in 30 days",
+          "desc": "Sponsored: a paid Go bootcamp.",
+          "source": "example.invalid",
+          "favicon": "https://api.qwant.com/v3/avatars/example.invalid",
+          "media": "",
+          "date": ""
+        },
+        {
+          "_id": "5f0f8c1e4b8e4a3d9c1a2b34",
+          "type": "web",
+          "url": "https://golangtutorial.com/golang-channels/",
+          "title": "Go Channels Tutorial: Patterns and Pitfalls",
+          "desc": "Learn Go channels, buffering, closing, range, ownership, pipelines, and cancellation with practical examples.",
+          "source": "golangtutorial.com",
+          "favicon": "https://api.qwant.com/v3/avatars/golangtutorial.com",
+          "media": "https://golangtutorial.com/img/channels-cover.png",
+          "date": "2026-08-21"
+        },
+        {
+          "_id": "5f0f8c1e4b8e4a3d9c1a2b35",
+          "type": "web",
+          "url": "https://www.golinuxcloud.com/go-channels/",
+          "title": "Golang channels tutorial, examples, select, range",
+          "desc": "Learn channels in Go, including send and receive syntax, buffered and unbuffered channels, select, and how to close them safely.",
+          "source": "golinuxcloud.com",
+          "favicon": "https://api.qwant.com/v3/avatars/golinuxcloud.com",
+          "media": "",
+          "date": "2022-08-12"
+        }
+      ]
+    }
+  }
+}

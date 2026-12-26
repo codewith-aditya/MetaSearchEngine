@@ -1,0 +1,121 @@
+{
+  "version": "6.9",
+  "hitCount": 207292,
+  "resultList": {
+    "result": [
+      {
+        "id": "43109541",
+        "source": "MED",
+        "pmid": "43109541",
+        "doi": "10.1097/mcc.0000000000001464",
+        "title": "Gut microbiome in critical illness.",
+        "authorString": "Oami T, Kondo K, Shimazui T.",
+        "authorList": {
+          "author": [
+            {
+              "fullName": "Oami T",
+              "lastName": "Oami",
+              "firstName": "Takehiko",
+              "initials": "T",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Emergency and Critical Care Medicine, Chiba University Graduate School of Medicine, Chiba, Japan."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Kondo K",
+              "lastName": "Kondo",
+              "firstName": "Kengo",
+              "initials": "K"
+            },
+            {
+              "fullName": "Shimazui T",
+              "lastName": "Shimazui",
+              "firstName": "Takashi",
+              "initials": "T"
+            }
+          ]
+        },
+        "journalInfo": {
+          "journalIssueId": 4317938,
+          "dateOfPublication": "2026 Nov",
+          "monthOfPublication": 11,
+          "yearOfPublication": 2026,
+          "journal": {
+            "medlineAbbreviation": "Curr Opin Crit Care",
+            "title": "Current opinion in critical care",
+            "essn": "1531-7072",
+            "issn": "1070-5295",
+            "isoabbreviation": "Curr Opin Crit Care",
+            "nlmid": "9504454"
+          },
+          "printPublicationDate": "2026-11-01"
+        },
+        "pubYear": "2026",
+        "abstractText": "<h4>Purpose of review</h4>The gut microbiome has emerged as a central contributor to organ dysfunction during critical illness. This review describes the healthy gut ecosystem, the factors that disrupt it, the evidence that disruption contributes to clinical deterioration, its consequences, and emerging microbiome-directed strategies.<h4>Recent findings</h4>The gut microbiota supply short-chain fatty acids to the epithelium and prevent pathogen colonization. Critical illness disrupts this community within hours, often producing a pathogen-dominated \"pathobiome.\" Cohorts sampled years before illness indicate that greater abundance of specific butyrate-producing bacteria, but not greater diversity, precedes lower risk of sepsis and severe COVID-19. Preclinical evidence similarly links dysbiosis to impaired host defense. Antianaerobic antibiotics are associated with disproportionate loss of butyrate producers and with sepsis-associated acute kidney injury. Dysbiosis is also associated with loss of colonization resistance; critically ill patients exhibit impaired antibody responses to gut pathobionts. Microbiome-directed interventions have not yet improved outcomes. However, faster sequencing and metabolite profiling may soon facilitate patient selection for trials.<h4>Summary</h4>The gut microbiome actively contributes to critical illness pathophysiology rather than being merely a passive casualty. Preserving microbial diversity and personalizing microbiome-directed therapy are promising, but neither has been shown to improve outcomes.",
+        "affiliation": "Department of Emergency and Critical Care Medicine, Chiba University Graduate School of Medicine, Chiba, Japan.",
+        "publicationStatus": "aheadofprint",
+        "language": "eng",
+        "pubModel": "Print-Electronic",
+        "pubTypeList": {
+          "pubType": [
+            "Journal Article"
+          ]
+        },
+        "keywordList": {
+          "keyword": [
+            "Critical illness",
+            "Dysbiosis",
+            "Gut Microbiome",
+            "Colonization Resistance",
+            "Pathobiome"
+          ]
+        },
+        "subsetList": {
+          "subset": [
+            {
+              "code": "IM",
+              "name": "Index Medicus"
+            }
+          ]
+        },
+        "fullTextUrlList": {
+          "fullTextUrl": [
+            {
+              "availability": "Subscription required",
+              "availabilityCode": "S",
+              "documentStyle": "doi",
+              "site": "DOI",
+              "url": "https://doi.org/10.1097/MCC.0000000000001464"
+            }
+          ]
+        },
+        "isOpenAccess": "N",
+        "inEPMC": "N",
+        "inPMC": "N",
+        "citedByCount": 0,
+        "hasReferences": "N",
+        "hasTextMinedTerms": "N",
+        "hasDbCrossReferences": "N",
+        "hasPDF": "N",
+        "hasBook": "N",
+        "hasSuppl": "N",
+        "hasLabsLinks": "N",
+        "hasData": "N",
+        "authMan": "N",
+        "epmcAuthMan": "N",
+        "nihAuthMan": "N",
+        "hasTMAccessionNumbers": "N",
+        "dateOfCreation": "2026-11-30",
+        "dateOfRevision": "2026-11-30",
+        "electronicPublicationDate": "2026-11-30",
+        "firstPublicationDate": "2026-11-30",
+        "firstIndexDate": "2026-12-01",
+        "hasEvaluations": "N"
+      }
+    ]
+  }
+}

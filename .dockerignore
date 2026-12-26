@@ -1,0 +1,36 @@
+# Keep the build context small and reproducible.
+# Everything the compiler needs (cmd/, internal/, go.mod, go.sum, settings.yml)
+# stays; documentation, fixtures and scratch captures do not.
+
+# version control and CI
+.git
+.github
+
+# prose is not compiled
+*.md
+docs/
+
+# scratch captures from engine parser work
+r1.json
+page.html
+
+# local overrides and secrets
+settings.local.yml
+*.local.yml
+.env
+
+# fixtures: the image builds the binary, it never runs the fixture tests
+testdata
+
+# build output
+bin/
+serxng
+serxng.exe
+coverage.out
+coverage.html
+
+# packaging files are not needed inside the image
+Dockerfile
+.dockerignore
+Makefile
+LICENSE

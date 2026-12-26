@@ -1,0 +1,111 @@
+{
+  "kind": "Listing",
+  "data": {
+    "after": "t3_1b9q7r5",
+    "dist": 5,
+    "geo_filter": null,
+    "children": [
+      {
+        "kind": "t3",
+        "data": {
+          "id": "1a2b3c4",
+          "name": "t3_1a2b3c4",
+          "title": "What are the best resources to learn Rust in 2026?",
+          "permalink": "/r/rust/comments/1a2b3c4/what_are_the_best_resources_to_learn_rust_in_2026/",
+          "url": "https://www.reddit.com/r/rust/comments/1a2b3c4/what_are_the_best_resources_to_learn_rust_in_2026/",
+          "selftext": "I have been writing Go for a few years and want to pick up Rust next. The book is good, but I would like something with more exercises and small projects. Any recommendations, ideally free ones?",
+          "subreddit_name_prefixed": "r/rust",
+          "author": "picks_up_langs",
+          "domain": "self.rust",
+          "created_utc": 1738368000.0,
+          "score": 412,
+          "num_comments": 87,
+          "is_self": true,
+          "over_18": false,
+          "thumbnail": "self"
+        }
+      },
+      {
+        "kind": "t3",
+        "data": {
+          "id": "1a9z8y7",
+          "name": "t3_1a9z8y7",
+          "title": "Announcing Rust 1.85.0 and Rust 2024",
+          "permalink": "/r/rust/comments/1a9z8y7/announcing_rust_1850_and_rust_2024/",
+          "url": "https://blog.rust-lang.org/2025/02/20/Rust-1.85.0.html",
+          "selftext": "",
+          "subreddit_name_prefixed": "r/rust",
+          "author": "rustlang",
+          "domain": "blog.rust-lang.org",
+          "created_utc": 1740009600.0,
+          "score": 1203,
+          "num_comments": 214,
+          "is_self": false,
+          "over_18": false,
+          "thumbnail": "https://b.thumbs.redditmedia.com/kQ3J0Z4x1y2vVn8mWcTf7hLpRb5sYdA6eUo9iXgN3jM.jpg"
+        }
+      },
+      {
+        "kind": "t3",
+        "data": {
+          "id": "1b7k2m9",
+          "name": "t3_1b7k2m9",
+          "title": "Why is the borrow checker fighting me on this small graph walk?",
+          "permalink": "/r/learnrust/comments/1b7k2m9/why_is_the_borrow_checker_fighting_me_on_this/",
+          "url": "https://play.rust-lang.org/?version=stable&mode=debug&edition=2021&gist=6f1c0d2b9e",
+          "selftext": "Minimal repro is in the playground link. I keep getting E0502 (cannot borrow as mutable because it is also borrowed as immutable) when I push into the map while iterating over its values.",
+          "subreddit_name_prefixed": "r/learnrust",
+          "author": "graph_noob",
+          "domain": "play.rust-lang.org",
+          "created_utc": 1740508800.0,
+          "score": 45,
+          "num_comments": 12,
+          "is_self": false,
+          "over_18": false,
+          "thumbnail": "default"
+        }
+      },
+      {
+        "kind": "t3",
+        "data": {
+          "id": "1b8n4p2",
+          "name": "t3_1b8n4p2",
+          "title": "Weekly thread: what did you build with Rust this week?",
+          "permalink": "/r/rust/comments/1b8n4p2/weekly_thread_what_did_you_build_with_rust_this_week/",
+          "url": "https://www.reddit.com/r/rust/comments/1b8n4p2/weekly_thread_what_did_you_build_with_rust_this_week/",
+          "selftext": "",
+          "subreddit_name_prefixed": "r/rust",
+          "author": "AutoModerator",
+          "domain": "self.rust",
+          "created_utc": 1740600000.0,
+          "score": 88,
+          "num_comments": 231,
+          "is_self": true,
+          "over_18": false,
+          "thumbnail": "self"
+        }
+      },
+      {
+        "kind": "t3",
+        "data": {
+          "id": "1b9q7r5",
+          "name": "t3_1b9q7r5",
+          "title": "Crates.io & docs.rs are slow again today",
+          "permalink": "/r/rust/comments/1b9q7r5/cratesio_docsrs_are_slow_again_today/",
+          "url": "https://www.reddit.com/r/rust/comments/1b9q7r5/cratesio_docsrs_are_slow_again_today/",
+          "selftext": "Both are timing out for me from the EU since this morning, `cargo add` takes ~30s. Is this the same incident as last month?",
+          "subreddit_name_prefixed": "r/rust",
+          "author": "cargo_waits",
+          "domain": "self.rust",
+          "created_utc": 1740700000.0,
+          "score": 23,
+          "num_comments": 9,
+          "is_self": true,
+          "over_18": false,
+          "thumbnail": "self"
+        }
+      }
+    ],
+    "before": null
+  }
+}

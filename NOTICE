@@ -1,0 +1,34 @@
+MetaSearchEngine (binary: serxng)
+Copyright (C) 2026 the MetaSearchEngine contributors
+
+This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU Affero General Public License as published by the Free
+Software Foundation, either version 3 of the License, or (at your option) any
+later version. It is distributed WITHOUT ANY WARRANTY; see LICENSE.
+
+Attribution
+-----------
+This project is an independent implementation of the metasearch model defined by
+SearXNG (https://github.com/searxng/searxng), which is licensed under
+AGPL-3.0-or-later. Engine request shapes and parsers were ported from SearXNG's
+engine modules; no Python code is included here, and this project is not
+affiliated with or endorsed by the SearXNG project.
+
+Artwork
+-------
+The project logo and banner (docs/assets/logo.svg, docs/assets/banner.svg) are
+original compositions; the radar glyph inside the mark is from Lucide
+(https://lucide.dev, ISC licence).
+
+Third-party Go modules
+----------------------
+- github.com/antchfx/htmlquery (MIT) and github.com/antchfx/xpath (MIT)
+- github.com/refraction-networking/utls (BSD-3-Clause)
+- golang.org/x/net, golang.org/x/text (BSD-3-Clause)
+- gopkg.in/yaml.v3 (MIT and Apache-2.0)
+
+Trademarks
+----------
+"MetaSearchEngine" is a generic project name. Names of search engines, services
+and products mentioned in documentation or queried at runtime are trademarks of
+their respective owners, used descriptively only.
