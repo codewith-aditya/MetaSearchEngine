@@ -322,20 +322,18 @@ func TestImpersonatingClientSNI(t *testing.T) {
 }
 
 func TestImpersonatingClientRandomProfile(t *testing.T) {
-	// HelloRandomizedALPN picks a fresh fingerprint (ALPN list included) per
-	// connection, so the only stable promise is that the request completes —
-	// either protocol is a pass, which is exactly the "falls back cleanly"
-	// requirement.
+	// ProfileRandom resolves to one of the four verified presets per client, so
+	// the transport behaves like that preset and the UA describes the same
+	// browser. (uTLS's HelloRandomized* is deliberately not used: it can build
+	// a curve list Go refuses.)
 	ts, rec := newTestTLSServer(t, true, http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		_, _ = io.WriteString(w, "random-ok")
 	}))
 
-	// HelloRandomizedALPN randomises its own ALPN list, so it cannot be narrowed
-	// to http/1.1 even when the settings disable HTTP/2: the transport keeps h2
-	// available instead of risking an unanswerable "h2" negotiation.
-	randomTransport := NewImpersonatingClient(testOutgoing(false, false), ProfileRandom).hc.Transport.(*http.Transport)
-	if !randomTransport.ForceAttemptHTTP2 {
-		t.Error("random profile transport has HTTP/2 disabled, want it enabled to speak whatever ALPN the preset picks")
+	// enable_http2: false narrows the ALPN offer for a resolved preset.
+	narrowed := NewImpersonatingClient(testOutgoing(false, false), ProfileRandom).hc.Transport.(*http.Transport)
+	if narrowed.ForceAttemptHTTP2 {
+		t.Error("random profile transport keeps HTTP/2 enabled although the settings disable it")
 	}
 
 	client := NewImpersonatingClient(testOutgoing(false, true), ProfileRandom)
@@ -349,15 +347,20 @@ func TestImpersonatingClientRandomProfile(t *testing.T) {
 		}
 	}
 
+	// The resolved preset must describe one real browser, TLS side and UA side.
+	if got := client.ua; !strings.HasPrefix(got, "Mozilla/") ||
+		(!strings.Contains(got, "Chrome/") && !strings.Contains(got, "Firefox/") &&
+			!strings.Contains(got, "Version/") && !strings.Contains(got, "Edg/")) {
+		t.Errorf("random profile UA = %q, want a browser identity", got)
+	}
+
 	hellos, hits, _, _ := rec.snapshot()
 	if len(hellos) == 0 {
 		t.Fatal("server saw no ClientHello")
 	}
-	// A randomised ClientHello must not look like Go's: crypto/tls offers
-	// exactly three TLS 1.3 suites, a randomized preset offers a browser-sized
-	// list.
+	// A browser-sized cipher list, never Go's three TLS 1.3 suites.
 	if got := len(withoutGREASE(hellos[0].CipherSuites)); got <= 3 {
-		t.Errorf("randomized ClientHello offered %d cipher suites, want a browser-sized list", got)
+		t.Errorf("ClientHello offered %d cipher suites, want a browser-sized list", got)
 	}
 	for i, proto := range hits {
 		if proto != "HTTP/2.0" && proto != "HTTP/1.1" {

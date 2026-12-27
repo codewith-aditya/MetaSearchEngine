@@ -21,9 +21,11 @@ package netx
 
 import (
 	"context"
+	"crypto/rand"
 	"crypto/tls"
 	"errors"
 	"fmt"
+	"math/big"
 	"net"
 	"net/http"
 	"net/http/cookiejar"
@@ -56,7 +58,10 @@ const (
 	// Chromium-85 Edge preset, so it fingerprints older than the other
 	// profiles — prefer ProfileChrome unless an Edge UA is required).
 	ProfileEdge Profile = "edge"
-	// ProfileRandom imitates a fresh random browser on every connection
+	// ProfileRandom picks one of the four verified presets at random per client.
+	// It deliberately does not use uTLS's HelloRandomized*: those can build a
+	// curve list Go refuses ("CurvePreferences includes unsupported curve"),
+	// which made the profile fail intermittently on Linux.
 	// (utls.HelloRandomizedALPN). Fingerprints are not stable by design.
 	ProfileRandom Profile = "random"
 )
@@ -95,9 +100,27 @@ func (p Profile) helloPreset() (utls.ClientHelloID, bool) {
 	case ProfileEdge:
 		return utls.HelloEdge_Auto, true
 	case ProfileRandom:
-		return utls.HelloRandomizedALPN, true
+		// Resolved before this point; kept for exhaustiveness.
+		return utls.HelloChrome_Auto, true
 	}
 	return utls.ClientHelloID{}, false
+}
+
+// profilePool is what ProfileRandom chooses from: every preset here is a real
+// browser fingerprint that Go and uTLS both support.
+var profilePool = []Profile{ProfileChrome, ProfileFirefox, ProfileSafari, ProfileEdge}
+
+// resolve turns ProfileRandom into one concrete preset, so the TLS hello and
+// the User-Agent always describe the same browser.
+func (p Profile) resolve() Profile {
+	if p != ProfileRandom {
+		return p
+	}
+	n, err := rand.Int(rand.Reader, big.NewInt(int64(len(profilePool))))
+	if err != nil {
+		return ProfileChrome
+	}
+	return profilePool[n.Int64()]
 }
 
 // UserAgent returns a user agent that belongs to the profile's browser family,
@@ -126,10 +149,13 @@ func (p Profile) UserAgent() string {
 // An empty, unknown or disabled profile falls back to NewClient, so a bad
 // settings value degrades to "no impersonation" instead of failing to start.
 func NewImpersonatingClient(opts config.Outgoing, profile Profile) *Client {
-	profileUA := profile.UserAgent()
 	if parsed, err := ParseProfile(string(profile)); err == nil {
 		profile = parsed
 	}
+	profile = profile.resolve()
+	// Resolve first: the UA must describe the preset actually used, and
+	// ProfileRandom has no UA of its own.
+	profileUA := profile.UserAgent()
 	preset, ok := profile.helloPreset()
 	if !ok {
 		return NewClient(opts)
@@ -160,7 +186,7 @@ func NewImpersonatingClient(opts config.Outgoing, profile Profile) *Client {
 	// http/1.1 and the server falls back cleanly. HelloRandomizedALPN builds its
 	// ALPN list inside the handshake, where it cannot be narrowed; that profile
 	// therefore keeps HTTP/2 available.
-	enableHTTP2 := opts.EnableHTTP2 || profile == ProfileRandom
+	enableHTTP2 := opts.EnableHTTP2
 	alpn := []string{"h2", "http/1.1"}
 	if !enableHTTP2 {
 		alpn = []string{"http/1.1"}
