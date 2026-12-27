@@ -21,7 +21,7 @@ screenshots) and `ffmpeg` (for the GIFs).
 ## 2. Get the code
 
 ```bash
-git clone <this repo> metasucherengine
+git clone https://github.com/codewith-aditya/MetaSearchEngine.git metasucherengine
 cd metasucherengine
 ```
 

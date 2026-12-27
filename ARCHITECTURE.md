@@ -52,7 +52,7 @@ a locale or a plugin without reading the whole tree.
         │ engine.Engine                         │ netx.Request / netx.Response
 ┌───────▼──────────────────┐        ┌───────────▼──────────────────────────────┐
 │  internal/engine/impl    │        │  internal/netx                            │
-│  83 adapters, one file   │        │  pool · cookies · UA · proxies · uTLS     │
+│ 171 adapters, one file   │        │  pool · cookies · UA · proxies · uTLS     │
 │  internal/engine/traits  │        │  internal/imgproxy (SSRF-hardened fetch)  │
 └──────────────────────────┘        └──────────────────────────────────────────┘
         │                                        │
@@ -84,7 +84,7 @@ engine package testable in isolation.
    - runs the answer plugins (`internal/plugin`) — calculator, units, hash,
      self-info, DOI rewrite, time zone;
    - selects engines (explicit or by category);
-   - fans out, bounded at 16 concurrent engines;
+   - fans out, bounded at 64 concurrent engines;
    - checks the circuit breaker per engine; a suspended engine reports
      `[name, "suspended"]` and is not called;
    - for each engine: `Request` → proxy pick → `netx.Do` → `Response`;

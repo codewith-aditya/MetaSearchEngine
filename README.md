@@ -62,31 +62,49 @@ $ curl -s 'http://127.0.0.1:8888/search?q=raft+consensus&format=json' | jq '.res
 
 ## Quick start
 
+Go 1.27 or newer, and nothing else: no CGO, no database, no Redis, no Node.
+
 ```bash
-# build (Go 1.27+, no CGO needed)
-git clone <this repo> metasucherengine && cd metasucherengine
-go build -o metasucherengine ./cmd/metasucherengine
-
-# run with the shipped settings (binds 127.0.0.1:8888)
-./metasucherengine -c settings.yml
-
-# open it
-xdg-open http://127.0.0.1:8888     # or just visit the URL
+git clone https://github.com/codewith-aditya/MetaSearchEngine.git metasucherengine
+cd metasucherengine
+go build -o metasucherengine ./cmd/metasucherengine   # or: make build
+./metasucherengine -c settings.yml                    # binds 127.0.0.1:8888
 ```
 
-Docker:
+Open it — the URL is the same everywhere, this is only the shortcut:
+
+```bash
+xdg-open http://127.0.0.1:8888      # Linux
+open http://127.0.0.1:8888          # macOS
+start http://127.0.0.1:8888         # Windows (cmd or PowerShell)
+```
+
+Check that it is alive before blaming a query:
+
+```bash
+curl -s http://127.0.0.1:8888/healthz    # {"status":"ok"}
+./metasucherengine -version              # metasucherengine 0.1.0 (go1.27.0 linux/amd64)
+```
+
+The first query worth trying needs no engine at all — the calculator plugin
+answers it locally:
+
+```bash
+curl -s 'http://127.0.0.1:8888/search?q=2%2B2&format=json' | jq '.answers'
+# [{"answer": "4", "engine": "calculator"}]
+```
+
+Docker, if you would rather not build:
 
 ```bash
 docker build -t metasucherengine .
 docker run --rm -p 8888:8888 -e METASUCHERENGINE_BIND_ADDRESS=0.0.0.0 metasucherengine
 ```
 
-First query worth trying:
-
-```bash
-curl -s 'http://127.0.0.1:8888/search?q=2%2B2&format=json' | jq '.answers'
-# [{"answer": "4", "engine": "calculator"}]
-```
+Three settings are worth changing on day one, all in `settings.yml`:
+`general.instance_name`, `server.bind_address` (set `0.0.0.0` behind a reverse
+proxy) and `search.results_per_page`. Every other key has a documented default in
+[docs/CONFIGURATION.md](docs/CONFIGURATION.md).
 
 More: **[SETUP.md](SETUP.md)** (two-minute local setup) ·
 [docs/CONFIGURATION.md](docs/CONFIGURATION.md) ·
@@ -101,7 +119,7 @@ More: **[SETUP.md](SETUP.md)** (two-minute local setup) ·
 
 ```
  your browser ──▶  web  ──▶ query  ──▶ search ──┬──▶ engine/impl/*  ──▶ netx ──▶ the internet
-                                              │      (83 adapters)     │
+                                              │      (171 adapters)     │
                                               │                        └── proxies · TLS impersonation
                                               └──▶ plugins (answers, trackers)
                                                         │
@@ -111,12 +129,15 @@ More: **[SETUP.md](SETUP.md)** (two-minute local setup) ·
 1. **Parse** the query language: `!images`, `!brave`, `!social_media`, `:de`, `!week`,
    `!!wikipedia` (external bang → redirect).
 2. **Select** engines: explicit (`!engine`, `?engines=`) or by category.
-3. **Fan out** in parallel (bounded at 16), each engine with its own timeout,
+3. **Fan out** in parallel (up to 64 at once, one wave per category), each
+   engine with its own timeout,
    circuit breaker and optional proxy.
 4. **Merge**: duplicates collapse by normalised URL; the richer title/snippet
    wins; engines and positions accumulate.
-5. **Rank** with SearXNG's formula — `weight = Π engine.weight × len(positions)`,
-   `score = Σ weight / position` — so cross-engine agreement beats a single hit.
+5. **Rank**: SearXNG's formula with engine authority tiers and damped agreement
+   (`weight = Π engine.weight × authority`, `× (1 + log2(len(positions)))`,
+   `score = Σ weight / position`), then a relevance pass for query coverage, host
+   intent and freshness. Order and formula in [docs/RANKING.md](docs/RANKING.md).
 6. **Clean** URLs: unwrap redirectors, strip `utm_*`/`fbclid`/…, normalise.
 7. **Serve** the same answer as HTML (with filters), JSON, CSV or RSS.
 
