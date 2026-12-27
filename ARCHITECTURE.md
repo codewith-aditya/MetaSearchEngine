@@ -113,7 +113,7 @@ A query that no engine answers still returns a valid response: `200` with
 | `internal/netx` | HTTP pool, proxies, uTLS impersonation | ~1,200 |
 | `internal/limiter` | token bucket, bot gate, link tokens | ~900 |
 | `internal/imgproxy` | SSRF-hardened image fetcher | ~600 |
-| `internal/i18n` | 20 catalogues, plurals, formats | ~2,000 |
+| `internal/i18n` | 61 catalogues, plurals, formats, 110 search locales | ~9,600 |
 | `internal/config` | settings load/validate, env overrides | ~600 |
 | `internal/suspension` | circuit breaker | ~260 |
 | `internal/scheduler` | traits refresh loop | ~310 |
@@ -368,8 +368,8 @@ Middleware order (outermost first): `recover` → `securityHeaders` → `limit` 
 
 ## 11. Internationalisation
 
-`internal/i18n`: 78 keys × 20 locales, negotiated from `Accept-Language` and the
-stored preference, with:
+`internal/i18n`: 79 keys × 61 locales, negotiated from `Accept-Language`, the
+stored preference or `?language=`, with:
 
 - plural rules (`one/other`, Slavic `one/few/many`, single-form languages);
 - locale number and date formatting;
@@ -453,7 +453,7 @@ Full checklist: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ### Add a locale
 
-One map of 78 keys + one registration line; the parity test fails until the key
+One map of 79 keys + one registration line; the parity test fails until the key
 set and format verbs match English.
 
 ### Add an answer plugin
