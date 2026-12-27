@@ -195,7 +195,7 @@ func TestPluralRuleForms(t *testing.T) {
 		{"id", 1, formOther},
 		{"zh", 1, formOther},
 		{"hi", 1, formOther},
-		{"he", 1, formOne}, // unknown locale: English's rule
+		{"tlh", 1, formOne}, // unknown locale: English's rule
 	}
 	for _, tc := range tests {
 		if got := pluralRuleFor(tc.locale).form(tc.n); got != tc.want {

@@ -5,6 +5,7 @@
 /metasucherengine.exe
 /bin/
 *.test
+*~
 
 # coverage
 coverage.out

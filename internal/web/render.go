@@ -90,6 +90,8 @@ type pageData struct {
 
 	// Locale is the resolved UI language.
 	Locale string
+	// Dir is "rtl" for a right-to-left locale, "ltr" otherwise.
+	Dir string
 	// bundle renders the catalogue lookups behind T().
 	bundle *i18n.Bundle
 
@@ -112,6 +114,14 @@ type pageData struct {
 	EnabledEngines  int
 	CategoryCount   int
 	AboutCategories []choice
+}
+
+// dirOf is the text direction of a locale, for the html element.
+func dirOf(locale string) string {
+	if i18n.IsRTL(locale) {
+		return "rtl"
+	}
+	return "ltr"
 }
 
 // T translates a catalogue key for this page. It is a method, not a field,
@@ -213,18 +223,32 @@ var templateFuncs = template.FuncMap{
 }
 
 // defaultLanguages is the language picker content when the settings do not
-// restrict it.
-var defaultLanguages = []string{
-	"all", "en", "en-US", "en-GB", "de", "de-DE", "fr", "fr-FR", "es", "es-ES",
-	"it", "pt", "pt-BR", "nl", "pl", "ru", "tr", "uk", "zh", "zh-CN", "zh-TW",
-	"ja", "ko", "ar", "hi", "sv", "no", "da", "fi", "cs", "el", "he", "hu",
-	"id", "ro", "th", "vi",
+// restrict it: "all" plus every search locale SearXNG offers. The table lives in
+// the i18n package because the same codes are what the engines understand, and
+// because the picker labels need the language's own name.
+func defaultLanguages() []string {
+	return append([]string{"all"}, i18n.SearchLocaleCodes()...)
+}
+
+// uiLocale resolves the UI language for a request: a language the visitor asked
+// for explicitly on this request (“?language=de“) wins, because that is the
+// language they are reading the results in; otherwise the stored preference, and
+// otherwise Accept-Language. A code that names a search language but has no
+// catalogue ("ja" before its catalogue existed) is simply not a UI choice.
+func (srv *Server) uiLocale(r *http.Request, stored prefs.Preferences) string {
+	requested := strings.TrimSpace(r.FormValue("language"))
+	if requested != "" && !strings.EqualFold(requested, "all") && !strings.EqualFold(requested, "auto") {
+		if canonical := i18n.Canonical(requested); canonical != "" {
+			return canonical
+		}
+	}
+	return i18n.Detect(r.Header.Get("Accept-Language"), stored.Language)
 }
 
 // buildData assembles the template context for any page.
 func (srv *Server) buildData(r *http.Request, resp *models.Response, errMsg string) *pageData {
 	stored := srv.preferences(r)
-	bundle := i18n.New(i18n.Detect(r.Header.Get("Accept-Language"), stored.Language))
+	bundle := i18n.New(srv.uiLocale(r, stored))
 	q := strings.TrimSpace(r.URL.Query().Get("q"))
 	if r.Method == httpMethodPost {
 		_ = r.ParseForm()
@@ -242,6 +266,7 @@ func (srv *Server) buildData(r *http.Request, resp *models.Response, errMsg stri
 		Config:       srv.cfg,
 		InstanceName: srv.cfg.General.InstanceName,
 		Locale:       bundle.Locale(),
+		Dir:          dirOf(bundle.Locale()),
 		bundle:       bundle,
 		Version:      version.Version,
 		Query:        q,
@@ -323,12 +348,12 @@ func (srv *Server) buildData(r *http.Request, resp *models.Response, errMsg stri
 	// Languages.
 	langs := srv.cfg.Search.Languages
 	if len(langs) == 0 {
-		langs = defaultLanguages
+		langs = defaultLanguages()
 	}
 	for _, lang := range langs {
-		label := lang
+		label := i18n.SearchLocaleLabel(lang)
 		if lang == "all" {
-			label = "Default"
+			label = bundle.T("language.any")
 		}
 		data.Languages = append(data.Languages, choice{
 			Value:    lang,

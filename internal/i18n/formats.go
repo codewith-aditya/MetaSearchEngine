@@ -41,24 +41,72 @@ const (
 	// pluralSingle: one form for every count. Turkish, Indonesian, Chinese,
 	// Hindi.
 	pluralSingle
+	// pluralCzechSlovak: one, then 2-4 ("few"), then the general form. Czech
+	// and Slovak share it.
+	pluralCzechSlovak
+	// pluralPolish: one, then 2-4 except 12-14 ("few"), then the general form.
+	pluralPolish
 )
 
 // pluralRules maps a locale to its plural system. Every locale in Locales()
 // must appear here (TestPluralRules enforces it), so a new catalogue cannot
 // silently inherit English's rule.
 var pluralRules = map[string]pluralRule{
-	"en": pluralOneOther,
-	"de": pluralOneOther,
-	"fr": pluralOneOther,
-	"es": pluralOneOther,
-	"pt": pluralOneOther,
-	"it": pluralOneOther,
-	"nl": pluralOneOther,
-	"ru": pluralSlavic,
-	"tr": pluralSingle,
-	"id": pluralSingle,
-	"zh": pluralSingle,
-	"hi": pluralSingle,
+	"en":      pluralOneOther,
+	"de":      pluralOneOther,
+	"fr":      pluralOneOther,
+	"es":      pluralOneOther,
+	"pt":      pluralOneOther,
+	"it":      pluralOneOther,
+	"nl":      pluralOneOther,
+	"ru":      pluralSlavic,
+	"tr":      pluralSingle,
+	"id":      pluralSingle,
+	"zh":      pluralSingle,
+	"hi":      pluralSingle,
+	"zh-hant": pluralSingle,
+	// Cyrillic and South Slavic: one / few / many, like Russian.
+	"uk":    pluralSlavic,
+	"sr":    pluralSlavic,
+	"hr":    pluralSlavic,
+	"sl":    pluralSlavic,
+	"pt-br": pluralOneOther,
+	"bg":    pluralSlavic,
+	// A 2-4 "few" and a general form for everything else.
+	"cs": pluralCzechSlovak,
+	"sk": pluralCzechSlovak,
+	"pl": pluralPolish,
+	// Languages with no plural agreement in the UI text.
+	"ja": pluralSingle, "ko": pluralSingle,
+	"th": pluralSingle, "vi": pluralSingle, "ms": pluralSingle,
+	"fil": pluralSingle, "bn": pluralSingle, "ml": pluralSingle,
+	"ta": pluralSingle, "te": pluralSingle, "si": pluralSingle,
+	"bo": pluralSingle, "pa": pluralSingle, "pap": pluralSingle,
+	"ia": pluralSingle, "eo": pluralSingle, "tt": pluralSingle,
+	"szl": pluralSingle, "dv": pluralSingle,
+	// One singular and one general form. Hebrew has a dual and Arabic a full
+	// six-form system in CLDR; the UI does not use those categories, so both
+	// read from the general form.
+	"ar": pluralOneOther,
+	"fa": pluralOneOther,
+	"sv": pluralOneOther,
+	"el": pluralOneOther,
+	"af": pluralOneOther,
+	"ca": pluralOneOther,
+	"cy": pluralOneOther,
+	"da": pluralOneOther,
+	"et": pluralOneOther,
+	"eu": pluralOneOther,
+	"fi": pluralOneOther,
+	"ga": pluralOneOther,
+	"gl": pluralOneOther,
+	"he": pluralOneOther,
+	"hu": pluralOneOther,
+	"lt": pluralOneOther,
+	"lv": pluralOneOther,
+	"nb": pluralOneOther,
+	"oc": pluralOneOther,
+	"ro": pluralOneOther,
 }
 
 // pluralForm is the form one count selects in one locale.
@@ -105,6 +153,22 @@ func (r pluralRule) form(n int) pluralForm {
 		}
 		return formMany
 	case pluralSingle:
+		return formOther
+	case pluralCzechSlovak:
+		switch {
+		case n == 1:
+			return formOne
+		case n >= 2 && n <= 4:
+			return formFew
+		}
+		return formOther
+	case pluralPolish:
+		switch {
+		case n == 1:
+			return formOne
+		case n%10 >= 2 && n%10 <= 4 && (n%100 < 12 || n%100 > 14):
+			return formFew
+		}
 		return formOther
 	}
 	if n == 1 {
@@ -245,6 +309,54 @@ var numberFormats = map[string]numberFormat{
 	"pt": {group: ".", decimal: ","},
 	"ru": {group: ".", decimal: ","},
 	"fr": {group: "\u00a0", decimal: ","},
+	// The rest of the catalogue, grouped the way CLDR groups them:
+	// no-break space in the Nordic, Baltic and Cyrillic locales,
+	// a point in Central Europe and the Romance languages,
+	// a comma where the decimal separator is a point.
+	"pl":      {group: " ", decimal: ","},
+	"sv":      {group: " ", decimal: ","},
+	"fi":      {group: " ", decimal: ","},
+	"nb":      {group: " ", decimal: ","},
+	"cs":      {group: " ", decimal: ","},
+	"sk":      {group: " ", decimal: ","},
+	"et":      {group: " ", decimal: ","},
+	"lv":      {group: " ", decimal: ","},
+	"lt":      {group: " ", decimal: ","},
+	"hu":      {group: " ", decimal: ","},
+	"uk":      {group: " ", decimal: ","},
+	"bg":      {group: " ", decimal: ","},
+	"eo":      {group: " ", decimal: ","},
+	"oc":      {group: " ", decimal: ","},
+	"af":      {group: " ", decimal: ","},
+	"szl":     {group: " ", decimal: ","},
+	"tt":      {group: " ", decimal: ","},
+	"da":      {group: ".", decimal: ","},
+	"ca":      {group: ".", decimal: ","},
+	"eu":      {group: ".", decimal: ","},
+	"gl":      {group: ".", decimal: ","},
+	"ro":      {group: ".", decimal: ","},
+	"sl":      {group: ".", decimal: ","},
+	"sr":      {group: ".", decimal: ","},
+	"hr":      {group: ".", decimal: ","},
+	"pap":     {group: ".", decimal: ","},
+	"vi":      {group: ".", decimal: ","},
+	"pt-br":   {group: ".", decimal: ","},
+	"cy":      {group: ",", decimal: "."},
+	"ga":      {group: ",", decimal: "."},
+	"he":      {group: ",", decimal: "."},
+	"ms":      {group: ",", decimal: "."},
+	"fil":     {group: ",", decimal: "."},
+	"bn":      {group: ",", decimal: "."},
+	"ml":      {group: ",", decimal: "."},
+	"ta":      {group: ",", decimal: "."},
+	"te":      {group: ",", decimal: "."},
+	"si":      {group: ",", decimal: "."},
+	"th":      {group: ",", decimal: "."},
+	"bo":      {group: ",", decimal: "."},
+	"dv":      {group: ",", decimal: "."},
+	"ia":      {group: ",", decimal: "."},
+	"zh-hant": {group: ",", decimal: "."},
+	"pa":      {group: ",", decimal: "."},
 }
 
 // numberDecimals is how many fraction digits Number keeps before trailing zeros
@@ -362,7 +474,55 @@ var dateFormats = map[string]dateFormat{
 	"hi": {pattern: "{d} {M} {y}", months: [12]string{
 		"जनवरी", "फ़रवरी", "मार्च", "अप्रैल", "मई", "जून", "जुलाई", "अगस्त", "सितंबर", "अक्टूबर", "नवंबर", "दिसंबर",
 	}},
-	"zh": {pattern: "{y}年{m}月{d}日"},
+	"zh":      {pattern: "{y}年{m}月{d}日"},
+	"zh-hant": {pattern: "{y}年{m}月{d}日"},
+	// Day-month-year with dots: the Central European and Cyrillic convention.
+	"bg":  {pattern: "{dd}.{mm}.{y}"},
+	"hr":  {pattern: "{dd}.{mm}.{y}"},
+	"sr":  {pattern: "{dd}.{mm}.{y}"},
+	"uk":  {pattern: "{dd}.{mm}.{y}"},
+	"sl":  {pattern: "{dd}.{mm}.{y}"},
+	"sk":  {pattern: "{dd}.{mm}.{y}"},
+	"cs":  {pattern: "{dd}.{mm}.{y}"},
+	"ro":  {pattern: "{dd}.{mm}.{y}"},
+	"hu":  {pattern: "{y}.{mm}.{dd}."},
+	"pl":  {pattern: "{dd}.{mm}.{y}"},
+	"lv":  {pattern: "{dd}.{mm}.{y}"},
+	"lt":  {pattern: "{y}-{mm}-{dd}"},
+	"et":  {pattern: "{dd}.{mm}.{y}"},
+	"fi":  {pattern: "{dd}.{mm}.{y}"},
+	"da":  {pattern: "{dd}.{mm}.{y}"},
+	"nb":  {pattern: "{dd}.{mm}.{y}"},
+	"sv":  {pattern: "{y}-{mm}-{dd}"},
+	"tt":  {pattern: "{dd}.{mm}.{y}"},
+	"szl": {pattern: "{dd}.{mm}.{y}"},
+	// Slash-separated day-first.
+	"bn":    {pattern: "{dd}/{mm}/{y}"},
+	"ca":    {pattern: "{dd}/{mm}/{y}"},
+	"cy":    {pattern: "{dd}/{mm}/{y}"},
+	"dv":    {pattern: "{dd}/{mm}/{y}"},
+	"ga":    {pattern: "{dd}/{mm}/{y}"},
+	"gl":    {pattern: "{dd}/{mm}/{y}"},
+	"he":    {pattern: "{dd}/{mm}/{y}"},
+	"ia":    {pattern: "{dd}/{mm}/{y}"},
+	"ml":    {pattern: "{dd}/{mm}/{y}"},
+	"ms":    {pattern: "{dd}/{mm}/{y}"},
+	"oc":    {pattern: "{dd}/{mm}/{y}"},
+	"pa":    {pattern: "{dd}/{mm}/{y}"},
+	"ta":    {pattern: "{dd}/{mm}/{y}"},
+	"te":    {pattern: "{dd}/{mm}/{y}"},
+	"th":    {pattern: "{dd}/{mm}/{y}"},
+	"vi":    {pattern: "{dd}/{mm}/{y}"},
+	"pt-br": {pattern: "{dd}/{mm}/{y}"},
+	"pap":   {pattern: "{dd}-{mm}-{y}"},
+	// Month-first where that is the convention.
+	"fil": {pattern: "{mm}/{dd}/{y}"},
+	"eu":  {pattern: "{y}/{mm}/{dd}"},
+	"si":  {pattern: "{y}/{mm}/{dd}"},
+	// ISO order.
+	"af": {pattern: "{y}-{mm}-{dd}"},
+	"bo": {pattern: "{y}-{mm}-{dd}"},
+	"eo": {pattern: "{y}-{mm}-{dd}"},
 }
 
 // Date formats t the way the bundle's locale writes a calendar date: 27 Dec 2026

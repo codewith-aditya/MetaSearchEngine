@@ -13,7 +13,15 @@ import (
 // English one, and a missing key must break the build, not a page.
 
 func TestLocales(t *testing.T) {
-	want := []string{"en", "de", "fr", "es", "hi", "zh", "pt", "it", "ru", "tr", "id", "nl", "ja", "ko", "ar", "fa", "pl", "sv", "cs", "el"}
+	want := []string{
+		"en", "de", "fr", "es", "hi", "zh", "pt", "it", "ru", "tr",
+		"id", "nl", "ja", "ko", "ar", "fa", "pl", "sv", "cs", "el",
+		"af", "bg", "bn", "bo", "ca", "cy", "da", "dv", "eo", "et",
+		"eu", "fi", "fil", "ga", "gl", "he", "hr", "hu", "ia", "lt",
+		"lv", "ml", "ms", "nb", "oc", "pa", "pap", "ro", "si", "sk",
+		"sl", "sr", "szl", "ta", "te", "th", "tt", "uk", "vi",
+		"pt-br", "zh-hant",
+	}
 
 	got := Locales()
 	if len(got) != len(want) {
@@ -63,8 +71,8 @@ func TestDetectAcceptLanguage(t *testing.T) {
 		{"wildcard only", "*", "en"},
 		{"wildcard outranks a locale", "*;q=0.9,de;q=0.4", "en"},
 		{"locale outranks wildcard", "de;q=0.9,*;q=0.4", "de"},
-		{"nothing supported", "he,th;q=0.9", "en"},
-		{"unsupported then wildcard", "he,*;q=0.1", "en"},
+		{"nothing supported", "tlh,sco;q=0.9", "en"},
+		{"unsupported then wildcard", "tlh,*;q=0.1", "en"},
 		{"q zero is a refusal", "de;q=0", "en"},
 		{"q zero then usable", "de;q=0,fr;q=0.5", "fr"},
 		{"case and spaces", "  DE-DE ; q=0.8  ", "de"},
@@ -72,7 +80,7 @@ func TestDetectAcceptLanguage(t *testing.T) {
 		{"full q values tie", "de;q=1.0,en;q=1.0", "de"},
 		{"script and region", "zh-Hant-TW,zh;q=0.9", "zh"},
 		{"posix separator", "zh_CN", "zh"},
-		{"norwegian is unsupported", "nb-NO,nb;q=0.9,no;q=0.8", "en"},
+		{"norwegian bokmal resolves, with no as its alias", "nb-NO,nb;q=0.9,no;q=0.8", "nb"},
 		{"duplicate ranges", "de;q=0.9,de;q=0.2", "de"},
 		{"extra parameter after q", "de;q=0.9;level=1", "de"},
 		{"unknown parameter", "de;level=1", "de"},
@@ -80,7 +88,7 @@ func TestDetectAcceptLanguage(t *testing.T) {
 		{"later but better", "en-US;q=0.5,de;q=0.7", "de"},
 		{"latam spanish", "es-419,es;q=0.9", "es"},
 		{"slash is not a separator", "de/DE", "en"},
-		{"unsupported pair", "he,th;q=0.9", "en"},
+		{"unsupported pair", "tlh,sco;q=0.9", "en"},
 		{"spaced list", "de , en ; q=0.9", "de"},
 		{"tab separated list", "\tde-de\t;q=0.7,\ten\t;q=0.6", "de"},
 		{"upper case tag", "EN-us", "en"},
@@ -88,7 +96,7 @@ func TestDetectAcceptLanguage(t *testing.T) {
 		{"tiny q loses to an implicit one", "de;q=0.001,fr", "fr"},
 		{"empty tag with params", " ;q=0.5", "en"},
 		{"separators only", ",,;q=0.5,", "en"},
-		{"wildcard in the middle", "he,*;q=0.8,de;q=0.2", "en"},
+		{"wildcard in the middle", "tlh,*;q=0.8,de;q=0.2", "en"},
 		{"english refused", "en;q=0,de;q=0.5", "de"},
 		{"bare parameter is not a language", "q=0.8", "en"},
 	}
@@ -118,7 +126,7 @@ func TestDetectStored(t *testing.T) {
 		{"stored region is reduced", "fr", "de-DE", "de"},
 		{"stored posix code is accepted", "fr", "zh_CN", "zh"},
 		{"stored upper case is accepted", "fr", "DE", "de"},
-		{"unsupported stored falls back to the header", "fr", "he", "fr"},
+		{"unsupported stored falls back to the header", "fr", "tlh", "fr"},
 		{"empty stored falls back to the header", "fr", "", "fr"},
 		{"auto is not a locale", "de", "auto", "de"},
 		{"all is not a locale", "de", "all", "de"},
@@ -167,7 +175,7 @@ func TestT(t *testing.T) {
 		{"chinese", "zh", "results.previous", "上一页"},
 		{"region is reduced", "de-DE", "common.search", "Suchen"},
 		{"posix code is reduced", "fr_FR", "common.search", "Rechercher"},
-		{"unsupported locale is english", "he", "results.previous", "Previous"},
+		{"unsupported locale is english", "tlh", "results.previous", "Previous"},
 		{"empty locale is english", "", "results.previous", "Previous"},
 		{"unknown key returns the key", "de", "no.such.key", "no.such.key"},
 		{"empty key returns the key", "de", "", ""},
@@ -333,7 +341,7 @@ func TestHas(t *testing.T) {
 		{"translated key", "de", "results.none", true},
 		{"region is reduced", "de-AT", "results.none", true},
 		{"unknown key", "de", "no.such.key", false},
-		{"unknown locale", "he", "results.none", false},
+		{"unknown locale", "tlh", "results.none", false},
 		{"empty locale", "", "results.none", false},
 		{"empty key", "en", "", false},
 	}
@@ -379,7 +387,7 @@ func TestBundle(t *testing.T) {
 		{"german", "de", "de", "Suchen"},
 		{"region is reduced", "de-CH", "de", "Suchen"},
 		{"posix code", "fr_FR", "fr", "Rechercher"},
-		{"unsupported", "he", "en", "Search"},
+		{"unsupported", "tlh", "en", "Search"},
 		{"empty", "", "en", "Search"},
 		{"junk", "\x00not-a-locale", "en", "Search"},
 	}

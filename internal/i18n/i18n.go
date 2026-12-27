@@ -183,6 +183,47 @@ func lookup(locale, key string) (string, bool) {
 	return "", false
 }
 
+// localeAliases maps a full tag onto a catalogue that differs from its primary
+// subtag: Brazilian Portuguese, Traditional Chinese, Norwegian Bokmål. The
+// lookup only applies when that catalogue exists, so an alias never invents a
+// locale.
+var localeAliases = map[string]string{
+	"pt-br":   "pt-br",
+	"zh-hant": "zh-hant",
+	"zh-tw":   "zh-hant",
+	"zh-hk":   "zh-hant",
+	"zh-mo":   "zh-hant",
+	"zh-hans": "zh",
+	"zh-cn":   "zh",
+	"zh-sg":   "zh",
+	"nb-no":   "nb",
+	"no":      "nb",
+	"el-gr":   "el",
+}
+
+// Canonical returns the catalogue key a locale code resolves to, or "" when no
+// catalogue matches. Callers use it to tell "this language has a UI" apart from
+// "this code is only a search language".
+func Canonical(locale string) string {
+	return normalizeLocale(locale)
+}
+
+// rtlLocales are the right-to-left languages in the catalogue. The templates
+// carry dir="rtl" for them and the stylesheet uses logical properties, so a
+// translation does not need its own layout.
+var rtlLocales = map[string]bool{"ar": true, "fa": true, "he": true, "dv": true}
+
+// IsRTL reports whether a locale is written right-to-left.
+//
+// The answer follows the language, not the catalogue: a right-to-left language
+// with no translation yet still needs the page to read in the right direction, so
+// this looks at the primary subtag instead of going through normalizeLocale.
+func IsRTL(locale string) bool {
+	lowered := strings.ToLower(strings.ReplaceAll(strings.TrimSpace(locale), "_", "-"))
+	primary, _, _ := strings.Cut(lowered, "-")
+	return rtlLocales[primary]
+}
+
 // normalizeLocale maps a locale code to a supported catalogue name, or to ""
 // when there is none. Matching is on the primary subtag and ignores case and
 // POSIX separators: "de-DE", "DE" and "de_AT" all give "de".
@@ -192,6 +233,11 @@ func normalizeLocale(locale string) string {
 		return ""
 	}
 	locale = strings.ReplaceAll(locale, "_", "-")
+	if alias, ok := localeAliases[locale]; ok {
+		if _, exists := catalogues[alias]; exists {
+			return alias
+		}
+	}
 	primary, _, _ := strings.Cut(locale, "-")
 	if _, ok := catalogues[primary]; !ok {
 		return ""

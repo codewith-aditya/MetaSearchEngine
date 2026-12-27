@@ -92,7 +92,8 @@ More: **[SETUP.md](SETUP.md)** (two-minute local setup) ·
 [docs/CONFIGURATION.md](docs/CONFIGURATION.md) ·
 [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) ·
 [docs/API.md](docs/API.md) ·
-[docs/RANKING.md](docs/RANKING.md) · [docs/](docs/README.md) (index)
+[docs/RANKING.md](docs/RANKING.md) · [docs/LANGUAGES.md](docs/LANGUAGES.md) ·
+[docs/](docs/README.md) (index)
 
 ---
 
@@ -196,6 +197,18 @@ Chrome headless at 1600 px, then trimmed. No mockups.
 | `hostnames` | rewrite result hosts (e.g. YouTube → youtube-nocookie) |
 | `tor_check` | notice when the request arrives via a Tor exit node |
 | `ahmia_filter` | drops blocklisted onion services (only with `using_tor_proxy`) |
+
+### Languages
+
+- **61 UI locales** with the same key set, per-locale plurals, number separators
+  and date patterns; right-to-left for Arabic, Persian, Hebrew and Divehi.
+- **110 search languages** (43 languages plus 67 regions), ported from SearXNG's
+  table, with native names in the picker.
+- **Every engine gets the language**: 26 adapters send a real parameter, and all
+  the rest receive an `Accept-Language` header, because most have no language
+  field at all. `?language=de` also switches the interface to German.
+
+See **[docs/LANGUAGES.md](docs/LANGUAGES.md)** for what is and is not translated.
 
 ### Ranking
 
@@ -301,7 +314,7 @@ Full reference: [docs/API.md](docs/API.md).
 |---|---|---|
 | Language / runtime | Python 3, Flask, uwsgi | Go, one static binary |
 | Engines | 361 configured (124 enabled) | 193 configured (169 enabled) |
-| Locales | 60 UI locales, 116 search codes | 20 UI locales, 37 search codes |
+| Locales | 60 UI locales, 110 search codes | 61 UI locales, 110 search codes |
 | Plugins | 12 | 10 |
 | Browser impersonation | curl_cffi | uTLS (Chrome/Firefox/Safari/Edge) |
 | Proxies | per engine + Tor | pool with health, per engine + Tor |
@@ -402,9 +415,12 @@ costs one probe per backoff window instead of seconds on every query.
 - **Twenty-four engines are disabled by default** because their operators wall
   scripted clients. A residential proxy plus `impersonate: chrome` brings some of
   them back (verified: startpage, brave, seznam).
-- **20 of SearXNG's 60 UI locales** (and 37 of its 116 search locale codes).
-  Plural rules, number and date formats are implemented per locale, but there is
-  no right-to-left layout, so Arabic and Persian text renders left-to-right.
+- **The 60 non-English catalogues are machine-drafted.** Every locale carries the
+  same 79 keys and the tests enforce the key set, but only English was written by
+  hand: treat the rest as a baseline for a native speaker to improve.
+- **CLDR's `zero`/`two` plural categories and Indic digit grouping are not
+  implemented.** Arabic, Welsh and Irish use their general plural form, and Hindi,
+  Bengali, Tamil, Telugu and Malayalam group digits by three like English.
 - **No infinite scroll** (upstream's plugin is browser-side), no per-client CSS
   token path, no Redis-backed multi-worker state.
 - **Not a 1:1 port.** [PORTING.md](PORTING.md) lists status per upstream module.

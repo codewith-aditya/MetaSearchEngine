@@ -412,6 +412,12 @@ func (s *Searcher) runEngine(ctx context.Context, eng engine.Engine, q *models.S
 		return outcome{name: name, skipped: true, total: time.Since(begin).Seconds()}
 	}
 
+	// The search language reaches every engine, not only the ones with a
+	// language query parameter: an Accept-Language header is what makes an
+	// engine serve German pages even when its API has no language field. An
+	// engine that set its own header (or opted out in settings.yml) keeps it.
+	applyLanguage(req, q.Language, engineSettings(eng))
+
 	// Proxy selection happens after the engine built its request, so engines
 	// stay unaware of proxies entirely.
 	if entry, proxyURL := s.chooseProxy(name); proxyURL != nil {
@@ -528,6 +534,68 @@ func (s *Searcher) orderResults(results []models.Result, q *models.SearchQuery) 
 		}
 	}
 	return out
+}
+
+// applyLanguage puts the search language on the request as an Accept-Language
+// header, unless the engine already decided its own value.
+//
+// Every engine gets this, because most of them have no language parameter at
+// all: their site localises from the header, so "de" is the difference between
+// German and English results for an engine like Mojeek, Marginalia or any of the
+// wikis. The per-engine "send_accept_language_header: false" in settings.yml
+// turns it off, and an engine that set the header itself (360 search, Baidu)
+// wins.
+func applyLanguage(req *netx.Request, language string, ec config.EngineConfig) {
+	if req == nil {
+		return
+	}
+	if ec.SendAcceptHdr != nil && !*ec.SendAcceptHdr {
+		return
+	}
+	if req.Header.Get("Accept-Language") != "" {
+		return
+	}
+	value := acceptLanguage(language)
+	if value == "" {
+		return
+	}
+	req.Header.Set("Accept-Language", value)
+}
+
+// engineSettings returns the settings entry behind an engine, or the zero entry
+// for an engine that does not embed *engine.Base (a test double, say).
+func engineSettings(eng engine.Engine) config.EngineConfig {
+	type configurable interface {
+		Config() config.EngineConfig
+	}
+	if c, ok := eng.(configurable); ok {
+		return c.Config()
+	}
+	return config.EngineConfig{}
+}
+
+// acceptLanguage renders a search language as an Accept-Language value.
+//
+// "auto" and an empty code mean "let the engine decide", so the caller's header
+// is left alone. A regional code keeps its region and is backed by the bare
+// language ("de-AT,de;q=0.9"), and everything is backed by English at a lower
+// quality so an engine that has no content in the requested language still
+// answers instead of returning nothing.
+func acceptLanguage(language string) string {
+	code := strings.ToLower(strings.TrimSpace(language))
+	code = strings.ReplaceAll(code, "_", "-")
+	if code == "" || code == "auto" || code == "all" {
+		return ""
+	}
+	primary, rest, hasRest := strings.Cut(code, "-")
+	region := strings.ToUpper(rest)
+	if primary == "en" && !hasRest {
+		return "en-US,en;q=0.9"
+	}
+	if hasRest && region != "" {
+		return code + "," + primary + ";q=0.9,en;q=0.6"
+	}
+	return primary + ",en;q=0.6"
 }
 
 // suggestions returns the query completions for the UI. Only engines that do

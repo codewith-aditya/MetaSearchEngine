@@ -6,6 +6,7 @@ import (
 	"strings"
 	"time"
 
+	"metasucherengine/internal/i18n"
 	"metasucherengine/internal/models"
 	"metasucherengine/internal/prefs"
 	"metasucherengine/internal/version"
@@ -91,7 +92,7 @@ func (srv *Server) handleAbout(w http.ResponseWriter, r *http.Request) {
 func (srv *Server) prefLanguages(stored prefs.Preferences) []choice {
 	langs := srv.cfg.Search.Languages
 	if len(langs) == 0 {
-		langs = defaultLanguages
+		langs = defaultLanguages()
 	}
 	out := make([]choice, 0, len(langs)+1)
 	out = append(out, choice{
@@ -100,9 +101,9 @@ func (srv *Server) prefLanguages(stored prefs.Preferences) []choice {
 		Selected: stored.Language == "",
 	})
 	for _, lang := range langs {
-		label := lang
+		label := i18n.SearchLocaleLabel(lang)
 		if lang == "all" {
-			label = "Any language"
+			label = i18n.T(stored.Language, "language.any")
 		}
 		out = append(out, choice{
 			Value:    lang,

@@ -32,7 +32,17 @@ const DefaultLocale = "en"
 // sv, cs, el) live in catalog_extra.go together with their plural, number and
 // date registration, and are appended here so the language picker keeps its
 // existing order.
-var localeNames = []string{"en", "de", "fr", "es", "hi", "zh", "pt", "it", "ru", "tr", "id", "nl", "ja", "ko", "ar", "fa", "pl", "sv", "cs", "el"}
+var localeNames = []string{
+	"en", "de", "fr", "es", "hi", "zh", "pt", "it", "ru", "tr",
+	"id", "nl", "ja", "ko", "ar", "fa", "pl", "sv", "cs", "el",
+	// The rest of SearXNG's catalogue set. Appended rather than interleaved so
+	// the existing pickers keep their order.
+	"af", "bg", "bn", "bo", "ca", "cy", "da", "dv", "eo", "et",
+	"eu", "fi", "fil", "ga", "gl", "he", "hr", "hu", "ia", "lt",
+	"lv", "ml", "ms", "nb", "oc", "pa", "pap", "ro", "si", "sk",
+	"sl", "sr", "szl", "ta", "te", "th", "tt", "uk", "vi",
+	"pt-br", "zh-hant",
+}
 
 // catalogue maps a message key to its template for one locale. A template is
 // plain text with fmt verbs (%s, %d), formatted by T.
@@ -73,6 +83,49 @@ var catalogues = map[string]catalogue{
 	"sv": swedishCatalogue,
 	"cs": czechCatalogue,
 	"el": greekCatalogue,
+	// The SearXNG catalogue set, added in one pass: 40 locales whose message
+	// keys are enforced by the same tests as the original twenty.
+	"af":      afrikaansCatalogue,
+	"bg":      bulgarianCatalogue,
+	"bn":      bengaliCatalogue,
+	"bo":      tibetanCatalogue,
+	"ca":      catalanCatalogue,
+	"cy":      welshCatalogue,
+	"da":      danishCatalogue,
+	"dv":      divehiCatalogue,
+	"eo":      esperantoCatalogue,
+	"et":      estonianCatalogue,
+	"eu":      basqueCatalogue,
+	"fi":      finnishCatalogue,
+	"fil":     filipinoCatalogue,
+	"ga":      irishCatalogue,
+	"gl":      galicianCatalogue,
+	"he":      hebrewCatalogue,
+	"hr":      croatianCatalogue,
+	"hu":      hungarianCatalogue,
+	"ia":      interlinguaCatalogue,
+	"lt":      lithuanianCatalogue,
+	"lv":      latvianCatalogue,
+	"ml":      malayalamCatalogue,
+	"ms":      malayCatalogue,
+	"nb":      norwegianBokmalCatalogue,
+	"oc":      occitanCatalogue,
+	"pa":      punjabiCatalogue,
+	"pap":     papiamentoCatalogue,
+	"ro":      romanianCatalogue,
+	"si":      sinhalaCatalogue,
+	"sk":      slovakCatalogue,
+	"sl":      slovenianCatalogue,
+	"sr":      serbianCatalogue,
+	"szl":     silesianCatalogue,
+	"ta":      tamilCatalogue,
+	"te":      teluguCatalogue,
+	"th":      thaiCatalogue,
+	"tt":      tatarCatalogue,
+	"uk":      ukrainianCatalogue,
+	"vi":      vietnameseCatalogue,
+	"pt-br":   portugueseBRCatalogue,
+	"zh-hant": chineseTraditionalCatalogue,
 }
 
 // englishCatalogue is the reference: the other locales must match its keys.

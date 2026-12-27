@@ -171,6 +171,7 @@ Common keys:
 | `paging` | enable pages 2..N when the engine supports it |
 | `max_page` | page ceiling |
 | `language` | pin the language subdomain (wikipedia family) |
+| `send_accept_language_header` | `false` stops the search language being sent to this engine as `Accept-Language` (default: send it) |
 | `proxies` | per-engine override (`all`/`https`/`http`), `env:` allowed |
 | any other key | passed to the adapter untouched (`base_url`, `api_key`, `site`, `jwt`, `vqd`, …) |
 

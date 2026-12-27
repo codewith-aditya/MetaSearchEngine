@@ -28,8 +28,10 @@ const extraKeyCount = 79
 
 func TestExtraLocalesRegistered(t *testing.T) {
 	locales := Locales()
-	if got, want := len(locales), 12+len(extraLocales); got != want {
-		t.Fatalf("Locales() has %d entries, want %d: %v", got, want, locales)
+	// SearXNG's 60 catalogues plus Hindi, which this instance has carried since
+	// before the set was widened.
+	if got, want := len(locales), 61; got != want {
+		t.Fatalf("Locales() has %d entries, want 61: %v", got, locales)
 	}
 	if got, want := len(catalogues), len(locales); got != want {
 		t.Fatalf("catalogues has %d entries, Locales() %d", got, want)
@@ -372,7 +374,8 @@ func TestExtraLocaleDetect(t *testing.T) {
 		{"stored locale wins", "en-GB,en;q=0.9", "pl", "pl"},
 		{"stored region is reduced", "en", "sv-SE", "sv"},
 		{"stored cyrillic-adjacent code", "en", "el", "el"},
-		{"nothing supported", "nb-NO,nb;q=0.9,no;q=0.8", "", "en"},
+		{"norwegian with no as its alias", "nb-NO,nb;q=0.9,no;q=0.8", "", "nb"},
+		{"nothing supported", "tlh,sco;q=0.9", "", "en"},
 		{"empty everything", "", "", "en"},
 	}
 	for _, tc := range tests {
