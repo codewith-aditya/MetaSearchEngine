@@ -145,6 +145,21 @@ categories_as_tabs:
   - files
   - social media
 
+# Model Context Protocol: an agent can call this instance as a tool.
+#   metasucherengine -mcp            # stdio, what a desktop agent starts
+#   mcp.http: true                  # also POST /mcp on the HTTP server
+# The HTTP transport is off by default: it searches and fetches pages on demand,
+# which is a different thing to expose than a search form. Without auth_token it
+# answers loopback clients only; with one it needs "Authorization: Bearer ...".
+mcp:
+  http: false
+  auth_token: ""
+  # Host header allowlist for /mcp; a leading dot matches subdomains. Empty means
+  # any Host, which is only safe behind a proxy that sets the header itself.
+  allowed_hosts: []
+  max_results: 10
+  read_page_max_chars: 20000
+
 # Engines whose upstream operator gates scripted clients behind bot protection
 # are shipped disabled: enabling them only adds an entry to
 # unresponsive_engines. Each one says what it hit, so turning it on is an

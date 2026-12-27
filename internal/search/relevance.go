@@ -363,13 +363,21 @@ func freshnessBoost(query string, res *models.Result, now time.Time) float64 {
 // relevanceMultiplier is everything the ranking knows beyond "an engine put it
 // at this position".
 func relevanceMultiplier(q *models.SearchQuery, res *models.Result, now time.Time) float64 {
+	relevance, host, freshness := relevanceParts(q, res, now)
+	return relevance * host * freshness
+}
+
+// relevanceParts returns the three multipliers separately so a score breakdown
+// can show which one moved a result. Keeping one implementation means explain=1
+// can never disagree with the ranking itself.
+func relevanceParts(q *models.SearchQuery, res *models.Result, now time.Time) (relevance, host, freshness float64) {
 	if q == nil || res == nil {
-		return 1
+		return 1, 1, 1
 	}
 	terms := relevanceTerms(q)
-	return relevanceBoost(terms, res) *
-		freshnessBoost(q.Query, res, now) *
-		hostAdjustment(q.Query, res)
+	return relevanceBoost(terms, res),
+		hostAdjustment(q.Query, res),
+		freshnessBoost(q.Query, res, now)
 }
 
 // diversify demotes repeats of a host out of the first window positions. Two
@@ -407,4 +415,94 @@ func diversify(results []models.Result, window, maxPerDomain int) []models.Resul
 		return out
 	}
 	return append(out[:window], append(demoted, out[window:]...)...)
+}
+
+// normaliseDomain turns whatever a client sent into a comparable host: a bare
+// domain, a host with a port, or a full URL are all accepted, because
+// "https://news.ycombinator.com/" is what a user copies out of a browser.
+func normaliseDomain(raw string) string {
+	value := strings.ToLower(strings.TrimSpace(raw))
+	if value == "" {
+		return ""
+	}
+	if strings.Contains(value, "://") {
+		if host := hostOf(value); host != "" {
+			return strings.TrimPrefix(host, ".")
+		}
+	}
+	value = strings.TrimPrefix(value, ".")
+	value = strings.TrimPrefix(value, "www.")
+	value = strings.TrimSuffix(value, ".")
+	if host, _, found := strings.Cut(value, "/"); found {
+		value = host
+	}
+	if host, _, found := strings.Cut(value, ":"); found {
+		value = host
+	}
+	return value
+}
+
+// domainMatches reports whether host is the domain or a subdomain of it.
+func domainMatches(host, domain string) bool {
+	if host == "" || domain == "" {
+		return false
+	}
+	return host == domain || strings.HasSuffix(host, "."+domain)
+}
+
+// filterDomains applies include_domains / exclude_domains to the merged results.
+//
+// Exclusion runs first and wins: a host that appears in both lists is dropped,
+// because a blacklist is a statement about what must not appear and a whitelist
+// is only a narrowing of the set. An empty include list means "no restriction",
+// not "match nothing", which is the trap that would return zero results for every
+// request that only sets exclusions.
+func filterDomains(results []models.Result, include, exclude []string) []models.Result {
+	if len(include) == 0 && len(exclude) == 0 {
+		return results
+	}
+	keep := make([]string, 0, len(include))
+	for _, raw := range include {
+		if domain := normaliseDomain(raw); domain != "" {
+			keep = append(keep, domain)
+		}
+	}
+	drop := make([]string, 0, len(exclude))
+	for _, raw := range exclude {
+		if domain := normaliseDomain(raw); domain != "" {
+			drop = append(drop, domain)
+		}
+	}
+	if len(keep) == 0 && len(drop) == 0 {
+		return results
+	}
+
+	out := make([]models.Result, 0, len(results))
+	for _, res := range results {
+		host := hostOf(res.URL)
+		excluded := false
+		for _, domain := range drop {
+			if domainMatches(host, domain) {
+				excluded = true
+				break
+			}
+		}
+		if excluded {
+			continue
+		}
+		if len(keep) > 0 {
+			allowed := false
+			for _, domain := range keep {
+				if domainMatches(host, domain) {
+					allowed = true
+					break
+				}
+			}
+			if !allowed {
+				continue
+			}
+		}
+		out = append(out, res)
+	}
+	return out
 }

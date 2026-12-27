@@ -52,7 +52,8 @@ $ curl -s 'http://127.0.0.1:8888/search?q=raft+consensus&format=json' | jq '.res
 | | |
 |---|---|
 | ✅ **A metasearch engine** | asks other engines, merges, de-duplicates, ranks, serves |
-| ✅ **A search API** | `format=json\|csv\|rss`, stable shape, documented in [docs/API.md](docs/API.md) |
+| ✅ **An MCP server** | `metasucherengine -mcp` gives an agent two tools, `search` and `read_page`; HTTP transport optional — [docs/MCP.md](docs/MCP.md) |
+| ✅ **A search API** | `format=json\|csv\|rss`, `explain=1` for score breakdowns, `include_domains`/`exclude_domains` filters, documented in [docs/API.md](docs/API.md) |
 | ✅ **A privacy front end** | no accounts, no profiling, no ads, tracking parameters stripped |
 | ❌ **Not a search index** | it owns no crawl and no corpus; without the internet it returns nothing |
 | ❌ **Not a browser** | it is a server; your browser talks to it over HTTP |
@@ -90,6 +91,20 @@ curl -s http://127.0.0.1:8888/healthz    # {"status":"ok"}
 ./metasucherengine -version              # metasucherengine 0.1.0 (go1.27.0 linux/amd64)
 ```
 
+If searches come back thin, find out which engine is blocking you before changing
+anything else — this probes every enabled engine once, with the same settings,
+timeouts and proxies the server uses, and exits non-zero if any of them errored:
+
+```bash
+./metasucherengine -c settings.yml -check-engines                  # one line per engine
+./metasucherengine -c settings.yml -check-engines -check-engines-json | jq '.[] | select(.status != "ok")'
+```
+
+One run from a residential connection, with everything enabled:
+**116 ok, 19 empty, 34 error** of 169 — the errors being 403/429 walls and
+timeouts. The report is the honest list of what your network can reach, and the
+fastest way to tell "the engine is down" from "this instance is broken".
+
 The first query worth trying needs no engine at all — the calculator plugin
 answers it locally:
 
@@ -115,6 +130,7 @@ More: **[SETUP.md](SETUP.md)** (two-minute local setup) ·
 [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) ·
 [docs/API.md](docs/API.md) ·
 [docs/RANKING.md](docs/RANKING.md) · [docs/LANGUAGES.md](docs/LANGUAGES.md) ·
+[docs/MCP.md](docs/MCP.md) ·
 [docs/](docs/README.md) (index)
 
 ---

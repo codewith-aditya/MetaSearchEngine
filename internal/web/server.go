@@ -22,6 +22,7 @@ import (
 	"metasucherengine/internal/bangs"
 	"metasucherengine/internal/config"
 	"metasucherengine/internal/limiter"
+	"metasucherengine/internal/mcp"
 	"metasucherengine/internal/models"
 	"metasucherengine/internal/query"
 	"metasucherengine/internal/search"
@@ -50,6 +51,9 @@ type Server struct {
 	// tokens mints address-bound link tokens for clients that the bucket
 	// would otherwise throttle.
 	tokens *limiter.TokenIssuer
+	// mcp answers POST /mcp. Built once so the session URL set survives between
+	// calls; nil when the HTTP transport is disabled.
+	mcp *mcp.Server
 }
 
 // New builds the HTTP layer. Templates and static assets are embedded in the
@@ -78,7 +82,7 @@ func New(cfg *config.Config, searcher *search.Searcher, log *slog.Logger) (*Serv
 		return nil, fmt.Errorf("limiter: %w", err)
 	}
 
-	return &Server{
+	srv := &Server{
 		cfg:        cfg,
 		searcher:   searcher,
 		tmpl:       tmpl,
@@ -90,7 +94,18 @@ func New(cfg *config.Config, searcher *search.Searcher, log *slog.Logger) (*Serv
 		limiter:    guard,
 		bangsTable: bangs.Default(),
 		tokens:     limiter.NewTokenIssuer(cfg.ResolveSecretKey(), 24*time.Hour, time.Now),
-	}, nil
+	}
+	if cfg.MCP.HTTP {
+		srv.mcp = mcp.New(searcher, mcp.Options{
+			Name:             "metasucherengine",
+			Version:          version.Version,
+			Instructions:     mcpHTTPInstructions,
+			MaxResults:       cfg.MCP.MaxResults,
+			ReadPageMaxChars: cfg.MCP.ReadPageMaxChars,
+			Fetch:            mcp.NewPageFetcher(0),
+		})
+	}
+	return srv, nil
 }
 
 // Close releases the background workers started by the server.
@@ -108,6 +123,9 @@ func (srv *Server) Handler() http.Handler {
 	mux.HandleFunc("GET /search", srv.handleSearch)
 	mux.HandleFunc("POST /search", srv.handleSearch)
 	mux.HandleFunc("GET /config", srv.handleConfig)
+	// The MCP endpoint is registered even when it is disabled: a client that
+	// configured the wrong URL should read "disabled" instead of 404.
+	mux.HandleFunc("/mcp", srv.handleMCP)
 	mux.HandleFunc("GET /stats", srv.handleStats)
 	mux.HandleFunc("GET /stats/errors", srv.handleStatsErrors)
 	mux.HandleFunc("GET /engine_descriptions.json", srv.handleEngineDescriptions)
@@ -335,6 +353,15 @@ func (srv *Server) buildSearchQuery(r *http.Request, raw string) (*models.Search
 		}
 	}
 
+	// strict_engines is on by default: a client that names an engine which is not
+	// enabled on this instance almost certainly wants to know, because the
+	// alternative is a silent answer from a different set of engines. Setting it
+	// to 0 gives SearXNG's lenient behaviour, where an unknown name is ignored.
+	strictEngines := true
+	if v := strings.TrimSpace(r.FormValue("strict_engines")); v != "" {
+		strictEngines = !isFalsy(v)
+	}
+
 	engines := parsed.Engines
 	if v := strings.TrimSpace(r.FormValue("engines")); v != "" {
 		engines = nil
@@ -344,7 +371,10 @@ func (srv *Server) buildSearchQuery(r *http.Request, raw string) (*models.Search
 				continue
 			}
 			if _, ok := srv.searcher.Engine(part); !ok {
-				return nil, fmt.Errorf("unknown engine %q", part)
+				if strictEngines {
+					return nil, fmt.Errorf("unknown engine %q", part)
+				}
+				continue
 			}
 			engines = append(engines, part)
 		}
@@ -407,18 +437,25 @@ func (srv *Server) buildSearchQuery(r *http.Request, raw string) (*models.Search
 		format = negotiateFormat(r)
 	}
 
+	explain := isTruthy(r.FormValue("explain"))
+	includeDomains := splitList(r.FormValue("include_domains"))
+	excludeDomains := splitList(r.FormValue("exclude_domains"))
+
 	req := &models.SearchQuery{
-		Raw:           raw,
-		Query:         parsed.Query,
-		Engines:       engines,
-		Categories:    categories,
-		Language:      language,
-		Locale:        locale,
-		SafeSearch:    safeSearch,
-		TimeRange:     timeRange,
-		PageNo:        pageNo,
-		RequestFormat: format,
-		Timeout:       time.Duration(srv.cfg.Outgoing.RequestTimeout * float64(time.Second)),
+		Raw:            raw,
+		Query:          parsed.Query,
+		Engines:        engines,
+		Categories:     categories,
+		Language:       language,
+		Locale:         locale,
+		SafeSearch:     safeSearch,
+		TimeRange:      timeRange,
+		PageNo:         pageNo,
+		Explain:        explain,
+		IncludeDomains: includeDomains,
+		ExcludeDomains: excludeDomains,
+		RequestFormat:  format,
+		Timeout:        time.Duration(srv.cfg.Outgoing.RequestTimeout * float64(time.Second)),
 	}
 	if strings.TrimSpace(req.Query) == "" {
 		return nil, errors.New("the query has no search terms")
@@ -427,6 +464,47 @@ func (srv *Server) buildSearchQuery(r *http.Request, raw string) (*models.Search
 	req.ClientIP = srv.limiter.ClientIP(r)
 	req.UserAgent = r.UserAgent()
 	return req, nil
+}
+
+// isTruthy reads the boolean query parameters the way a shell and the SearXNG
+// API do: only an explicit false is false, so ?explain (no value) means yes.
+func isTruthy(value string) bool {
+	value = strings.ToLower(strings.TrimSpace(value))
+	switch value {
+	case "", "0", "false", "no", "off":
+		return false
+	}
+	return true
+}
+
+// isFalsy is isTruthy inverted, for parameters whose default is on.
+func isFalsy(value string) bool {
+	switch strings.ToLower(strings.TrimSpace(value)) {
+	case "0", "false", "no", "off":
+		return true
+	}
+	return false
+}
+
+// splitList accepts the two spellings clients actually send for a list:
+// "a,b,c" and "a b c", with blank entries dropped.
+func splitList(raw string) []string {
+	if strings.TrimSpace(raw) == "" {
+		return nil
+	}
+	fields := strings.FieldsFunc(raw, func(r rune) bool {
+		return r == ',' || r == ' ' || r == '\t' || r == '\n'
+	})
+	out := make([]string, 0, len(fields))
+	for _, field := range fields {
+		if field = strings.TrimSpace(field); field != "" {
+			out = append(out, field)
+		}
+	}
+	if len(out) == 0 {
+		return nil
+	}
+	return out
 }
 
 // negotiateFormat honours the Accept header for API clients.

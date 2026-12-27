@@ -16,6 +16,7 @@ import (
 	"time"
 
 	"metasucherengine/internal/config"
+	"metasucherengine/internal/preflight"
 	"metasucherengine/internal/search"
 	"metasucherengine/internal/version"
 	"metasucherengine/internal/web"
@@ -23,7 +24,11 @@ import (
 
 func main() {
 	if err := run(); err != nil {
-		fmt.Fprintln(os.Stderr, "fatal:", err)
+		// A failed engine check already printed its report, so a second fatal
+		// line would only repeat it.
+		if !errors.Is(err, errEnginesFailed) {
+			fmt.Fprintln(os.Stderr, "fatal:", err)
+		}
 		os.Exit(1)
 	}
 }
@@ -34,6 +39,11 @@ func run() error {
 	bind := flag.String("b", "", "override server.bind_address")
 	debug := flag.Bool("d", false, "enable debug logging")
 	showVersion := flag.Bool("version", false, "print the version and exit")
+	checkEngines := flag.Bool("check-engines", false, "probe every enabled engine once, print the report and exit")
+	checkJSON := flag.Bool("check-engines-json", false, "print the -check-engines report as JSON")
+	checkQuery := flag.String("query", preflight.DefaultQuery, "query sent by -check-engines")
+	checkTimeout := flag.Duration("check-timeout", preflight.DefaultTimeout, "per-engine timeout for -check-engines")
+	mcpStdio := flag.Bool("mcp", false, "serve the Model Context Protocol on stdin/stdout and exit")
 	flag.Parse()
 
 	if *showVersion {
@@ -59,8 +69,29 @@ func run() error {
 	if cfg.General.Debug {
 		level = slog.LevelDebug
 	}
-	log := slog.New(slog.NewTextHandler(os.Stdout, &slog.HandlerOptions{Level: level}))
+	// -check-engines-json asks for the same probes in another shape, so it
+	// implies -check-engines. The report is the product of the run and goes to
+	// stdout, so the diagnostics must not: a single log line would break the
+	// JSON output.
+	report := *checkEngines || *checkJSON
+	logOut := os.Stdout
+	if report {
+		logOut = os.Stderr
+	}
+	log := slog.New(slog.NewTextHandler(logOut, &slog.HandlerOptions{Level: level}))
 	slog.SetDefault(log)
+
+	if report {
+		return checkEnginesReport(cfg, log, preflight.Options{
+			Query:   *checkQuery,
+			Timeout: *checkTimeout,
+			JSON:    *checkJSON,
+		})
+	}
+
+	if *mcpStdio {
+		return runMCPServer(cfg, log)
+	}
 
 	searcher, err := search.New(cfg, log)
 	if err != nil {

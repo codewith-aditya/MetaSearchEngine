@@ -6,7 +6,15 @@ you omit, so a minimal file is valid. The binary reads the file given with `-c`
 
 ```bash
 ./metasucherengine -c settings.yml          # -p 9000, -b 0.0.0.0, -d, -version also exist
+./metasucherengine -c settings.yml -check-engines          # probe every enabled engine once
+./metasucherengine -c settings.yml -check-engines -check-engines-json   # same, as JSON
+./metasucherengine -c settings.yml -check-engines -query golang -check-timeout 4s
 ```
+
+`-check-engines` builds the same searcher the server would (engine set, per-engine
+timeouts, proxies, impersonation), sends one query to each enabled engine, prints
+`ok` / `empty` / `error` with the result count and elapsed time, and exits 1 if any
+engine errored. It never opens a listening socket.
 
 A key this binary does not know is ignored; an **engine** entry whose `engine:`
 type is not compiled in is skipped with a warning at start-up (never fatal), so a
@@ -64,6 +72,22 @@ engines:
 | `languages` | — | restrict the language picker |
 | `ban_time_on_fail` | `5` | seconds an engine is suspended after repeated failures |
 | `max_ban_time_on_fail` | `120` | backoff ceiling for the breaker |
+
+## `mcp`
+
+The Model Context Protocol server. stdio needs no configuration; the HTTP transport
+is opt-in because it runs searches and fetches pages on request.
+
+| Key | Default | Meaning |
+|---|---|---|
+| `http` | `false` | serve `POST /mcp` on the HTTP server |
+| `auth_token` | `""` | bearer token `/mcp` requires. Empty means loopback clients only |
+| `allowed_hosts` | `[]` | `Host` header allowlist; a leading dot matches subdomains. Empty means any Host (only safe behind a proxy) |
+| `max_results` | `10` | cap for the `search` tool (ceiling 50) |
+| `read_page_max_chars` | `20000` | cap for `read_page` (ceiling 40000) |
+
+`metasucherengine -mcp` starts the stdio transport and exits when stdin closes. See
+[MCP.md](MCP.md) for the tools, the refusals and the safety rules.
 
 ## `server`
 

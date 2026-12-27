@@ -31,7 +31,10 @@ type Config struct {
 	PluginTimeout float64 `yaml:"plugin_timeout"`
 	// Traits configures the optional runtime refresh of engine language and
 	// region tables (SearXNG's scheduler + fetch_traits).
-	Traits             Traits          `yaml:"traits"`
+	Traits Traits `yaml:"traits"`
+	// MCP configures the Model Context Protocol server: stdio always, plus an
+	// HTTP endpoint when asked for.
+	MCP                MCP             `yaml:"mcp"`
 	Path               string          `yaml:"-"`
 	SecretKey          string          `yaml:"-"`
 	DisabledEngines    map[string]bool `yaml:"-"`
@@ -44,6 +47,27 @@ type Traits struct {
 	URL     string `yaml:"url"`
 	// Interval is the refresh period in seconds.
 	Interval float64 `yaml:"interval"`
+}
+
+// MCP configures the Model Context Protocol server.
+//
+// stdio needs no configuration at all - the client starts the binary and speaks
+// JSON-RPC over its pipes. The HTTP transport is opt-in because an endpoint that
+// runs a search and fetches arbitrary pages on request is a very different thing
+// to expose than a search form.
+type MCP struct {
+	// HTTP enables POST /mcp (Streamable HTTP transport).
+	HTTP bool `yaml:"http"`
+	// AuthToken is the bearer token /mcp requires when set. Empty means the
+	// endpoint answers loopback clients only.
+	AuthToken string `yaml:"auth_token"`
+	// AllowedHosts restricts the Host header on /mcp. Empty means "any Host",
+	// which is only safe behind a proxy that sets the header itself.
+	AllowedHosts []string `yaml:"allowed_hosts"`
+	// MaxResults caps the search tool (default 10, hard ceiling 50).
+	MaxResults int `yaml:"max_results"`
+	// ReadPageMaxChars caps read_page (default 8000, ceiling 40000).
+	ReadPageMaxChars int `yaml:"read_page_max_chars"`
 }
 
 // defaultTraitsURL is the upstream trait table.
@@ -303,6 +327,10 @@ func Default() *Config {
 			"time_zone":      false,
 		},
 		PluginTimeout: 1.5,
+		MCP: MCP{
+			MaxResults:       10,
+			ReadPageMaxChars: 20000,
+		},
 		Traits: Traits{
 			Enabled:  false,
 			URL:      defaultTraitsURL,
@@ -394,6 +422,18 @@ func (c *Config) Validate() error {
 	}
 	if c.Search.ResultsPerDomain < 0 {
 		c.Search.ResultsPerDomain = 2
+	}
+	switch {
+	case c.MCP.MaxResults <= 0:
+		c.MCP.MaxResults = 10
+	case c.MCP.MaxResults > 50:
+		c.MCP.MaxResults = 50
+	}
+	switch {
+	case c.MCP.ReadPageMaxChars <= 0:
+		c.MCP.ReadPageMaxChars = 20000
+	case c.MCP.ReadPageMaxChars > 40000:
+		c.MCP.ReadPageMaxChars = 40000
 	}
 	if c.Search.AutocompleteMin <= 0 {
 		c.Search.AutocompleteMin = 3

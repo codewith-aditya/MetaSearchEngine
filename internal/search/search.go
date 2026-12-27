@@ -352,6 +352,10 @@ func (s *Searcher) Search(ctx context.Context, q *models.SearchQuery) *models.Re
 	}
 
 	results := container.close(s.cfg, q)
+	// Domain filters are a hard restriction the client asked for, so they run
+	// before ordering and before the cap: a filtered-out result must not consume
+	// one of the result slots, and NumberOfResults must describe what survived.
+	results = filterDomains(results, q.IncludeDomains, q.ExcludeDomains)
 	s.plugins.Apply(results)
 	// Optional abuse filter (onion blocklist); only meaningful over Tor.
 	if s.cfg.Plugins["ahmia_filter"] {
@@ -369,12 +373,22 @@ func (s *Searcher) Search(ctx context.Context, q *models.SearchQuery) *models.Re
 	response.Infoboxes = orderInfoboxes(mergedInfoboxes)
 
 	ordered := mergeFront(pluginResults, s.orderResults(results, q))
+	ordered = filterDomains(ordered, q.IncludeDomains, q.ExcludeDomains)
 	// Keep the top of the page from being one domain; capResults then bounds the
 	// payload without reordering what is left.
 	ordered = diversify(ordered, s.cfg.Search.ResultsPerPage, s.cfg.Search.ResultsPerDomain)
 	response.NumberOfResults = len(ordered)
 	response.Results = capResults(ordered, s.cfg.Search.ResultsPerPage)
 	response.ResultsReturned = len(response.Results)
+	if q.Explain {
+		response.QueryUnderstanding = understandQuery(q)
+	} else {
+		// The breakdown is ranking debug output: keep the payload clean unless the
+		// client asked for it.
+		for i := range response.Results {
+			response.Results[i].Breakdown = nil
+		}
+	}
 	response.Suggestions = appendUnique(response.Suggestions, s.suggestions(ctx, q)...)
 
 	sort.Slice(response.Timings, func(i, j int) bool {
@@ -596,6 +610,30 @@ func acceptLanguage(language string) string {
 		return code + "," + primary + ";q=0.9,en;q=0.6"
 	}
 	return primary + ",en;q=0.6"
+}
+
+// understandQuery reports what the searcher did with the request: the terms the
+// ranking used, the filters it applied and the tokens the query parser stripped.
+// It is built from the same helpers the ranking uses, so an explain response
+// cannot describe a ranking that did not happen.
+func understandQuery(q *models.SearchQuery) *models.QueryUnderstanding {
+	if q == nil {
+		return nil
+	}
+	understanding := &models.QueryUnderstanding{
+		Query:          q.Query,
+		Language:       q.Language,
+		Categories:     append([]string(nil), q.Categories...),
+		Engines:        append([]string(nil), q.Engines...),
+		TimeRange:      q.TimeRange,
+		Years:          queryYears(q.Query),
+		IncludeDomains: append([]string(nil), q.IncludeDomains...),
+		ExcludeDomains: append([]string(nil), q.ExcludeDomains...),
+		PageNo:         q.PageNo,
+		SafeSearch:     q.SafeSearch,
+	}
+	understanding.Terms = relevanceTerms(q)
+	return understanding
 }
 
 // suggestions returns the query completions for the UI. Only engines that do

@@ -95,6 +95,16 @@ type SearchQuery struct {
 	// Timeout bounds a single engine, zero means the configured default.
 	Timeout time.Duration
 
+	// Explain asks the searcher to attach a score breakdown to every result and
+	// a query understanding block to the response. Off by default: the numbers
+	// are only useful to someone debugging a ranking, and they cost bytes.
+	Explain bool
+	// IncludeDomains, when non-empty, keeps only results whose host matches one
+	// of the entries. ExcludeDomains drops matches and wins over the include
+	// list, so "example.com" can be excluded from a wide include set.
+	IncludeDomains []string
+	ExcludeDomains []string
+
 	// RequestFormat is the output format requested by the client.
 	RequestFormat string
 	// Preferences carries per-request UI preferences (theme, ...).
@@ -133,6 +143,9 @@ type Result struct {
 	IFrameSrc     string     `json:"iframe_src,omitempty"`
 	AudioSrc      string     `json:"audio_src,omitempty"`
 	PublishedDate *time.Time `json:"publishedDate,omitempty"`
+	// Breakdown is the component view of Score, filled only when the request
+	// asked for explain=1. It is how a user answers "why is this first".
+	Breakdown *ScoreBreakdown `json:"score_breakdown,omitempty"`
 	// Metadata carries engine specific extras (author, length, ...).
 	Metadata map[string]string `json:"metadata,omitempty"`
 }
@@ -201,6 +214,40 @@ type Timing struct {
 	Load   float64 `json:"load"`
 }
 
+// ScoreBreakdown is one result's ranking arithmetic, spelled out.
+//
+// Final is MergeScore * Relevance * HostIntent * Freshness. MergeScore itself is
+// sum(WeightProduct * Authority * Agreement / position), so a reader can see
+// whether a result won on engine agreement, on trust, on matching the query, or
+// on being recent - and argue with the exact number they disagree with.
+type ScoreBreakdown struct {
+	WeightProduct float64 `json:"weight_product"`
+	Authority     float64 `json:"authority"`
+	Agreement     float64 `json:"agreement"`
+	MergeScore    float64 `json:"merge_score"`
+	Relevance     float64 `json:"relevance"`
+	HostIntent    float64 `json:"host_intent"`
+	Freshness     float64 `json:"freshness"`
+	Final         float64 `json:"final"`
+}
+
+// QueryUnderstanding is what the engine did with the text it was given: the
+// terms it ranked against, the filters it applied and the tokens it stripped.
+// Only present with explain=1.
+type QueryUnderstanding struct {
+	Terms          []string `json:"terms"`
+	Query          string   `json:"query"`
+	Language       string   `json:"language,omitempty"`
+	Categories     []string `json:"categories,omitempty"`
+	Engines        []string `json:"engines,omitempty"`
+	TimeRange      string   `json:"time_range,omitempty"`
+	Years          []int    `json:"years,omitempty"`
+	IncludeDomains []string `json:"include_domains,omitempty"`
+	ExcludeDomains []string `json:"exclude_domains,omitempty"`
+	PageNo         int      `json:"pageno,omitempty"`
+	SafeSearch     int      `json:"safesearch,omitempty"`
+}
+
 // Response is the aggregated answer for one query.
 type Response struct {
 	Query           string `json:"query"`
@@ -217,6 +264,9 @@ type Response struct {
 
 	// UnresponsiveEngines lists [engine, reason] pairs, mirroring SearXNG.
 	UnresponsiveEngines [][2]string `json:"unresponsive_engines"`
+
+	// QueryUnderstanding is set only when the request asked for explain=1.
+	QueryUnderstanding *QueryUnderstanding `json:"query_understanding,omitempty"`
 
 	// Category order + counts are used by the UI to render tabs.
 	PageNo int `json:"-"`

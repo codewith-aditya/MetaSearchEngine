@@ -13,9 +13,12 @@ its own; nothing is a placeholder.
 | [`../SECURITY.md`](../SECURITY.md) | report a vulnerability, read the threat model |
 | [`../PORTING.md`](../PORTING.md) | know what is ported, partial or missing vs SearXNG |
 | [`API.md`](API.md) | call the HTTP API: routes, parameters, formats, errors |
+| [`MCP.md`](MCP.md) | let an agent call this instance as a tool: the two tools, stdio and HTTP transports, guard rails |
 | [`CONFIGURATION.md`](CONFIGURATION.md) | set a key: defaults, meanings, recipes |
 | [`DEPLOYMENT.md`](DEPLOYMENT.md) | run it on a server: systemd, Docker, nginx, monitoring |
 | [`ENGINES.md`](ENGINES.md) | look up an engine: key, shortcut, categories, weight, state |
+| [`PROVIDERS.md`](PROVIDERS.md) | decide whether you may enable an engine: API vs scraping, terms, the 24 disabled entries, key handling, what a block looks like |
+| [`COMPATIBILITY.md`](COMPATIBILITY.md) | point a SearXNG client at this instance: parameter-by-parameter differences and the response fields |
 | [`LANGUAGES.md`](LANGUAGES.md) | the three language layers: 61 UI locales, 110 search codes, and how the choice reaches each engine |
 | [`BENCHMARK.md`](BENCHMARK.md) | head-to-head against SearXNG on one machine: fan-out, same-engine latency, footprint |
 | [`RANKING.md`](RANKING.md) | how a page reaches the top: merge score, authority tiers, damped agreement, relevance pass, diversity |

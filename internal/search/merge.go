@@ -100,7 +100,23 @@ func (c *container) close(cfg *config.Config, q *models.SearchQuery) []models.Re
 	out := make([]models.Result, 0, len(c.keys))
 	for _, key := range c.keys {
 		res := c.index[key]
-		res.Score = score(res, weights) * relevanceMultiplier(q, res, now)
+		merge := score(res, weights)
+		relevance, host, freshness := relevanceParts(q, res, now)
+		res.Score = merge * relevance * host * freshness
+		// The breakdown is always filled: it is the same arithmetic that just
+		// decided the order, and the search layer drops it for requests that did
+		// not ask for explain=1. Recomputing it later would be a second
+		// implementation that could disagree with the ranking.
+		res.Breakdown = &models.ScoreBreakdown{
+			WeightProduct: engineWeightProduct(res, weights),
+			Authority:     authorityProduct(res),
+			Agreement:     agreementFactor(len(res.Positions)),
+			MergeScore:    merge,
+			Relevance:     relevance,
+			HostIntent:    host,
+			Freshness:     freshness,
+			Final:         res.Score,
+		}
 		out = append(out, *res)
 	}
 	sort.SliceStable(out, func(i, j int) bool {
@@ -133,6 +149,28 @@ func score(res *models.Result, weights map[string]float64) float64 {
 		total += weight / float64(position)
 	}
 	return total
+}
+
+// engineWeightProduct is the configured-weight half of the merge weight, kept
+// apart from authority so a breakdown can say "this engine is trusted" without
+// confusing it with "this engine was configured heavier".
+func engineWeightProduct(res *models.Result, weights map[string]float64) float64 {
+	product := 1.0
+	for _, name := range res.Engines {
+		if w, ok := weights[name]; ok {
+			product *= w
+		}
+	}
+	return product
+}
+
+// authorityProduct is the built-in trust tier half of the merge weight.
+func authorityProduct(res *models.Result) float64 {
+	product := 1.0
+	for _, name := range res.Engines {
+		product *= authority(name)
+	}
+	return product
 }
 
 // engineWeights reads the configured weight of every engine.

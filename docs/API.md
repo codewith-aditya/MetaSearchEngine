@@ -66,6 +66,10 @@ All parameters are read from the query string (`GET`) or the form body (`POST`,
 | `time_range` | enum | *(none)* | `day`, `week`, `month`, `year`. Anything else → 400. Forwarded only to engines with time-range support. |
 | `safesearch` | `0`/`1`/`2` | `search.safe_search` (0) | 0 off, 1 moderate, 2 strict. An out-of-range value is **silently ignored** (the instance default is used), not an error. |
 | `format` | enum | negotiated | `html`, `json`, `csv`, `rss` (case-insensitive). Omitted → content negotiation on `Accept`: `application/json` → json, `text/csv` → csv, `application/rss+xml` or `application/atom+xml` → rss, anything else → html. A format that is not listed in `search.formats` → 403. |
+| `include_domains` | list | — | Keep only results whose host is one of these domains, or a subdomain of one. Comma- or space-separated; a bare domain, `www.example.com` and `https://example.com/page` are all accepted. A list that matches nothing returns an empty `results` array, not an error. |
+| `exclude_domains` | list | — | Drop results on these hosts and their subdomains. Wins over `include_domains` when a host appears in both. Same syntax. |
+| `explain` | bool | off | `1`/`true` attaches `score_breakdown` to every result and a `query_understanding` block to the response; `0`/`false`/absent keeps the payload clean. |
+| `strict_engines` | bool | on | `1` (default) makes an unknown name in `engines` a 400. `strict_engines=0` ignores unknown names instead, which is SearXNG's lenient behaviour and keeps a shared client working against a smaller instance. |
 
 ### Query language
 
@@ -211,6 +215,8 @@ Top level:
 | `suggestions` | array | Strings; related queries. |
 | `timings` | array | `{engine, total, load}` in **seconds**. |
 | `unresponsive_engines` | array of pairs | `[["stackoverflow","timeout"], …]`. A failing engine never fails the query. |
+| `query_understanding` | object | Only with `explain=1`: `{query, terms, language, categories, engines, time_range, years, include_domains, exclude_domains, pageno, safesearch}` — exactly what the ranking was given. |
+| `score_breakdown` | object (per result) | Only with `explain=1`: `{weight_product, authority, agreement, merge_score, relevance, host_intent, freshness, final}`. `final` is the published `score`; the rest multiply up to it. |
 
 Per result:
 
@@ -264,6 +270,42 @@ multi-engine query (`q=golang goroutine scheduler`) — note `engines`,
   "category": "general"
 }
 ```
+
+### Why is this result first? (`explain=1`)
+
+```bash
+curl -s 'http://127.0.0.1:8888/search?q=best+laptop+2025&format=json&explain=1' | jq '.results[0] | {url, score, score_breakdown}'
+```
+
+```json
+{
+  "url": "https://www.laptopmag.com/reviews/best-laptop",
+  "score": 8.959,
+  "score_breakdown": {
+    "weight_product": 1.15,
+    "authority": 0.715,
+    "agreement": 3.322,
+    "merge_score": 7.056,
+    "relevance": 1.38,
+    "host_intent": 1,
+    "freshness": 0.92,
+    "final": 8.959
+  }
+}
+```
+
+Read it as: three engines returned this page (`agreement: 3.322`), two of them are
+in the trusted tier and one is a long-tail index (`authority: 0.715`), the page
+carries both ranking terms with 2025 in the title (`relevance: 1.38`), and it has
+no publication date, so freshness can neither help nor hurt much (`0.92`). A
+result that is only first because one large engine said so shows `agreement: 1`
+and a high `authority` instead.
+
+The arithmetic is the ranking's own: `final = merge_score × relevance ×
+host_intent × freshness`, and `merge_score = weight_product × authority ×
+agreement ÷ position`. A result that wins on three engines agreeing shows
+`agreement: 2.58` and says so. Section [RANKING.md](RANKING.md) explains what each
+number is for.
 
 ## CSV
 
@@ -543,5 +585,7 @@ curl -s 'http://127.0.0.1:8888/healthz'
 * Per-engine timeouts (`outgoing.request_timeout`) and a whole-query budget
   (`outgoing.max_request_timeout`) apply; slow engines simply land in
   `unresponsive_engines`.
-* There is no limiter, no preferences endpoint and no autocomplete — see
-  `ARCHITECTURE.md` section 12 for the deliberately missing pieces.
+* The per-client limiter is **off by default** (`server.limiter: false`). When it
+  is enabled, a client over its budget gets 429 and `/limiter_token` starts
+  issuing address-bound tokens; `/preferences` and `/autocompleter` exist either
+  way. See `ARCHITECTURE.md` section 12 for what is deliberately missing.
