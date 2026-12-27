@@ -12,7 +12,6 @@
 <p align="center">
   <img alt="Go" src="https://img.shields.io/badge/Go-1.27-00ADD8?logo=go&amp;logoColor=white">
   <img alt="Tests" src="https://img.shields.io/badge/tests-2%2C728%20passing-2ea043">
-  <img alt="Lines of code" src="https://img.shields.io/badge/loc-121k%20lines-30363d">
   <img alt="Engines" src="https://img.shields.io/badge/engines-193%20configured%20%C2%B7%20169%20enabled-4f46e5">
   <img alt="Languages" src="https://img.shields.io/badge/languages-61%20UI%20%C2%B7%20110%20search-7c3aed">
   <img alt="Licence" src="https://img.shields.io/badge/licence-AGPL--3.0-blueviolet">
@@ -44,7 +43,6 @@ $ curl -s 'http://127.0.0.1:8888/search?q=raft+consensus&format=json' | jq '.res
 | **Engines** | 193 configured · 169 enabled by default · 171 adapters |
 | **Languages** | 61 UI locales with plurals and formats · 110 search languages |
 | **Tests** | 2,728 cases (1,346 test functions), `go vet` clean, `gofmt` clean |
-| **Size** | 121k lines of Go: 65k production, 56k tests |
 | **Licence** | AGPL-3.0-or-later (see [Why not MIT](#licence)) |
 
 ---
