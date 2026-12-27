@@ -1,0 +1,730 @@
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html lang="en">
+<head>
+<title>Debian -- Package Search Results -- json</title>
+<link rev="made" href="mailto:webmaster@debian.org">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="Author" content="Debian Webmaster, webmaster@debian.org">
+<meta name="Description" content="">
+<meta name="Keywords" content="Debian,  ">
+
+
+<link href="/debpkg.css" rel="stylesheet" type="text/css" media="all">
+
+<script src="/packages.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="header">
+   <div id="upperheader">
+
+   <div id="logo">
+  <!-- very Debian specific use of the logo stuff -->
+<a href="https://www.debian.org/"><img src="/Pics/openlogo-50.png" alt="Debian" with="50" height="61"></a>
+</div> <!-- end logo -->
+<p class="hidecss"><a href="#inner">skip the navigation</a></p>
+<p class="section"><a href="/">Packages</a></p>
+</div> <!-- end upperheader -->
+<!-- navbar -->
+<div id="navbar">
+<ul>
+   <li><a href="https://www.debian.org/intro/about">About Debian</a></li>
+   <li><a href="https://www.debian.org/distrib/">Getting Debian</a></li>
+   <li><a href="https://www.debian.org/support">Support</a></li>
+   <li><a href="https://www.debian.org/devel/">Developers'&nbsp;Corner</a></li>
+</ul>
+</div> <!-- end navbar -->
+
+<div id="pnavbar">
+ &nbsp;&#x2F; <a href="/" title="Debian Packages Homepage">Packages</a>
+
+ &#x2F; Package Search Results 
+
+</div> <!-- end navbar -->
+
+</div> <!-- end header -->
+<div id="content">
+
+
+<form method="GET" action="/search">
+<div id="hpacketsearch">
+
+
+<input type="hidden" name="suite" value="all">
+<input type="hidden" name="section" value="all">
+<input type="hidden" name="arch" value="any">
+
+<input type="submit" value="Search">
+<select size="1" name="searchon">
+<option value="names" selected="selected">
+package names</option>
+<option value="all" >descriptions</option>
+<option value="sourcenames" >source package names</option>
+<option value="contents" >package contents</option>
+</select>
+<input type="text" size="30" name="keywords" value="json" id="kw">
+<span style="font-size: 60%"><a href="/">all options</a></span>
+</div> <!-- end hpacketsearch -->
+</form>
+
+
+<div id="psearchsug">
+
+
+<p>Limit to suite:
+
+	
+	[<a href="/search?suite=bullseye&amp;searchon=names&amp;keywords=json">bullseye</a>]
+	
+
+	
+	[<a href="/search?suite=bullseye-updates&amp;searchon=names&amp;keywords=json">bullseye-updates</a>]
+	
+
+	
+	[<a href="/search?suite=bullseye-backports&amp;searchon=names&amp;keywords=json">bullseye-backports</a>]
+	
+
+	
+	[<a href="/search?suite=bookworm&amp;searchon=names&amp;keywords=json">bookworm</a>]
+	
+
+	
+	[<a href="/search?suite=bookworm-updates&amp;searchon=names&amp;keywords=json">bookworm-updates</a>]
+	
+
+	
+	[<a href="/search?suite=bookworm-backports&amp;searchon=names&amp;keywords=json">bookworm-backports</a>]
+	
+
+	
+	[<a href="/search?suite=trixie&amp;searchon=names&amp;keywords=json">trixie</a>]
+	
+
+	
+	[<a href="/search?suite=trixie-updates&amp;searchon=names&amp;keywords=json">trixie-updates</a>]
+	
+
+	
+	[<a href="/search?suite=trixie-backports&amp;searchon=names&amp;keywords=json">trixie-backports</a>]
+	
+
+	
+	[<a href="/search?suite=forky&amp;searchon=names&amp;keywords=json">forky</a>]
+	
+
+	
+	[<a href="/search?suite=sid&amp;searchon=names&amp;keywords=json">sid</a>]
+	
+
+	
+	[<a href="/search?suite=experimental&amp;searchon=names&amp;keywords=json">experimental</a>]
+	
+
+
+
+<p>Limit to a architecture:
+
+   
+   [<a href="/search?suite=all&amp;arch=alpha&amp;searchon=names&amp;keywords=json">alpha</a>]
+   
+
+   
+   [<a href="/search?suite=all&amp;arch=amd64&amp;searchon=names&amp;keywords=json">amd64</a>]
+   
+
+   
+   [<a href="/search?suite=all&amp;arch=arm&amp;searchon=names&amp;keywords=json">arm</a>]
+   
+
+   
+   [<a href="/search?suite=all&amp;arch=arm64&amp;searchon=names&amp;keywords=json">arm64</a>]
+   
+
+   
+   [<a href="/search?suite=all&amp;arch=armel&amp;searchon=names&amp;keywords=json">armel</a>]
+   
+
+   
+   [<a href="/search?suite=all&amp;arch=armhf&amp;searchon=names&amp;keywords=json">armhf</a>]
+   
+
+   
+   [<a href="/search?suite=all&amp;arch=avr32&amp;searchon=names&amp;keywords=json">avr32</a>]
+   
+
+   
+   [<a href="/search?suite=all&amp;arch=hppa&amp;searchon=names&amp;keywords=json">hppa</a>]
+   
+
+   
+   [<a href="/search?suite=all&amp;arch=hurd-i386&amp;searchon=names&amp;keywords=json">hurd-i386</a>]
+   
+
+   
+   [<a href="/search?suite=all&amp;arch=i386&amp;searchon=names&amp;keywords=json">i386</a>]
+   
+
+   
+   [<a href="/search?suite=all&amp;arch=ia64&amp;searchon=names&amp;keywords=json">ia64</a>]
+   
+
+   
+   [<a href="/search?suite=all&amp;arch=kfreebsd-amd64&amp;searchon=names&amp;keywords=json">kfreebsd-amd64</a>]
+   
+
+   
+   [<a href="/search?suite=all&amp;arch=kfreebsd-i386&amp;searchon=names&amp;keywords=json">kfreebsd-i386</a>]
+   
+
+   
+   [<a href="/search?suite=all&amp;arch=loong64&amp;searchon=names&amp;keywords=json">loong64</a>]
+   
+
+   
+   [<a href="/search?suite=all&amp;arch=m68k&amp;searchon=names&amp;keywords=json">m68k</a>]
+   
+
+   
+   [<a href="/search?suite=all&amp;arch=mips&amp;searchon=names&amp;keywords=json">mips</a>]
+   
+
+   
+   [<a href="/search?suite=all&amp;arch=mips64el&amp;searchon=names&amp;keywords=json">mips64el</a>]
+   
+
+   
+   [<a href="/search?suite=all&amp;arch=mipsel&amp;searchon=names&amp;keywords=json">mipsel</a>]
+   
+
+   
+   [<a href="/search?suite=all&amp;arch=powerpc&amp;searchon=names&amp;keywords=json">powerpc</a>]
+   
+
+   
+   [<a href="/search?suite=all&amp;arch=powerpcspe&amp;searchon=names&amp;keywords=json">powerpcspe</a>]
+   
+
+   
+   [<a href="/search?suite=all&amp;arch=ppc64&amp;searchon=names&amp;keywords=json">ppc64</a>]
+   
+
+   
+   [<a href="/search?suite=all&amp;arch=ppc64el&amp;searchon=names&amp;keywords=json">ppc64el</a>]
+   
+
+   
+   [<a href="/search?suite=all&amp;arch=riscv64&amp;searchon=names&amp;keywords=json">riscv64</a>]
+   
+
+   
+   [<a href="/search?suite=all&amp;arch=s390&amp;searchon=names&amp;keywords=json">s390</a>]
+   
+
+   
+   [<a href="/search?suite=all&amp;arch=s390x&amp;searchon=names&amp;keywords=json">s390x</a>]
+   
+
+   
+   [<a href="/search?suite=all&amp;arch=sh4&amp;searchon=names&amp;keywords=json">sh4</a>]
+   
+
+   
+   [<a href="/search?suite=all&amp;arch=sparc&amp;searchon=names&amp;keywords=json">sparc</a>]
+   
+
+   
+   [<a href="/search?suite=all&amp;arch=sparc64&amp;searchon=names&amp;keywords=json">sparc64</a>]
+   
+
+   
+   [<a href="/search?suite=all&amp;arch=x32&amp;searchon=names&amp;keywords=json">x32</a>]
+   
+
+
+
+</div>
+
+
+<!-- messages.tmpl -->
+<div id="psearchres">
+
+
+<p>You have searched for packages that names contain <em>json</em> in all suites, all sections, and all architectures.
+
+
+Found <strong>11</strong> matching packages.</p>
+
+
+
+
+<div class="note">
+<p>
+Your keyword was too generic, for optimizing reasons some results might have been suppressed.<br>Please consider using a longer keyword or more keywords.</p>
+</div>
+
+
+
+
+
+  
+
+
+  <h3>Package json-glib-tools</h3>
+  <ul>
+  
+    <li class="bullseye"><a class="resultlink" href="/bullseye/json-glib-tools">bullseye (oldoldstable)</a> (devel):
+	GLib JSON manipulation library (tools)
+    
+      <br>1.6.2-1: amd64 arm64 armhf i386
+    
+    
+    </li>
+  
+    <li class="bookworm"><a class="resultlink" href="/bookworm/json-glib-tools">bookworm (oldstable)</a> (devel):
+	GLib JSON manipulation library (tools)
+    
+      <br>1.6.6-1: amd64 arm64 armel armhf i386 mips64el mipsel ppc64el s390x
+    
+    
+    </li>
+  
+    <li class="trixie"><a class="resultlink" href="/trixie/json-glib-tools">trixie (stable)</a> (devel):
+	GLib JSON manipulation library (tools)
+    
+      <br>1.10.6+ds-2: amd64 arm64 armel armhf i386 ppc64el riscv64 s390x
+    
+    
+    </li>
+  
+    <li class="forky"><a class="resultlink" href="/forky/json-glib-tools">forky (testing)</a> (devel):
+	GLib JSON manipulation library (tools)
+    
+      <br>1.10.8+ds-2+b1: amd64 arm64 armhf i386 loong64 ppc64el riscv64 s390x
+    
+    
+    </li>
+  
+    <li class="sid"><a class="resultlink" href="/sid/json-glib-tools">sid (unstable)</a> (devel):
+	GLib JSON manipulation library (tools)
+    
+      <br>1.10.8+ds-2+b1: alpha amd64 arm64 armhf hppa i386 loong64 m68k ppc64 ppc64el riscv64 s390x sh4 sparc64 x32
+    
+      <br>1.8.0-2+b1 [<a href="https://www.ports.debian.org/"><strong class="pmarker" title="ports of packages to architectures not yet or not anymore available in Debian">debports</strong></a>]: ia64
+    
+    
+    </li>
+  
+  </ul>
+
+  <h3>Package json-glib-tools-dbgsym</h3>
+  <ul>
+  
+    <li class="sid"><a class="resultlink" href="/sid/json-glib-tools-dbgsym">sid (unstable)</a> (debug):
+	debug symbols for json-glib-tools
+    
+      <br>1.10.8+ds-2+b1 [<a href="https://www.ports.debian.org/"><strong class="pmarker" title="ports of packages to architectures not yet or not anymore available in Debian">debports</strong></a>]: alpha hppa m68k ppc64 sh4 sparc64 x32
+    
+      <br>1.10.8+ds-2 [<a href="https://www.ports.debian.org/"><strong class="pmarker" title="ports of packages to architectures not yet or not anymore available in Debian">debports</strong></a>]: loong64
+    
+      <br>1.8.0-2+b1 [<a href="https://www.ports.debian.org/"><strong class="pmarker" title="ports of packages to architectures not yet or not anymore available in Debian">debports</strong></a>]: ia64
+    
+      <br>1.6.6-1 [<a href="https://www.ports.debian.org/"><strong class="pmarker" title="ports of packages to architectures not yet or not anymore available in Debian">debports</strong></a>]: riscv64
+    
+    
+    </li>
+  
+  </ul>
+
+  <h3>Package json-schema-test-suite</h3>
+  <ul>
+  
+    <li class="bullseye"><a class="resultlink" href="/bullseye/json-schema-test-suite">bullseye (oldoldstable)</a> (devel):
+	Language agnostic test suite for the JSON Schema specifications
+    
+      <br>2.0.0-1.1: all
+    
+    
+    </li>
+  
+    <li class="bookworm"><a class="resultlink" href="/bookworm/json-schema-test-suite">bookworm (oldstable)</a> (devel):
+	Language agnostic test suite for the JSON Schema specifications
+    
+      <br>2.0.0-1.1: all
+    
+    
+    </li>
+  
+    <li class="trixie"><a class="resultlink" href="/trixie/json-schema-test-suite">trixie (stable)</a> (devel):
+	Language agnostic test suite for the JSON Schema specifications
+    
+      <br>2.0.0-1.1: all
+    
+    
+    </li>
+  
+    <li class="forky"><a class="resultlink" href="/forky/json-schema-test-suite">forky (testing)</a> (devel):
+	Language agnostic test suite for the JSON Schema specifications
+    
+      <br>2.0.0-1.1: all
+    
+    
+    </li>
+  
+    <li class="sid"><a class="resultlink" href="/sid/json-schema-test-suite">sid (unstable)</a> (devel):
+	Language agnostic test suite for the JSON Schema specifications
+    
+      <br>2.0.0-1.1: all
+    
+    
+    </li>
+  
+  </ul>
+
+  <h3>Package json-test-data</h3>
+  <ul>
+  
+    <li class="forky"><a class="resultlink" href="/forky/json-test-data">forky (testing)</a> (libdevel):
+	JSON for Modern C++, Test data package
+    
+      <br>3.2.0-3: all
+    
+    
+    </li>
+  
+    <li class="sid"><a class="resultlink" href="/sid/json-test-data">sid (unstable)</a> (libdevel):
+	JSON for Modern C++, Test data package
+    
+      <br>3.2.0-3: all
+    
+    
+    </li>
+  
+  </ul>
+
+  <h3>Package json2file-go</h3>
+  <ul>
+  
+    <li class="bullseye"><a class="resultlink" href="/bullseye/json2file-go">bullseye (oldoldstable)</a> (net):
+	simple web server that stores JSON files sent by WebHooks
+    
+      <br>1.14+b6: amd64 arm64 armhf i386
+    
+    
+    </li>
+  
+    <li class="bookworm"><a class="resultlink" href="/bookworm/json2file-go">bookworm (oldstable)</a> (net):
+	simple web server that stores JSON files sent by WebHooks
+    
+      <br>1.15+b7: amd64
+    
+      <br>1.15+b6: arm64 armel armhf i386 mips64el mipsel ppc64el s390x
+    
+    
+    </li>
+  
+    <li class="trixie"><a class="resultlink" href="/trixie/json2file-go">trixie (stable)</a> (net):
+	simple web server that stores JSON files sent by WebHooks
+    
+      <br>1.15+b19: amd64
+    
+      <br>1.15+b18: arm64 armel armhf i386 ppc64el s390x
+    
+      <br>1.15+b12: riscv64
+    
+    
+    </li>
+  
+    <li class="forky"><a class="resultlink" href="/forky/json2file-go">forky (testing)</a> (net):
+	simple web server that stores JSON files sent by WebHooks
+    
+      <br>1.15+b22: amd64
+    
+      <br>1.15+b21: arm64 armhf i386 ppc64el s390x
+    
+      <br>1.15+b15: riscv64
+    
+      <br>1.15+b2: loong64
+    
+    
+    </li>
+  
+    <li class="sid"><a class="resultlink" href="/sid/json2file-go">sid (unstable)</a> (net):
+	simple web server that stores JSON files sent by WebHooks
+    
+      <br>1.15+b22: amd64
+    
+      <br>1.15+b21: arm64 armhf i386 ppc64el s390x
+    
+      <br>1.15+b15: riscv64
+    
+      <br>1.15+b14 [<a href="https://www.ports.debian.org/"><strong class="pmarker" title="ports of packages to architectures not yet or not anymore available in Debian">debports</strong></a>]: alpha ppc64 sparc64 x32
+    
+      <br>1.15+b6 [<a href="https://www.ports.debian.org/"><strong class="pmarker" title="ports of packages to architectures not yet or not anymore available in Debian">debports</strong></a>]: loong64
+    
+    
+    </li>
+  
+  </ul>
+
+  <h3>Package json2file-go-dbgsym</h3>
+  <ul>
+  
+    <li class="sid"><a class="resultlink" href="/sid/json2file-go-dbgsym">sid (unstable)</a> (debug):
+	debug symbols for json2file-go
+    
+      <br>1.15+b14 [<a href="https://www.ports.debian.org/"><strong class="pmarker" title="ports of packages to architectures not yet or not anymore available in Debian">debports</strong></a>]: ppc64
+    
+      <br>1.15+b6 [<a href="https://www.ports.debian.org/"><strong class="pmarker" title="ports of packages to architectures not yet or not anymore available in Debian">debports</strong></a>]: loong64 riscv64
+    
+    
+    </li>
+  
+  </ul>
+
+  <h3>Package jsonlint</h3>
+  <ul>
+  
+    <li class="bullseye"><a class="resultlink" href="/bullseye/jsonlint">bullseye (oldoldstable)</a> (php):
+	validating parser of JSON data structures
+    
+      <br>1.8.3-2: all
+    
+    
+    </li>
+  
+    <li class="bookworm"><a class="resultlink" href="/bookworm/jsonlint">bookworm (oldstable)</a> (php):
+	validating parser of JSON data structures
+    
+      <br>1.9.0-1: all
+    
+    
+    </li>
+  
+    <li class="trixie"><a class="resultlink" href="/trixie/jsonlint">trixie (stable)</a> (php):
+	validating parser of JSON data structures
+    
+      <br>1.11.0-2: all
+    
+    
+    </li>
+  
+    <li class="forky"><a class="resultlink" href="/forky/jsonlint">forky (testing)</a> (php):
+	validating parser of JSON data structures
+    
+      <br>1.12.5-1: all
+    
+    
+    </li>
+  
+    <li class="sid"><a class="resultlink" href="/sid/jsonlint">sid (unstable)</a> (php):
+	validating parser of JSON data structures
+    
+      <br>1.12.5-1: all
+    
+    
+    </li>
+  
+  </ul>
+
+  <h3>Package jsonnet</h3>
+  <ul>
+  
+    <li class="bullseye"><a class="resultlink" href="/bullseye/jsonnet">bullseye (oldoldstable)</a> (devel):
+	data templating language
+    
+      <br>0.17.0+ds-2: amd64 arm64 armhf i386
+    
+    
+    </li>
+  
+    <li class="bookworm"><a class="resultlink" href="/bookworm/jsonnet">bookworm (oldstable)</a> (devel):
+	data templating language
+    
+      <br>0.18.0+ds-3+b2: amd64 arm64 armel armhf i386 ppc64el
+    
+    
+    </li>
+  
+    <li class="trixie"><a class="resultlink" href="/trixie/jsonnet">trixie (stable)</a> (devel):
+	data templating language
+    
+      <br>0.20.0+ds-3.1: amd64 arm64 armel armhf i386 ppc64el riscv64
+    
+    
+    </li>
+  
+    <li class="forky"><a class="resultlink" href="/forky/jsonnet">forky (testing)</a> (devel):
+	data templating language
+    
+      <br>0.22.0+ds-1: amd64 arm64 armhf i386 loong64 ppc64el riscv64 s390x
+    
+    
+    </li>
+  
+    <li class="sid"><a class="resultlink" href="/sid/jsonnet">sid (unstable)</a> (devel):
+	data templating language
+    
+      <br>0.22.0+ds-1: alpha amd64 arm64 armhf hppa i386 loong64 m68k ppc64 ppc64el riscv64 s390x sh4 sparc64 x32
+    
+      <br>0.12.1+ds-1 [<a href="https://www.ports.debian.org/"><strong class="pmarker" title="ports of packages to architectures not yet or not anymore available in Debian">debports</strong></a>]: ia64
+    
+    
+    </li>
+  
+  </ul>
+
+  <h3>Package jsonnet-dbgsym</h3>
+  <ul>
+  
+    <li class="sid"><a class="resultlink" href="/sid/jsonnet-dbgsym">sid (unstable)</a> (debug):
+	debug symbols for jsonnet
+    
+      <br>0.22.0+ds-1 [<a href="https://www.ports.debian.org/"><strong class="pmarker" title="ports of packages to architectures not yet or not anymore available in Debian">debports</strong></a>]: alpha hppa m68k ppc64 sh4 sparc64 x32
+    
+      <br>0.20.0+ds-3.3+b1 [<a href="https://www.ports.debian.org/"><strong class="pmarker" title="ports of packages to architectures not yet or not anymore available in Debian">debports</strong></a>]: loong64
+    
+      <br>0.18.0+ds-3+b2 [<a href="https://www.ports.debian.org/"><strong class="pmarker" title="ports of packages to architectures not yet or not anymore available in Debian">debports</strong></a>]: riscv64
+    
+      <br>0.12.1+ds-1 [<a href="https://www.ports.debian.org/"><strong class="pmarker" title="ports of packages to architectures not yet or not anymore available in Debian">debports</strong></a>]: ia64
+    
+    
+    </li>
+  
+  </ul>
+
+  <h3>Package jsonschema-jv</h3>
+  <ul>
+  
+    <li class="trixie"><a class="resultlink" href="/trixie/jsonschema-jv">trixie (stable)</a> (devel):
+	JSONSchema Validation using Go (program)
+    
+      <br>5.3.1-2+b4: amd64 arm64 armel armhf i386 ppc64el riscv64 s390x
+    
+    
+    </li>
+  
+    <li class="trixie-backports"><a class="resultlink" href="/trixie-backports/jsonschema-jv">trixie-backports</a> (devel):
+	JSONSchema Validation using Go (program)
+    
+      <br>6.0.2-4~bpo13+1: amd64 arm64 armel armhf i386 ppc64el riscv64 s390x
+    
+    
+    </li>
+  
+    <li class="forky"><a class="resultlink" href="/forky/jsonschema-jv">forky (testing)</a> (devel):
+	JSONSchema Validation using Go (program)
+    
+      <br>6.0.3-1: amd64 arm64 armhf i386 loong64 ppc64el riscv64 s390x
+    
+    
+    </li>
+  
+    <li class="sid"><a class="resultlink" href="/sid/jsonschema-jv">sid (unstable)</a> (devel):
+	JSONSchema Validation using Go (program)
+    
+      <br>6.0.3-1: amd64 arm64 armhf i386 loong64 ppc64el riscv64 s390x
+    
+      <br>6.0.2-4 [<a href="https://www.ports.debian.org/"><strong class="pmarker" title="ports of packages to architectures not yet or not anymore available in Debian">debports</strong></a>]: ppc64
+    
+      <br>5.3.1-2 [<a href="https://www.ports.debian.org/"><strong class="pmarker" title="ports of packages to architectures not yet or not anymore available in Debian">debports</strong></a>]: alpha sparc64 x32
+    
+    
+    </li>
+  
+  </ul>
+
+  <h3>Package jsonschema-jv-dbgsym</h3>
+  <ul>
+  
+    <li class="sid"><a class="resultlink" href="/sid/jsonschema-jv-dbgsym">sid (unstable)</a> (debug):
+	debug symbols for jsonschema-jv
+    
+      <br>6.0.2-4 [<a href="https://www.ports.debian.org/"><strong class="pmarker" title="ports of packages to architectures not yet or not anymore available in Debian">debports</strong></a>]: ppc64
+    
+      <br>5.3.1-2 [<a href="https://www.ports.debian.org/"><strong class="pmarker" title="ports of packages to architectures not yet or not anymore available in Debian">debports</strong></a>]: loong64
+    
+    
+    </li>
+  
+  </ul>
+
+
+
+
+
+
+
+
+</div>
+</div> <!-- end inner -->
+
+<div id="footer">
+
+
+<hr class="hidecss">
+<!--UdmComment-->
+<div id="pageLang">
+<div id="langSelector">
+<p>This page is also available in the following languages (How to set <a href="https://www.debian.org/intro/cn">the default document language</a>):</p>
+<div id="langContainer">
+
+<a href="/search?lang=bg&amp;suite=all&amp;searchon=names&amp;keywords=json" title="Bulgarian" hreflang="bg" lang="bg" rel="alternate">&#1041;&#1098;&#1083;&#1075;&#1072;&#1088;&#1089;&#1082;&#1080; (B&#601;lgarski)</a>
+
+<a href="/search?lang=de&amp;suite=all&amp;searchon=names&amp;keywords=json" title="German" hreflang="de" lang="de" rel="alternate">Deutsch</a>
+
+<a href="/search?lang=fi&amp;suite=all&amp;searchon=names&amp;keywords=json" title="Finnish" hreflang="fi" lang="fi" rel="alternate">suomi</a>
+
+<a href="/search?lang=fr&amp;suite=all&amp;searchon=names&amp;keywords=json" title="French" hreflang="fr" lang="fr" rel="alternate">fran&ccedil;ais</a>
+
+<a href="/search?lang=hu&amp;suite=all&amp;searchon=names&amp;keywords=json" title="Hungarian" hreflang="hu" lang="hu" rel="alternate">magyar</a>
+
+<a href="/search?lang=ja&amp;suite=all&amp;searchon=names&amp;keywords=json" title="Japanese" hreflang="ja" lang="ja" rel="alternate">&#26085;&#26412;&#35486; (Nihongo)</a>
+
+<a href="/search?lang=nl&amp;suite=all&amp;searchon=names&amp;keywords=json" title="Dutch" hreflang="nl" lang="nl" rel="alternate">Nederlands</a>
+
+<a href="/search?lang=pl&amp;suite=all&amp;searchon=names&amp;keywords=json" title="Polish" hreflang="pl" lang="pl" rel="alternate">polski</a>
+
+<a href="/search?lang=pt-br&amp;suite=all&amp;searchon=names&amp;keywords=json" title="Portuguese (Brasilia)" hreflang="pt-br" lang="pt-br" rel="alternate">Portugu&ecirc;s (br)</a>
+
+<a href="/search?lang=ru&amp;suite=all&amp;searchon=names&amp;keywords=json" title="Russian" hreflang="ru" lang="ru" rel="alternate">&#1056;&#1091;&#1089;&#1089;&#1082;&#1080;&#1081; (Russkij)</a>
+
+<a href="/search?lang=sk&amp;suite=all&amp;searchon=names&amp;keywords=json" title="Slovak" hreflang="sk" lang="sk" rel="alternate">slovensky</a>
+
+<a href="/search?lang=sv&amp;suite=all&amp;searchon=names&amp;keywords=json" title="Swedish" hreflang="sv" lang="sv" rel="alternate">svenska</a>
+
+<a href="/search?lang=tr&amp;suite=all&amp;searchon=names&amp;keywords=json" title="Turkish" hreflang="tr" lang="tr" rel="alternate">T&uuml;rk&ccedil;e</a>
+
+<a href="/search?lang=uk&amp;suite=all&amp;searchon=names&amp;keywords=json" title="Ukrainian" hreflang="uk" lang="uk" rel="alternate">&#1091;&#1082;&#1088;&#1072;&#1111;&#1085;&#1089;&#1100;&#1082;&#1072; (ukrajins'ka)</a>
+
+<a href="/search?lang=zh-cn&amp;suite=all&amp;searchon=names&amp;keywords=json" title="Chinese (China)" hreflang="zh-cn" lang="zh-cn" rel="alternate">&#20013;&#25991; (Zhongwen,&#31616;)</a>
+
+<a href="/search?lang=zh-tw&amp;suite=all&amp;searchon=names&amp;keywords=json" title="Chinese (Taiwan)" hreflang="zh-tw" lang="zh-tw" rel="alternate">&#20013;&#25991; (Zhongwen,&#32321;)</a>
+
+</div>
+</div>
+</div>
+<!--/UdmComment-->
+
+
+<hr class="hidecss">
+<div id="fineprint" class="bordertop">
+<div id="impressum">
+
+<p>See our <a href="https://www.debian.org/contact">contact page</a> to get in touch.</p>
+
+
+<p>
+Content Copyright &copy; 1997 - 2026 <a href="https://www.spi-inc.org/">SPI Inc.</a>; See <a href="https://www.debian.org/license">license terms</a>. Debian is a <a href="https://www.debian.org/trademark">trademark</a> of SPI Inc.
+ <a href="/about/">Learn more about this site</a>.</p>
+
+</div> <!-- end impressum -->
+
+<div id="sponsorfooter"><p>
+This service is sponsored by <a href="http://www.csail.mit.edu/">MIT Computer Science & Artificial Intelligence Lab</a>.</p></div>
+
+</div> <!-- end fineprint -->
+</div> <!-- end footer -->
+</body>
+</html>

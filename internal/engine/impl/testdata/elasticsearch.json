@@ -1,0 +1,46 @@
+{
+  "took": 7,
+  "timed_out": false,
+  "_shards": { "total": 1, "successful": 1, "skipped": 0, "failed": 0 },
+  "hits": {
+    "total": { "value": 3, "relation": "eq" },
+    "max_score": 1.4054651,
+    "hits": [
+      {
+        "_index": "docs",
+        "_id": "42",
+        "_score": 1.4054651,
+        "_source": {
+          "title": "Installing the widget",
+          "url": "https://docs.example.com/widget/install",
+          "body": "Run the installer, accept the licence and restart the service. <b>The widget</b> is then available on port 8080.",
+          "published": "2024-05-06T09:00:00Z",
+          "author": "Docs Team",
+          "category": "guide"
+        }
+      },
+      {
+        "_index": "docs",
+        "_id": "43",
+        "_score": 1.1098714,
+        "_source": {
+          "name": "Widget release notes",
+          "link": "https://docs.example.com/widget/releases",
+          "summary": "Version 2.1 adds a JSON output mode and fixes the timeout handling of long queries.",
+          "date": "2024-04-18",
+          "version": 2.1
+        }
+      },
+      {
+        "_index": "docs",
+        "_id": "44",
+        "_score": 0.9781234,
+        "_source": {
+          "headline": "Troubleshooting the widget",
+          "status": "open",
+          "views": 1289
+        }
+      }
+    ]
+  }
+}

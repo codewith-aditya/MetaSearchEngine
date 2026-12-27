@@ -24,8 +24,11 @@ import (
 	"metasucherengine/internal/suspension"
 )
 
-// maxConcurrent bounds how many engines are queried at the same time.
-const maxConcurrent = 16
+// maxConcurrent bounds how many engines are queried at the same time. It is
+// deliberately above the size of the biggest category (41 engines) so that one
+// query needs a single wave: with 16, a general search ran three sequential
+// waves and the slowest engine in each wave dominated the latency.
+const maxConcurrent = 64
 
 // Searcher owns the engine set and executes queries against it.
 type Searcher struct {

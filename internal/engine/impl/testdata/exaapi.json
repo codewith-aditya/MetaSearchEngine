@@ -1,0 +1,51 @@
+{
+  "requestId": "3f1c2a4e-8f0d-4f0e-9b6e-4b7d3c2a1e55",
+  "resolvedSearchType": "neural",
+  "results": [
+    {
+      "id": "https://pkg.go.dev/context",
+      "title": "context package - context - Go Packages",
+      "url": "https://pkg.go.dev/context",
+      "publishedDate": "2024-02-06T00:00:00.000Z",
+      "author": null,
+      "image": "https://pkg.go.dev/static/shared/icon/home.svg",
+      "favicon": "https://pkg.go.dev/static/shared/icon/favicon.ico",
+      "highlights": [
+        "Package context defines the Context type, which carries deadlines, cancellation signals, and other request-scoped values across API boundaries and between processes.",
+        "Do not store Contexts inside a struct type; instead, pass a Context explicitly to each function that needs it."
+      ],
+      "highlightScores": [0.4512, 0.3987],
+      "summary": null
+    },
+    {
+      "id": "https://go.dev/blog/context",
+      "title": "Go Concurrency Patterns: Context",
+      "url": "https://go.dev/blog/context",
+      "publishedDate": "2014-07-29T00:00:00.000Z",
+      "author": "Sameer Ajmani",
+      "image": null,
+      "favicon": "https://go.dev/images/favicon-gopher.png",
+      "highlights": [
+        "In Go servers, each incoming request is handled in its own goroutine. Request handlers often start additional goroutines to access backends such as databases and RPC services.",
+        "The context package makes it possible to pass request-scoped values, cancellation signals, and deadlines across API boundaries."
+      ],
+      "highlightScores": [0.4103, 0.3554],
+      "summary": null
+    },
+    {
+      "id": "https://gobyexample.com/context",
+      "title": "<b>Context</b> - Go by Example",
+      "url": "https://gobyexample.com/context",
+      "publishedDate": null,
+      "author": null,
+      "image": null,
+      "favicon": null,
+      "highlights": [
+        "A context.Context carries a deadline, a cancellation signal, and other values across API boundaries and between processes."
+      ],
+      "highlightScores": [0.3301],
+      "summary": null
+    }
+  ],
+  "costDollars": { "total": 0.005 }
+}

@@ -42,7 +42,7 @@
 
   <text x="252" y="148" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="62" font-weight="700" letter-spacing="-1.6" fill="url(#b-text)">MetaSearchEngine</text>
   <text x="254" y="192" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="23" fill="#94a3b8">One binary. Many engines. No tracking.</text>
-  <text x="254" y="236" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="17" fill="#a5b4fc">83 engines · 70 enabled · 20 locales · 816 tests</text>
+  <text x="254" y="236" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="17" fill="#a5b4fc">193 engines · 169 enabled · 20 locales · 1255 tests</text>
   <text x="254" y="272" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" fill="#64748b">Crafted by Tantra AI Labs</text>
   <rect x="72" y="246" width="150" height="3" rx="1.5" fill="url(#b-mark)" opacity="0.85"/>
 </svg>

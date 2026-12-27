@@ -1,0 +1,1536 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>golang - Fynd</title>
+    <meta name="description" content="Fynd Search Results - golang">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="Fynd" />
+    <link rel="manifest" href="/site.webmanifest" />
+<script>
+(() => {
+    const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+    let preference;
+    try {
+        preference = localStorage.getItem('fynd-theme');
+    } catch (error) {
+        // The toggle still works for this page when storage is unavailable.
+    }
+
+    const applyTheme = () => {
+        const dark = preference === 'dark' || (preference !== 'light' && systemTheme.matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        document.getElementById('fyndThemeToggle')?.setAttribute('aria-pressed', String(dark));
+    };
+
+    applyTheme();
+    systemTheme.addEventListener('change', applyTheme);
+    document.addEventListener('DOMContentLoaded', () => {
+        const toggle = document.getElementById('fyndThemeToggle');
+        applyTheme();
+        toggle.hidden = false;
+        toggle.addEventListener('click', () => {
+            preference = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+            applyTheme();
+            try {
+                localStorage.setItem('fynd-theme', preference);
+            } catch (error) {
+                // Keep the current page's theme if storage is unavailable.
+            }
+        });
+    });
+})();
+</script>
+<style>
+
+.body-no-search .tagline { margin-bottom: 18px; }
+.body-no-search .search-tabs { justify-content: center; margin: 0 0 10px; }
+.search-tabs a.active { color: var(--fynd-brand, #2CB47C); border-color: var(--fynd-brand, #2CB47C); }
+.body-no-search .trending-inline { margin-top: 26px; width: 95%; max-width: 540px; font-size: 13px; }
+.body-no-search .trending-inline h2 { display: block; margin: 0 0 12px; color: var(--fynd-muted, #666); font-size: 12px; font-weight: normal; }
+.body-no-search .trending-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.body-no-search .trending-inline .trending-links a { display: block; padding: 8px 12px; border: 1px solid var(--fynd-trending-border, #e5e5e5); border-radius: 18px; background: var(--fynd-trending-bg, #f7f7f7); color: var(--fynd-control-text, #444); line-height: 1.4; overflow-wrap: anywhere; transition: background-color .15s, border-color .15s; }
+.body-no-search .trending-inline .trending-links a:hover { background: var(--fynd-highlight, #edf8f2); border-color: var(--fynd-brand, #2CB47C); color: var(--fynd-accent, #238d61); text-decoration: none; }
+.body-no-search .trending-inline .trending-links a:focus-visible { outline: 2px solid var(--fynd-brand, #2CB47C); outline-offset: 3px; }
+.search-tabs{display:flex;gap:24px;margin:20px 8%;font:13px Arial,sans-serif}.search-tabs a{color:var(--fynd-secondary, #555);text-decoration:none;padding:8px 0;border-bottom:3px solid transparent}.search-tabs a.active{color:var(--fynd-brand, #2CB47C);border-color:var(--fynd-brand, #2CB47C)}
+.image-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:24px 18px;margin:24px 5%}.image-card{min-width:0}.image-frame{display:flex;align-items:center;justify-content:center;height:210px;background:#dedede;border-radius:12px;overflow:hidden;text-decoration:none;color:#555}.image-frame img{width:100%;height:100%;object-fit:contain}.image-title{display:block;margin:10px 0 7px;color:var(--fynd-image-text, #111);font-size:16px;text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.image-title:hover{text-decoration:underline}.image-site{display:flex;align-items:center;gap:7px;color:var(--fynd-muted, #666);font-size:13px;overflow:hidden}.image-site span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.image-site img{width:16px;height:16px;object-fit:contain;background-color:#dedede;border-radius:50%;flex-shrink:0}@media(max-width:520px){.image-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}.image-frame{height:155px}}
+
+    @font-face {
+        font-family: 'Roboto';
+        src: url('/fonts/Roboto/Roboto-Bold.ttf') format('truetype');
+        font-weight: 700;
+        font-style: normal;
+    }
+
+    html, body {
+        font-family: Arial, sans-serif;
+        margin: 20px 5px;
+        padding: 0 5px;
+        position: relative;
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+        overflow-x: hidden;
+    }
+
+    h1, .fynd-results-logo {
+        font-size: 5rem;
+        margin: 0 0 10px;
+        font-family: 'Roboto', sans-serif;
+        font-weight: bold;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+        color: var(--fynd-brand, #2CB47C); /* added green tint */
+    }
+
+    .header {
+        position: absolute;
+        top: 0;
+        right: 20px;
+        padding: 10px;
+        font-size: 14px;
+        background-color: var(--fynd-panel, #f9f9f9);
+        border: 1px solid var(--fynd-panel-border, #d0d0d0);
+        border-radius: 5px;
+    }
+
+    .header-mobile {
+        display: none;
+        margin-bottom: 20px;
+        padding: 10px;
+        background-color: var(--fynd-panel, #f9f9f9);
+        border: 1px solid var(--fynd-panel-border, #d0d0d0);
+        border-radius: 5px;
+        text-align: center;
+    }
+
+    .tagline {
+        text-align: center;
+        font-size: 16px;
+        font-weight: bold;
+        margin-bottom: 20px;
+    }
+
+    .result-item {
+        margin-bottom: 20px;
+        padding-left: 2%;
+        padding-right: 2%;
+    }
+
+    @media (min-width: 992px) {
+        .result-item {
+            padding-left: 10%;
+            padding-right: 40%;
+        }
+    }
+
+    .result-item a {
+        font-size: 16px;
+        text-decoration: none;
+        color: var(--fynd-link, #1a0dab);
+    }
+
+    .result-item a:hover {
+        text-decoration: underline;
+    }
+
+    .result-item .description {
+        font-size: 16px;
+        color: var(--fynd-description, #4d5156);
+    }
+
+    .result-item .url-container {
+        max-width: 65%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        display: block;
+    }
+
+    .result-item .url {
+        font-size: 12px;
+        color: var(--fynd-url, #006621);
+    }
+
+    .safe-control { display: flex; align-items: center; gap: 6px; font-size: 13px; white-space: nowrap; flex-shrink: 0; cursor: pointer; }
+    .search-tabs > a { flex-shrink: 0; }
+    .region-picker { position: relative; flex-shrink: 0; font: 13px Arial, sans-serif; color: var(--fynd-secondary, #555); text-align: left; }
+    .region-picker summary { display: flex; align-items: center; gap: 8px; max-width: 190px; padding: 8px 0; cursor: pointer; list-style: none; white-space: nowrap; }
+    .region-picker summary::-webkit-details-marker { display: none; }
+    .region-picker summary:focus-visible { outline: 2px solid var(--fynd-brand, #2CB47C); outline-offset: 4px; }
+    .region-picker summary span { font-size: 20px; line-height: 16px; }
+    .region-menu { position: absolute; z-index: 100; top: calc(100% + 4px); right: 0; display: flex; flex-direction: column; width: 230px; max-width: calc(100vw - 24px); max-height: min(360px, 60vh); overflow-y: auto; margin: 0; padding: 6px; box-sizing: border-box; border: 1px solid var(--fynd-menu-border, #ddd); border-radius: 10px; background: var(--fynd-surface, #fff); box-shadow: 0 6px 22px rgba(0,0,0,.15); }
+    .region-menu button { display: block; flex-shrink: 0; width: 100%; height: auto; min-height: 34px; margin: 0; padding: 8px 10px; border: 0; border-radius: 5px; background: transparent; color: var(--fynd-menu-text, #333); font: 13px Arial,sans-serif; line-height: 1.4; text-align: left; white-space: normal; cursor: pointer; }
+    .region-menu button:hover, .region-menu button:focus-visible { background: var(--fynd-highlight, #edf8f2); color: var(--fynd-accent, #238d61); }
+    .region-menu button.selected { background: var(--fynd-highlight, #edf8f2); color: var(--fynd-accent, #238d61); font-weight: bold; }
+    @media (max-width: 600px) { .region-picker summary { max-width: 140px; white-space: normal; } }
+    form.search-form input[type="text"] { flex: 1 1 120px; min-width: 0; width: auto; }
+    form.search-form {
+        display: flex;
+        gap: 10px;
+        width: 100%;
+        max-width: 500px;
+        justify-content: flex-start;
+    }
+
+/* Search results pages only */
+body:not(.body-no-search) form.search-form {
+    max-width: 600px;
+}
+
+    @media (min-width: 992px) {
+        form.search-form {
+            width: 80%;
+            padding-left: 8%;
+        }
+
+        .body-no-search form.search-form {
+            padding-left: 0;
+            width: 50%;
+        }
+    }
+
+    .searching-line {
+        font-size: 16px;
+        text-align: left;
+        margin-top: 10px;
+        padding-left: 0%;
+    }
+
+    @media (min-width: 992px) {
+        .searching-line {
+            font-size: 18px;
+            margin-top: 20px;
+            padding-left: 8%;
+        }
+    }
+
+.pagination{
+  display:inline-flex !important;
+  align-items:center;
+  gap:10px;
+}
+
+.pagination a{
+  margin:0 !important;
+}
+
+.pagination-dots{
+  display:inline-block;
+}
+
+    @media (min-width: 992px) {
+        .pagination {
+            padding-left: 8%;
+        }
+    }
+
+    input[type="text"], button {
+        height: 40px;
+    }
+
+    input[type="text"] {
+        flex-grow: 1;
+        padding: 0 10px;
+        width: 100%;
+        font-size: 13px;
+        font-weight: normal;
+        font-family: Arial, sans-serif;
+        border: 1px solid var(--fynd-input-border, #ccc);
+        border-radius: 5px;
+        line-height: 1.4;
+        outline: none;
+        box-sizing: border-box;
+    }
+
+    button {
+        padding: 0 15px;
+        font-size: 14px;
+        font-family: 'Roboto', sans-serif;
+        background-color: transparent;
+        color: var(--fynd-text, black);
+        border: 2px solid var(--fynd-text, black);
+        border-radius: 25px;
+        cursor: pointer;
+        white-space: nowrap;
+    }
+
+    button:hover {
+        border-color: var(--fynd-brand, #2CB47C);
+        color: var(--fynd-brand, #2CB47C);
+    }
+
+    .ban-button {
+        font-size: 12px;
+        padding: 0 6px;
+        height: 24px;
+        background-color: #d9534f;
+        color: white;
+        border: none;
+        cursor: pointer;
+        border-radius: 3px;
+        line-height: 24px;
+    }
+
+    .ban-button:hover {
+        background-color: #c9302c;
+    }
+
+    html:has(> body.body-no-search) {
+        margin: 0;
+        padding: 0;
+    }
+
+    .body-no-search {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        box-sizing: border-box;
+        min-height: 100vh;
+        min-height: 100dvh;
+        height: auto;
+        margin: 0;
+        padding: 24px 10px;
+    }
+
+    .trending-inline {
+        text-align: center;
+        font-size: 16px;
+        margin-top: 10px;
+    }
+
+    .trending-inline h2 {
+        display: inline;
+        font-weight: bold;
+        color: var(--fynd-trend-label, #00B7FF);
+        font-size: 16px; /* match the surrounding text */
+        margin-right: 5px;
+    }
+
+    .trending-inline a {
+        color: var(--fynd-link, #1a0dab);
+        text-decoration: none;
+    }
+
+    .trending-inline a:hover {
+        text-decoration: underline;
+    }
+
+    .status-message {
+        background-color: var(--fynd-status-bg, #f0f0f0);
+        border: 1px solid var(--fynd-panel-border, #d0d0d0);
+        padding: 10px;
+        margin-bottom: 20px;
+    }
+
+    .result-inner {
+        display: flex;
+        align-items: flex-start;
+        gap: 6px;
+        flex-wrap: nowrap;
+    }
+
+    .favicon-box {
+        width: 28px;
+        height: 28px;
+        min-width: 28px;
+        min-height: 28px;
+        margin-right: 6px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #dedede;
+        border: 1px solid var(--fynd-input-border, #ccc);            /* Circle border */
+        border-radius: 50%;                /* Make it a circle */
+        box-sizing: border-box;            /* Ensures border fits correctly */
+        align-self: center;
+    }
+
+    .favicon-icon {
+        width: 20px;
+        height: 20px;
+        vertical-align: middle;
+    }
+
+    .result-body {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .title-line {
+        font-size: 16px;
+        margin-bottom: 2px;
+        line-height: 1.2;
+        word-break: break-word;
+    }
+
+    .title-line .mobile-favicon {
+        display: none;
+        margin-right: 6px;
+    }
+
+    @media (max-width: 768px) {
+        .result-inner {
+            flex-direction: row;
+            align-items: flex-start;
+            flex-wrap: nowrap;
+        }
+
+        .favicon-box {
+            display: flex;
+        }
+
+        .title-line .mobile-favicon {
+            display: none;
+        }
+
+        body {
+            padding: 0 5px;
+            margin: 20px 5px;
+        }
+
+        .result-item {
+            padding-left: 2%;
+            padding-right: 2%;
+        }
+
+        form.search-form {
+            width: 95%;
+        }
+
+        .header {
+            display: none;
+        }
+
+        .header-mobile {
+            display: block;
+        }
+    }
+
+    @media (max-width: 480px) {
+        form.search-form {
+            width: 100%;
+            max-width: none;
+        }
+
+        input[type="text"] {
+            font-size: 14px;
+        }
+
+        button {
+            padding: 0 10px;
+        }
+    }
+
+.result-body .preview-img {
+    background-color: var(--fynd-media-bg, #dedede);
+    float: right;
+    width: 80px;        /* thumbnail width */
+    height: 60px;       /* smaller height */
+    margin-left: 8px;
+    margin-top: 14px;    /* NEW: add a little top padding */
+    margin-bottom: 4px;
+    border-radius: 6px;
+    border: 1px solid var(--fynd-preview-border, #eee);
+    object-fit: cover;
+    object-position: center;
+    max-width: none;
+    max-height: none;
+}
+
+@media (max-width: 992px) {
+    .result-body .preview-img {
+        float: none;
+        display: block;
+        width: 100%;
+        height: auto;   /* full width, auto height on mobile */
+        margin: 8px 0;
+    }
+}
+
+.search-tabs { align-items: center; flex-wrap: nowrap; }
+@media (max-width: 600px) {
+    .search-tabs { gap: 12px; margin-left: 2%; margin-right: 2%; }
+}
+
+.body-no-search { margin: 0; padding: 24px 10px; }
+/* FYND_NATIVE_GET_FORM_CSS_V4 */
+.fynd-search-controls { display: flex; flex-direction: column; width: 100%; }
+.body-no-search .fynd-search-controls { align-items: center; }
+.body-no-search .fynd-search-controls .search-form { order: 2; }
+.body-no-search .fynd-search-controls .search-tabs { order: 1; }
+.search-tabs .search-tab { flex-shrink: 0; height: auto; min-height: 36px; margin: 0; padding: 8px 0; border: 0; border-bottom: 3px solid transparent; border-radius: 0; background: transparent; color: var(--fynd-secondary, #555); font: inherit; cursor: pointer; }
+.search-tabs .search-tab.active { color: var(--fynd-brand, #2CB47C); border-bottom-color: var(--fynd-brand, #2CB47C); }
+.search-tabs .search-tab:hover { color: var(--fynd-accent, #238d61); }
+.search-tabs .search-tab:focus-visible, .search-tabs .filter-apply:focus-visible { outline: 2px solid var(--fynd-brand, #2CB47C); outline-offset: 3px; }
+.search-tabs .safe-control { margin-left: 0; }
+.body-no-search .search-tabs .safe-control { margin-left: 0; }
+.search-tabs .filter-apply { width: auto; height: auto; min-height: 30px; padding: 4px 8px; border: 1px solid var(--fynd-menu-border, #ddd); border-radius: 4px; background: var(--fynd-surface, white); color: var(--fynd-control-text, #444); font: inherit; cursor: pointer; }
+.region-picker summary #regionLabel, .region-picker summary #safeLabel { font-size: 13px; line-height: 1.4; }
+.region-menu .region-option { position: relative; display: flex; align-items: center; gap: 8px; flex-shrink: 0; padding: 8px 10px; border-radius: 5px; color: var(--fynd-menu-text, #333); font: 13px Arial,sans-serif; cursor: pointer; }
+.region-menu .region-option:hover, .region-menu .region-option:focus-within { background: var(--fynd-highlight, #edf8f2); color: var(--fynd-accent, #238d61); }
+.region-menu .region-option:has(input:checked) { background: var(--fynd-highlight, #edf8f2); color: var(--fynd-accent, #238d61); font-weight: bold; }
+/* Visually hide native radios while preserving form submission and keyboard access. */
+.region-menu .region-option input { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); clip-path: inset(50%); border: 0; white-space: nowrap; }
+.region-menu .region-option:focus-within { outline: 2px solid var(--fynd-brand, #2CB47C); outline-offset: -2px; }
+.safe-menu { width: 160px; }
+.fynd-filters-enhanced .filter-apply, .fynd-filters-enhanced .region-apply { display: none; }
+.region-menu .region-apply { position: sticky; bottom: 0; background: var(--fynd-highlight, #edf8f2); color: var(--fynd-accent, #238d61); font-weight: bold; }
+@media (max-width: 600px) {
+    .fynd-search-controls .search-tabs { flex-wrap: wrap; gap: 8px 12px; }
+    .search-tabs .safe-control { margin-left: 0; }
+    .body-no-search .search-tabs .safe-control { margin-left: 0; }
+}
+
+/* Keep every filter in the tab group rather than pushing it to the page edge. */
+.fynd-search-controls .search-tabs { justify-content: flex-start; }
+.body-no-search .fynd-search-controls .search-tabs { justify-content: center; }
+                            
+body:not(.body-no-search) .search-tabs {
+    margin-bottom: 10px;
+}
+
+body:not(.body-no-search) .searching-line {
+    margin-top: 10px;
+}                            
+
+
+/* FYND_SITE_NAV_CSS_V1 */
+.fynd-topbar {
+    position: absolute;
+    top: 0;
+    right: 12px;
+    left: 0;
+    justify-content: flex-end;
+    pointer-events: none;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+.fynd-topbar > * { pointer-events: auto; }
+.fynd-results-logo {
+    position: absolute;
+    top: 0;
+    right: calc(92% + 12px);
+    margin: 0;
+    font-size: 26px;
+    line-height: 40px;
+    text-decoration: none;
+}
+.fynd-theme-toggle {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    color: var(--fynd-secondary, #555);
+    font: 24px/1 Arial, sans-serif;
+}
+.fynd-theme-toggle[hidden],
+.fynd-theme-toggle .fynd-sun,
+.fynd-theme-toggle[aria-pressed="true"] .fynd-moon { display: none; }
+.fynd-theme-toggle[aria-pressed="true"] .fynd-sun { display: inline; }
+.fynd-theme-toggle:hover {
+    background: var(--fynd-highlight, #edf8f2);
+    color: var(--fynd-accent, #238d61);
+}
+.fynd-theme-toggle:focus-visible, .fynd-results-logo:focus-visible {
+    outline: 2px solid var(--fynd-brand, #2CB47C);
+    outline-offset: 2px;
+}
+.fynd-site-menu > summary { display: flex; align-items: center; justify-content: center; width: 44px; min-height: 44px; padding: 0; box-sizing: border-box; border-radius: 6px; color: var(--fynd-secondary, #555); }
+.fynd-site-menu > summary span { font-size: 28px; line-height: 1; }
+.fynd-site-menu > summary:hover, .fynd-site-menu[open] > summary { background: var(--fynd-highlight, #edf8f2); color: var(--fynd-accent, #238d61); }
+.fynd-site-menu .fynd-site-menu-links { width: 190px; max-width: calc(100vw - 40px); }
+.fynd-site-menu-links a { display: block; flex-shrink: 0; box-sizing: border-box; padding: 11px 10px; min-height: 44px; border-radius: 5px; color: var(--fynd-menu-text, #333); font: 13px/22px Arial, sans-serif; text-decoration: none; white-space: normal; }
+.fynd-site-menu-links a:hover, .fynd-site-menu-links a:focus-visible { background: var(--fynd-highlight, #edf8f2); color: var(--fynd-accent, #238d61); }
+.fynd-site-menu-links a:focus-visible { outline: 2px solid var(--fynd-brand, #2CB47C); outline-offset: -2px; }
+.fynd-legal-footer { box-sizing: border-box; width: 100%; margin-top: 30px; padding: 18px 10px 8px; text-align: center; font-size: .85rem; }
+.fynd-legal-links { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 22px; }
+.fynd-legal-links a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; color: var(--fynd-secondary, #555); text-decoration: none; }
+.fynd-legal-links a:hover { text-decoration: underline; }
+.fynd-legal-links a:focus-visible { outline: 2px solid var(--fynd-brand, #2CB47C); outline-offset: 3px; }
+.fynd-cdn-credit { margin-top: 8px; font-size: .8rem; color: var(--fynd-text, #000); }
+.fynd-cdn-credit a { color: inherit; text-decoration: underline; }
+body:not(.body-no-search) .fynd-legal-footer { border-top: 1px solid var(--fynd-menu-border, #ddd); }
+.body-no-search { position: relative; padding-top: 64px; padding-bottom: 100px; }
+.body-no-search .fynd-topbar { top: 12px; }
+.body-no-search .fynd-legal-footer { position: absolute; bottom: 12px; left: 0; margin-top: 0; }
+@media (max-width: 991px) {
+    body:not(.body-no-search) .fynd-search-controls .search-form { width: calc(100% - 56px); align-self: flex-start; }
+    body:not(.body-no-search) .fynd-topbar {
+        position: relative;
+        right: auto;
+        margin-bottom: 10px;
+    }
+    .fynd-results-logo {
+        position: static;
+        margin-right: auto;
+    }
+}
+
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    background: #14181d;
+    color: var(--fynd-text);
+    --fynd-brand: #54d59d;
+    --fynd-accent: #79e2b4;
+    --fynd-highlight: #20392f;
+    --fynd-panel: #20252b;
+    --fynd-trending-bg: #20252b;
+    --fynd-status-bg: #20252b;
+    --fynd-surface: #20252b;
+    --fynd-panel-border: #424c56;
+    --fynd-menu-border: #424c56;
+    --fynd-input-border: #687480;
+    --fynd-preview-border: #424c56;
+    --fynd-trending-border: #424c56;
+    --fynd-media-bg: #30373f;
+    --fynd-muted: #aab5bf;
+    --fynd-secondary: #bbc5ce;
+    --fynd-control-text: #d5dce3;
+    --fynd-menu-text: #d5dce3;
+    --fynd-image-text: #e8edf2;
+    --fynd-description: #c8d1da;
+    --fynd-link: #a9baff;
+    --fynd-url: #82dcb0;
+    --fynd-trend-label: #78d4ff;
+    --fynd-text: #e8edf2;
+}
+:root[data-theme="dark"] .search-form input[type="text"] {
+    background: var(--fynd-surface);
+    color: var(--fynd-text);
+}
+:root[data-theme="dark"] .search-form input::placeholder { color: var(--fynd-muted); }
+:root[data-theme="dark"] .pagination a { color: var(--fynd-link); }
+</style>
+
+<style>
+.fynd-search-controls .search-tabs { column-gap: 24px; }
+.fynd-search-controls .search-tabs > :is(.search-tab, #safePicker, #regionPicker) { margin-inline: 0; }
+@media (max-width: 600px) { .fynd-search-controls .search-tabs { column-gap: 12px; } }
+.search-tabs > :is(#safePicker, #regionPicker) { display: block; }
+.search-tabs > :is(#safePicker, #regionPicker) > summary { gap: 5px; }
+.search-tabs .fynd-filter-arrow { flex: none; width: 9px; height: 6px; background: currentColor; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+</style>
+<style>
+/* FYND_ANNUAL_HOLIDAY_LOGO_V1 */
+.body-no-search .fynd-holiday-logo {
+    position: relative;
+}
+.body-no-search .fynd-holiday-logo .fynd-holiday-sparkle {
+    position: absolute;
+    display: block;
+    font-family: Arial, sans-serif;
+    font-weight: normal;
+    line-height: 1;
+    text-shadow: none;
+    pointer-events: none;
+    user-select: none;
+    color: #d5a43c;
+}
+.body-no-search .fynd-holiday-logo .sparkle-1 { top: 4px; right: -20px; font-size: 22px; }
+.body-no-search .fynd-holiday-logo .sparkle-2 { top: -12px; right: 1px; font-size: 12px; color: #e2bb60; }
+.body-no-search .fynd-holiday-logo .sparkle-3 { top: 28px; right: -27px; font-size: 9px; color: #b6bdc4; }
+.body-no-search .fynd-holiday-logo .sparkle-4 { top: 12px; left: -19px; font-size: 13px; }
+.body-no-search .fynd-holiday-logo .sparkle-5 { top: 0; left: -7px; font-size: 7px; color: #b6bdc4; }
+:root[data-theme="dark"] .body-no-search .fynd-holiday-logo .fynd-holiday-sparkle { color: #ebc36d; }
+:root[data-theme="dark"] .body-no-search .fynd-holiday-logo .sparkle-2 { color: #edcf8d; }
+:root[data-theme="dark"] .body-no-search .fynd-holiday-logo .sparkle-3,
+:root[data-theme="dark"] .body-no-search .fynd-holiday-logo .sparkle-5 { color: #c4cbd1; }
+</style>
+</head>
+<body class="">
+
+<header class="fynd-topbar">
+        <a class="fynd-results-logo" aria-label="Fynd Home" href="/?region=global&amp;type=web&amp;safe=1">fynd</a>
+        <button type="button" class="fynd-theme-toggle" id="fyndThemeToggle"
+            aria-label="Dark mode" aria-pressed="false" title="Dark mode" hidden>
+        <span class="fynd-moon" aria-hidden="true">&#9790;</span>
+        <span class="fynd-sun" aria-hidden="true">&#9728;</span>
+    </button>
+    <details class="fynd-site-menu region-picker" id="siteMenu">
+        <summary aria-label="Open site navigation" title="Site navigation"><span aria-hidden="true">⋯</span></summary>
+        <nav class="region-menu fynd-site-menu-links" aria-label="Site navigation">
+            <a href="/?region=global&amp;type=web&amp;safe=1">Fynd Home</a>
+            <a href="/advertise/">Advertise</a>
+            <a href="/addurl/">Submit URL</a>
+            <a href="https://dev.fynd.bot/">Blog</a>
+            <a href="/feedback/">Feedback</a>
+        </nav>
+    </details>
+</header>
+
+<!-- FYND_NATIVE_GET_FORM_V4 -->
+<div class="fynd-search-controls">
+<form action="" method="get" class="search-form" id="searchForm">
+    <input type="text" id="searchQuery" name="search" placeholder="Search the web" aria-label="Search query" value="golang">
+    <!-- First submit button in DOM order: Enter preserves the current search type. -->
+    <button id="fyndSearchSubmit" type="submit" name="type" value="web">fynd</button>
+</form>
+<nav class="search-tabs" aria-label="Search type and filters">
+    <button form="searchForm" type="submit" name="type" value="web" data-search-tab class="search-tab active" aria-current="page">Web</button>
+    <button form="searchForm" type="submit" name="type" value="images" data-search-tab class="search-tab">Images</button>
+<details class="safe-control region-picker" id="safePicker">
+    <summary aria-label="Choose Safe Search setting" title="Choose Safe Search setting"><span id="safeLabel">SafeSearch On</span> <span class="fynd-filter-arrow" aria-hidden="true"></span></summary>
+    <div class="region-menu safe-menu" role="group" aria-label="Safe Search">
+        <label class="region-option"><input type="radio" form="searchForm" name="safe" value="1" data-safe-label="SafeSearch On" checked><span>On</span></label>
+        <label class="region-option"><input type="radio" form="searchForm" name="safe" value="0" data-safe-label="SafeSearch Off"><span>Off</span></label>
+        <button class="region-apply" type="submit" form="searchForm" name="type" value="web">Apply SafeSearch</button>
+    </div>
+</details>
+<details class="region-control region-picker" id="regionPicker">
+    <summary aria-label="Choose search region" title="Choose search region"><span id="regionLabel">Global</span> <span class="fynd-filter-arrow" aria-hidden="true"></span></summary>
+    <div class="region-menu" id="regionMenu" role="group" aria-label="Search region">
+                <label class="region-option">
+            <input type="radio" form="searchForm" name="region" value="global" data-region-label="Global" checked>
+            <span>Global</span>
+        </label>
+                <label class="region-option">
+            <input type="radio" form="searchForm" name="region" value="us" data-region-label="United States">
+            <span>United States</span>
+        </label>
+                <label class="region-option">
+            <input type="radio" form="searchForm" name="region" value="gb" data-region-label="United Kingdom">
+            <span>United Kingdom</span>
+        </label>
+                <label class="region-option">
+            <input type="radio" form="searchForm" name="region" value="ca" data-region-label="Canada">
+            <span>Canada</span>
+        </label>
+                <label class="region-option">
+            <input type="radio" form="searchForm" name="region" value="au" data-region-label="Australia">
+            <span>Australia</span>
+        </label>
+                <label class="region-option">
+            <input type="radio" form="searchForm" name="region" value="nz" data-region-label="New Zealand">
+            <span>New Zealand</span>
+        </label>
+                <label class="region-option">
+            <input type="radio" form="searchForm" name="region" value="ie" data-region-label="Ireland">
+            <span>Ireland</span>
+        </label>
+                <label class="region-option">
+            <input type="radio" form="searchForm" name="region" value="fr" data-region-label="France">
+            <span>France</span>
+        </label>
+                <label class="region-option">
+            <input type="radio" form="searchForm" name="region" value="de" data-region-label="Germany">
+            <span>Germany</span>
+        </label>
+                <label class="region-option">
+            <input type="radio" form="searchForm" name="region" value="at" data-region-label="Austria">
+            <span>Austria</span>
+        </label>
+                <label class="region-option">
+            <input type="radio" form="searchForm" name="region" value="ch" data-region-label="Switzerland">
+            <span>Switzerland</span>
+        </label>
+                <label class="region-option">
+            <input type="radio" form="searchForm" name="region" value="be" data-region-label="Belgium">
+            <span>Belgium</span>
+        </label>
+                <label class="region-option">
+            <input type="radio" form="searchForm" name="region" value="nl" data-region-label="Netherlands">
+            <span>Netherlands</span>
+        </label>
+                <label class="region-option">
+            <input type="radio" form="searchForm" name="region" value="lu" data-region-label="Luxembourg">
+            <span>Luxembourg</span>
+        </label>
+                <label class="region-option">
+            <input type="radio" form="searchForm" name="region" value="es" data-region-label="Spain">
+            <span>Spain</span>
+        </label>
+                <label class="region-option">
+            <input type="radio" form="searchForm" name="region" value="pt" data-region-label="Portugal">
+            <span>Portugal</span>
+        </label>
+                <label class="region-option">
+            <input type="radio" form="searchForm" name="region" value="it" data-region-label="Italy">
+            <span>Italy</span>
+        </label>
+                <label class="region-option">
+            <input type="radio" form="searchForm" name="region" value="dk" data-region-label="Denmark">
+            <span>Denmark</span>
+        </label>
+                <label class="region-option">
+            <input type="radio" form="searchForm" name="region" value="se" data-region-label="Sweden">
+            <span>Sweden</span>
+        </label>
+                <label class="region-option">
+            <input type="radio" form="searchForm" name="region" value="no" data-region-label="Norway">
+            <span>Norway</span>
+        </label>
+                <label class="region-option">
+            <input type="radio" form="searchForm" name="region" value="fi" data-region-label="Finland">
+            <span>Finland</span>
+        </label>
+                <label class="region-option">
+            <input type="radio" form="searchForm" name="region" value="is" data-region-label="Iceland">
+            <span>Iceland</span>
+        </label>
+                <label class="region-option">
+            <input type="radio" form="searchForm" name="region" value="pl" data-region-label="Poland">
+            <span>Poland</span>
+        </label>
+                <label class="region-option">
+            <input type="radio" form="searchForm" name="region" value="cz" data-region-label="Czechia">
+            <span>Czechia</span>
+        </label>
+                <label class="region-option">
+            <input type="radio" form="searchForm" name="region" value="sk" data-region-label="Slovakia">
+            <span>Slovakia</span>
+        </label>
+                <label class="region-option">
+            <input type="radio" form="searchForm" name="region" value="hu" data-region-label="Hungary">
+            <span>Hungary</span>
+        </label>
+                <label class="region-option">
+            <input type="radio" form="searchForm" name="region" value="ro" data-region-label="Romania">
+            <span>Romania</span>
+        </label>
+                <label class="region-option">
+            <input type="radio" form="searchForm" name="region" value="hr" data-region-label="Croatia">
+            <span>Croatia</span>
+        </label>
+                <label class="region-option">
+            <input type="radio" form="searchForm" name="region" value="si" data-region-label="Slovenia">
+            <span>Slovenia</span>
+        </label>
+                <label class="region-option">
+            <input type="radio" form="searchForm" name="region" value="rs" data-region-label="Serbia">
+            <span>Serbia</span>
+        </label>
+                <label class="region-option">
+            <input type="radio" form="searchForm" name="region" value="bg" data-region-label="Bulgaria">
+            <span>Bulgaria</span>
+        </label>
+                <label class="region-option">
+            <input type="radio" form="searchForm" name="region" value="gr" data-region-label="Greece">
+            <span>Greece</span>
+        </label>
+                <label class="region-option">
+            <input type="radio" form="searchForm" name="region" value="ee" data-region-label="Estonia">
+            <span>Estonia</span>
+        </label>
+                <label class="region-option">
+            <input type="radio" form="searchForm" name="region" value="lv" data-region-label="Latvia">
+            <span>Latvia</span>
+        </label>
+                <label class="region-option">
+            <input type="radio" form="searchForm" name="region" value="lt" data-region-label="Lithuania">
+            <span>Lithuania</span>
+        </label>
+                <label class="region-option">
+            <input type="radio" form="searchForm" name="region" value="ua" data-region-label="Ukraine">
+            <span>Ukraine</span>
+        </label>
+                <label class="region-option">
+            <input type="radio" form="searchForm" name="region" value="ru" data-region-label="Russia">
+            <span>Russia</span>
+        </label>
+                <label class="region-option">
+            <input type="radio" form="searchForm" name="region" value="tr" data-region-label="Türkiye">
+            <span>Türkiye</span>
+        </label>
+                <label class="region-option">
+            <input type="radio" form="searchForm" name="region" value="mx" data-region-label="Mexico">
+            <span>Mexico</span>
+        </label>
+                <label class="region-option">
+            <input type="radio" form="searchForm" name="region" value="br" data-region-label="Brazil">
+            <span>Brazil</span>
+        </label>
+                <label class="region-option">
+            <input type="radio" form="searchForm" name="region" value="ar" data-region-label="Argentina">
+            <span>Argentina</span>
+        </label>
+                <label class="region-option">
+            <input type="radio" form="searchForm" name="region" value="cl" data-region-label="Chile">
+            <span>Chile</span>
+        </label>
+                <label class="region-option">
+            <input type="radio" form="searchForm" name="region" value="co" data-region-label="Colombia">
+            <span>Colombia</span>
+        </label>
+                <label class="region-option">
+            <input type="radio" form="searchForm" name="region" value="pe" data-region-label="Peru">
+            <span>Peru</span>
+        </label>
+                <label class="region-option">
+            <input type="radio" form="searchForm" name="region" value="za" data-region-label="South Africa">
+            <span>South Africa</span>
+        </label>
+                <label class="region-option">
+            <input type="radio" form="searchForm" name="region" value="ng" data-region-label="Nigeria">
+            <span>Nigeria</span>
+        </label>
+                <label class="region-option">
+            <input type="radio" form="searchForm" name="region" value="ke" data-region-label="Kenya">
+            <span>Kenya</span>
+        </label>
+                <label class="region-option">
+            <input type="radio" form="searchForm" name="region" value="eg" data-region-label="Egypt">
+            <span>Egypt</span>
+        </label>
+                <label class="region-option">
+            <input type="radio" form="searchForm" name="region" value="ma" data-region-label="Morocco">
+            <span>Morocco</span>
+        </label>
+                <label class="region-option">
+            <input type="radio" form="searchForm" name="region" value="il" data-region-label="Israel">
+            <span>Israel</span>
+        </label>
+                <label class="region-option">
+            <input type="radio" form="searchForm" name="region" value="sa" data-region-label="Saudi Arabia">
+            <span>Saudi Arabia</span>
+        </label>
+                <label class="region-option">
+            <input type="radio" form="searchForm" name="region" value="ae" data-region-label="United Arab Emirates">
+            <span>United Arab Emirates</span>
+        </label>
+                <label class="region-option">
+            <input type="radio" form="searchForm" name="region" value="in" data-region-label="India">
+            <span>India</span>
+        </label>
+                <label class="region-option">
+            <input type="radio" form="searchForm" name="region" value="pk" data-region-label="Pakistan">
+            <span>Pakistan</span>
+        </label>
+                <label class="region-option">
+            <input type="radio" form="searchForm" name="region" value="bd" data-region-label="Bangladesh">
+            <span>Bangladesh</span>
+        </label>
+                <label class="region-option">
+            <input type="radio" form="searchForm" name="region" value="lk" data-region-label="Sri Lanka">
+            <span>Sri Lanka</span>
+        </label>
+                <label class="region-option">
+            <input type="radio" form="searchForm" name="region" value="np" data-region-label="Nepal">
+            <span>Nepal</span>
+        </label>
+                <label class="region-option">
+            <input type="radio" form="searchForm" name="region" value="cn" data-region-label="China">
+            <span>China</span>
+        </label>
+                <label class="region-option">
+            <input type="radio" form="searchForm" name="region" value="hk" data-region-label="Hong Kong">
+            <span>Hong Kong</span>
+        </label>
+                <label class="region-option">
+            <input type="radio" form="searchForm" name="region" value="tw" data-region-label="Taiwan">
+            <span>Taiwan</span>
+        </label>
+                <label class="region-option">
+            <input type="radio" form="searchForm" name="region" value="jp" data-region-label="Japan">
+            <span>Japan</span>
+        </label>
+                <label class="region-option">
+            <input type="radio" form="searchForm" name="region" value="kr" data-region-label="South Korea">
+            <span>South Korea</span>
+        </label>
+                <label class="region-option">
+            <input type="radio" form="searchForm" name="region" value="sg" data-region-label="Singapore">
+            <span>Singapore</span>
+        </label>
+                <label class="region-option">
+            <input type="radio" form="searchForm" name="region" value="my" data-region-label="Malaysia">
+            <span>Malaysia</span>
+        </label>
+                <label class="region-option">
+            <input type="radio" form="searchForm" name="region" value="id" data-region-label="Indonesia">
+            <span>Indonesia</span>
+        </label>
+                <label class="region-option">
+            <input type="radio" form="searchForm" name="region" value="ph" data-region-label="Philippines">
+            <span>Philippines</span>
+        </label>
+                <label class="region-option">
+            <input type="radio" form="searchForm" name="region" value="th" data-region-label="Thailand">
+            <span>Thailand</span>
+        </label>
+                <label class="region-option">
+            <input type="radio" form="searchForm" name="region" value="vn" data-region-label="Vietnam">
+            <span>Vietnam</span>
+        </label>
+                <label class="region-option">
+            <input type="radio" form="searchForm" name="region" value="ir" data-region-label="Iran">
+            <span>Iran</span>
+        </label>
+                <label class="region-option">
+            <input type="radio" form="searchForm" name="region" value="eu" data-region-label="European Union">
+            <span>European Union</span>
+        </label>
+                <button class="region-apply" type="submit" form="searchForm" name="type" value="web">Apply region</button>
+    </div>
+</details>
+<button class="filter-apply" type="submit" form="searchForm" name="type" value="web">Apply</button>
+</nav>
+</div>
+
+
+
+    <p class="searching-line">Searching the web for "golang" - Your search took 0.13 seconds.</p>
+
+
+
+
+        <div>
+                            <div class="result-item">
+                <div class="result-inner">
+                    <div class="favicon-box">
+                                                <img src="media/?kind=icon&amp;url=https%3A%2F%2Fgolang.com.br"
+                             class="favicon-icon"
+                             loading="lazy"
+                             width="20"
+                             height="20"
+                             alt="Favicon">
+                    </div>
+<div class="result-body">
+
+        <img
+        src="media/?kind=page&amp;url=https%3A%2F%2Fgolang.com.br%2F"
+        class="preview-img"
+        loading="lazy"
+        decoding="async"
+        alt=""
+        data-domain="golang.com.br"
+    />
+
+    <div class="title-line">
+        <a href="https://golang.com.br/">
+            <span class="mobile-favicon">
+                <img src="media/?kind=icon&amp;url=https%3A%2F%2Fgolang.com.br"
+                     class="favicon-icon"
+                     loading="lazy"
+                     width="20"
+                     height="20"
+                     alt="Favicon">
+            </span>
+            Go (Golang) em Português: Documentação, Tutoriais e Vagas        </a>
+    </div>
+
+    <div class="url-container">
+        <span class="url">
+            https://golang.com.br/        </span>
+    </div>
+
+    <div class="description">
+        Documentação e tutoriais de Go (<strong>Golang</strong> / go lang) em português: a linguagem open source do Google, com cursos, vagas e empresas que usam Go no Brasil    </div>
+        
+        
+    </div>
+
+                </div>
+            </div>
+                    <div class="result-item">
+                <div class="result-inner">
+                    <div class="favicon-box">
+                                                <img src="media/?kind=icon&amp;url=https%3A%2F%2Fwww.golang.dk"
+                             class="favicon-icon"
+                             loading="lazy"
+                             width="20"
+                             height="20"
+                             alt="Favicon">
+                    </div>
+<div class="result-body">
+
+        <img
+        src="media/?kind=page&amp;url=https%3A%2F%2Fwww.golang.dk%2F"
+        class="preview-img"
+        loading="lazy"
+        decoding="async"
+        alt=""
+        data-domain="golang.dk"
+    />
+
+    <div class="title-line">
+        <a href="https://www.golang.dk/">
+            <span class="mobile-favicon">
+                <img src="media/?kind=icon&amp;url=https%3A%2F%2Fwww.golang.dk"
+                     class="favicon-icon"
+                     loading="lazy"
+                     width="20"
+                     height="20"
+                     alt="Favicon">
+            </span>
+            Become a Go cloud developer        </a>
+    </div>
+
+    <div class="url-container">
+        <span class="url">
+            https://www.golang.dk/        </span>
+    </div>
+
+    <div class="description">
+        Full-text search! Load balancers! Email! Industrial robots! (Okay, sorry, no robots. Got a little too excited there.) Monitoring and alerting (with Prometheus...    </div>
+        
+        
+    </div>
+
+                </div>
+            </div>
+                    <div class="result-item">
+                <div class="result-inner">
+                    <div class="favicon-box">
+                                                <img src="media/?kind=icon&amp;url=https%3A%2F%2Fsoftware.pureos.net"
+                             class="favicon-icon"
+                             loading="lazy"
+                             width="20"
+                             height="20"
+                             alt="Favicon">
+                    </div>
+<div class="result-body">
+
+        <img
+        src="media/?kind=page&amp;url=https%3A%2F%2Fsoftware.pureos.net%2Fpackage%2Fsrc%2Fpureos%2Flanding%2Fgolang-golang-x-mod"
+        class="preview-img"
+        loading="lazy"
+        decoding="async"
+        alt=""
+        data-domain="pureos.net"
+    />
+
+    <div class="title-line">
+        <a href="https://software.pureos.net/package/src/pureos/landing/golang-golang-x-mod">
+            <span class="mobile-favicon">
+                <img src="media/?kind=icon&amp;url=https%3A%2F%2Fsoftware.pureos.net"
+                     class="favicon-icon"
+                     loading="lazy"
+                     width="20"
+                     height="20"
+                     alt="Favicon">
+            </span>
+            Source package golang-golang-x-mod/0.19.0-1 in landing @ pureos - PureOS Softwar        </a>
+    </div>
+
+    <div class="url-container">
+        <span class="url">
+            https://software.pureos.net/package/src/pureos/landing/golang-golang-x-mod        </span>
+    </div>
+
+    <div class="description">
+        <strong>golang</strong>-<strong>golang</strong>-x-mod - 0.19.0-1 main    </div>
+        
+        
+    </div>
+
+                </div>
+            </div>
+                    <div class="result-item">
+                <div class="result-inner">
+                    <div class="favicon-box">
+                                                <img src="media/?kind=icon&amp;url=https%3A%2F%2Fsoftware.pureos.net"
+                             class="favicon-icon"
+                             loading="lazy"
+                             width="20"
+                             height="20"
+                             alt="Favicon">
+                    </div>
+<div class="result-body">
+
+
+    <div class="title-line">
+        <a href="https://software.pureos.net/package/builds/golang-golang-x-mod/1">
+            <span class="mobile-favicon">
+                <img src="media/?kind=icon&amp;url=https%3A%2F%2Fsoftware.pureos.net"
+                     class="favicon-icon"
+                     loading="lazy"
+                     width="20"
+                     height="20"
+                     alt="Favicon">
+            </span>
+            Builds for golang-golang-x-mod - PureOS Software        </a>
+    </div>
+
+    <div class="url-container">
+        <span class="url">
+            https://software.pureos.net/package/builds/golang-golang-x-mod/1        </span>
+    </div>
+
+    <div class="description">
+        Builds for <strong>golang</strong>-<strong>golang</strong>-x-mod    </div>
+        
+        
+    </div>
+
+                </div>
+            </div>
+                    <div class="result-item">
+                <div class="result-inner">
+                    <div class="favicon-box">
+                                                <img src="media/?kind=icon&amp;url=https%3A%2F%2Fsalsa.debian.org"
+                             class="favicon-icon"
+                             loading="lazy"
+                             width="20"
+                             height="20"
+                             alt="Favicon">
+                    </div>
+<div class="result-body">
+
+        <img
+        src="media/?kind=page&amp;url=https%3A%2F%2Fsalsa.debian.org%2Fgo-team%2Fpackages%2Fgolang-github-mimuret-golang-iij-dpf"
+        class="preview-img"
+        loading="lazy"
+        decoding="async"
+        alt=""
+        data-domain="debian.org"
+    />
+
+    <div class="title-line">
+        <a href="https://salsa.debian.org/go-team/packages/golang-github-mimuret-golang-iij-dpf">
+            <span class="mobile-favicon">
+                <img src="media/?kind=icon&amp;url=https%3A%2F%2Fsalsa.debian.org"
+                     class="favicon-icon"
+                     loading="lazy"
+                     width="20"
+                     height="20"
+                     alt="Favicon">
+            </span>
+            Debian Go Packaging Team / packages / golang-github-mimuret-golang-iij-dpf · Git        </a>
+    </div>
+
+    <div class="url-container">
+        <span class="url">
+            https://salsa.debian.org/go-team/packages/golang-github-mimuret-golang-iij-dpf        </span>
+    </div>
+
+    <div class="description">
+        Debian packaging for <strong>golang</strong>-github-mimuret-<strong>golang</strong>-iij-dpf    </div>
+        
+        
+    </div>
+
+                </div>
+            </div>
+                    <div class="result-item">
+                <div class="result-inner">
+                    <div class="favicon-box">
+                                                <img src="media/?kind=icon&amp;url=https%3A%2F%2Fsalsa.debian.org"
+                             class="favicon-icon"
+                             loading="lazy"
+                             width="20"
+                             height="20"
+                             alt="Favicon">
+                    </div>
+<div class="result-body">
+
+
+    <div class="title-line">
+        <a href="https://salsa.debian.org/go-team/packages/golang-golang-x-mod">
+            <span class="mobile-favicon">
+                <img src="media/?kind=icon&amp;url=https%3A%2F%2Fsalsa.debian.org"
+                     class="favicon-icon"
+                     loading="lazy"
+                     width="20"
+                     height="20"
+                     alt="Favicon">
+            </span>
+            Debian Go Packaging Team / packages / golang-golang-x-mod · GitLab        </a>
+    </div>
+
+    <div class="url-container">
+        <span class="url">
+            https://salsa.debian.org/go-team/packages/golang-golang-x-mod        </span>
+    </div>
+
+    <div class="description">
+        Debian packaging for <strong>golang</strong>-<strong>golang</strong>-x-mod    </div>
+        
+        
+    </div>
+
+                </div>
+            </div>
+                    <div class="result-item">
+                <div class="result-inner">
+                    <div class="favicon-box">
+                                                <img src="media/?kind=icon&amp;url=https%3A%2F%2Flaunchpad.net"
+                             class="favicon-icon"
+                             loading="lazy"
+                             width="20"
+                             height="20"
+                             alt="Favicon">
+                    </div>
+<div class="result-body">
+
+
+    <div class="title-line">
+        <a href="https://launchpad.net/ubuntu/+source/golang-github-mimuret-golang-iij-dpf/0.9.1-2">
+            <span class="mobile-favicon">
+                <img src="media/?kind=icon&amp;url=https%3A%2F%2Flaunchpad.net"
+                     class="favicon-icon"
+                     loading="lazy"
+                     width="20"
+                     height="20"
+                     alt="Favicon">
+            </span>
+            0.9.1-2 : golang-github-mimuret-golang-iij-dpf package : Ubuntu        </a>
+    </div>
+
+    <div class="url-container">
+        <span class="url">
+            https://launchpad.net/ubuntu/+source/golang-github-mimuret-golang-iij-dpf/0.9.1-2        </span>
+    </div>
+
+    <div class="description">
+        <strong>golang</strong>-github-mimuret-<strong>golang</strong>-iij-dpf 0.9.1-2 source package in Ubuntu    </div>
+        
+        
+    </div>
+
+                </div>
+            </div>
+                    <div class="result-item">
+                <div class="result-inner">
+                    <div class="favicon-box">
+                                                <img src="media/?kind=icon&amp;url=https%3A%2F%2Fwww.sapphiresolutions.net"
+                             class="favicon-icon"
+                             loading="lazy"
+                             width="20"
+                             height="20"
+                             alt="Favicon">
+                    </div>
+<div class="result-body">
+
+        <img
+        src="media/?kind=page&amp;url=https%3A%2F%2Fwww.sapphiresolutions.net%2Fhire-golang-developers"
+        class="preview-img"
+        loading="lazy"
+        decoding="async"
+        alt=""
+        data-domain="sapphiresolutions.net"
+    />
+
+    <div class="title-line">
+        <a href="https://www.sapphiresolutions.net/hire-golang-developers">
+            <span class="mobile-favicon">
+                <img src="media/?kind=icon&amp;url=https%3A%2F%2Fwww.sapphiresolutions.net"
+                     class="favicon-icon"
+                     loading="lazy"
+                     width="20"
+                     height="20"
+                     alt="Favicon">
+            </span>
+            Hire Golang Developers in USA | Hire Golang Programmer In USA        </a>
+    </div>
+
+    <div class="url-container">
+        <span class="url">
+            https://www.sapphiresolutions.net/hire-golang-developers        </span>
+    </div>
+
+    <div class="description">
+        Hire <strong>Golang</strong> Developers in India who are experts in the field of app maintenance. Your application will function more effectively and improve overall with...    </div>
+        
+        
+    </div>
+
+                </div>
+            </div>
+                    <div class="result-item">
+                <div class="result-inner">
+                    <div class="favicon-box">
+                                                <img src="media/?kind=icon&amp;url=https%3A%2F%2Fwww.mtoag.com"
+                             class="favicon-icon"
+                             loading="lazy"
+                             width="20"
+                             height="20"
+                             alt="Favicon">
+                    </div>
+<div class="result-body">
+
+
+    <div class="title-line">
+        <a href="https://www.mtoag.com/golang-web-development.htm">
+            <span class="mobile-favicon">
+                <img src="media/?kind=icon&amp;url=https%3A%2F%2Fwww.mtoag.com"
+                     class="favicon-icon"
+                     loading="lazy"
+                     width="20"
+                     height="20"
+                     alt="Favicon">
+            </span>
+            Golang Web Development Services | Custom Software | MTOAG        </a>
+    </div>
+
+    <div class="url-container">
+        <span class="url">
+            https://www.mtoag.com/golang-web-development.htm        </span>
+    </div>
+
+    <div class="description">
+        Mtoag is a leading <strong>Golang</strong> Web Development Company offering expert <strong>Golang</strong> development services to clients worldwide. Our team of experienced <strong>Golang</strong> developers...    </div>
+        
+        
+    </div>
+
+                </div>
+            </div>
+                    <div class="result-item">
+                <div class="result-inner">
+                    <div class="favicon-box">
+                                                <img src="media/?kind=icon&amp;url=https%3A%2F%2Fwww.hdwebsoft.com"
+                             class="favicon-icon"
+                             loading="lazy"
+                             width="20"
+                             height="20"
+                             alt="Favicon">
+                    </div>
+<div class="result-body">
+
+        <img
+        src="media/?kind=page&amp;url=https%3A%2F%2Fwww.hdwebsoft.com%2Fhire-golang-developers"
+        class="preview-img"
+        loading="lazy"
+        decoding="async"
+        alt=""
+        data-domain="hdwebsoft.com"
+    />
+
+    <div class="title-line">
+        <a href="https://www.hdwebsoft.com/hire-golang-developers">
+            <span class="mobile-favicon">
+                <img src="media/?kind=icon&amp;url=https%3A%2F%2Fwww.hdwebsoft.com"
+                     class="favicon-icon"
+                     loading="lazy"
+                     width="20"
+                     height="20"
+                     alt="Favicon">
+            </span>
+            Hire Golang Developers | Looking for Golang Developers | HDWEBSOFT        </a>
+    </div>
+
+    <div class="url-container">
+        <span class="url">
+            https://www.hdwebsoft.com/hire-golang-developers        </span>
+    </div>
+
+    <div class="description">
+        Another reason to hire our <strong>Golang</strong> Developers is that our <strong>Golang</strong> Specialists are among the best in the field and are perfectly capable of building innovative...    </div>
+        
+        
+    </div>
+
+                </div>
+            </div>
+            </div>
+    
+
+
+<div class="pagination">
+    
+    
+           <a href="?region=global&type=web&search=golang&safe=1&offset=10&sx=17&psx=0">
+            Next &#xbb;
+        </a>
+    </div>
+
+<footer class="fynd-legal-footer">
+    <nav class="fynd-legal-links" aria-label="Legal policies">
+                <a href="/?region=global&amp;type=web&amp;safe=1">Fynd</a>
+                <a href="/terms/">Terms</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/dmca/">DMCA</a>
+    </nav>
+        <div class="fynd-cdn-credit">Powered by <a href="https://cachecomet.com/">CacheComet</a></div>
+    </footer>
+
+<script>
+// FYND_NATIVE_GET_FORM_JS_V4
+// Native HTML submits every value; this only enhances filter changes.
+(() => {
+    'use strict';
+    const form = document.getElementById('searchForm');
+    const submit = document.getElementById('fyndSearchSubmit');
+    const regionPicker = document.getElementById('regionPicker');
+    const safePicker = document.getElementById('safePicker');
+    const regionLabel = document.getElementById('regionLabel');
+    const safeLabel = document.getElementById('safeLabel');
+    if (!form || !submit || !regionPicker || !regionLabel) return;
+
+    function syncLabels() {
+        const region = document.querySelector('input[name="region"][form="searchForm"]:checked');
+        const safe = document.querySelector('input[name="safe"][form="searchForm"]:checked');
+        if (region) regionLabel.textContent = region.dataset.regionLabel;
+        if (safe && safeLabel) safeLabel.textContent = safe.dataset.safeLabel;
+    }
+    let submitting = false;
+    function applyFilters() {
+        if (submitting) return;
+        submitting = true;
+        syncLabels();
+        regionPicker.open = false;
+        if (safePicker) safePicker.open = false;
+        if (typeof form.requestSubmit === 'function') form.requestSubmit(submit);
+        else submit.click();
+    }
+    regionPicker.addEventListener('change', (event) => {
+        if (event.target.matches('input[name="region"]')) applyFilters();
+    });
+    if (safePicker) safePicker.addEventListener('change', (event) => {
+        if (event.target.matches('input[name="safe"]')) applyFilters();
+    });
+    // A label click also applies an already-selected option, preserving edited text.
+    for (const picker of [regionPicker, safePicker].filter(Boolean)) {
+        picker.addEventListener('click', (event) => {
+            const option = event.target.closest('.region-option');
+            if (!option || !picker.contains(option)) return;
+            const input = option.querySelector('input[type="radio"]');
+            if (!input) return;
+            // Avoid the label's second synthetic click; native radio clicks keep
+            // their default action so checked state is not rolled back.
+            if (event.target !== input) event.preventDefault();
+            input.checked = true;
+            applyFilters();
+        });
+    }
+    window.addEventListener('pageshow', () => { submitting = false; syncLabels(); });
+    // Keep only one menu open; both remain native details controls without JS.
+    for (const [current, other] of (safePicker ? [[regionPicker, safePicker], [safePicker, regionPicker]] : [])) {
+        current.addEventListener('toggle', () => { if (current.open) other.open = false; });
+    }
+    syncLabels();
+    document.documentElement.classList.add('fynd-filters-enhanced');
+})();
+</script>
+
+<script>
+// FYND_SITE_NAV_JS_V1: native details works without JavaScript.
+(() => {
+    'use strict';
+    const menu = document.getElementById('siteMenu');
+    if (!menu) return;
+    const pickers = [menu, document.getElementById('regionPicker'), document.getElementById('safePicker')].filter(Boolean);
+    for (const picker of pickers) {
+        picker.addEventListener('toggle', () => {
+            if (picker.open) for (const other of pickers) if (other !== picker) other.open = false;
+        });
+    }
+    document.addEventListener('click', event => {
+        if (menu.open && !menu.contains(event.target)) menu.open = false;
+    });
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && menu.open) {
+            menu.open = false;
+            menu.querySelector('summary').focus();
+        }
+    });
+    menu.addEventListener('click', event => {
+        if (event.target.closest('a')) menu.open = false;
+    });
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,81 @@
+{
+  "type": "search",
+  "query": {
+    "original": "golang context",
+    "show_strict_warning": false,
+    "altered": "golang context",
+    "spellcheck_off": false,
+    "country": "us"
+  },
+  "web": {
+    "type": "search",
+    "results": [
+      {
+        "title": "context package - context - Go Packages",
+        "url": "https://pkg.go.dev/context",
+        "description": "Package <strong>context</strong> defines the Context type, which carries deadlines, cancellation signals, and other request-scoped values across API boundaries and between processes.",
+        "page_age": "2024-02-06T16:32:11",
+        "age": "March 5, 2024",
+        "profile": {
+          "name": "Go Packages",
+          "long_name": "pkg.go.dev",
+          "img": "https://imgs.search.brave.com/favicon/pkg.go.dev"
+        },
+        "meta_url": {
+          "scheme": "https",
+          "netloc": "pkg.go.dev",
+          "hostname": "pkg.go.dev",
+          "path": "/context"
+        },
+        "language": "en",
+        "family_friendly": true,
+        "thumbnail": {
+          "src": "https://imgs.search.brave.com/thumb/pkg-go-dev-context",
+          "logo": false
+        }
+      },
+      {
+        "title": "Go Concurrency Patterns: Context - The Go Programming Language",
+        "url": "https://go.dev/blog/context",
+        "description": "In Go servers, each incoming request is handled in its own goroutine. Request handlers often start additional goroutines to access backends such as databases and RPC services. The set of goroutines working on a request typically needs access to request-specific values, cancellation, and deadlines.",
+        "page_age": "2014-07-29T00:00:00",
+        "age": "July 29, 2014",
+        "profile": {
+          "name": "The Go Programming Language",
+          "long_name": "go.dev",
+          "img": "https://imgs.search.brave.com/favicon/go.dev"
+        },
+        "meta_url": {
+          "scheme": "https",
+          "netloc": "go.dev",
+          "hostname": "go.dev",
+          "path": "/blog/context"
+        },
+        "language": "en",
+        "family_friendly": true,
+        "thumbnail": {
+          "src": "https://imgs.search.brave.com/favicon/go.dev",
+          "logo": true
+        }
+      },
+      {
+        "title": "Context - Go by Example",
+        "url": "https://gobyexample.com/context",
+        "description": "A <strong>context.Context</strong> carries a deadline, a cancellation signal, and other values across API boundaries. This example shows how to use context.WithTimeout to cancel a slow operation.",
+        "age": "2023",
+        "profile": {
+          "name": "Go by Example",
+          "long_name": "gobyexample.com"
+        },
+        "meta_url": {
+          "scheme": "https",
+          "netloc": "gobyexample.com",
+          "hostname": "gobyexample.com",
+          "path": "/context"
+        },
+        "language": "en",
+        "family_friendly": true
+      }
+    ]
+  }
+}

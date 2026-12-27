@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+        <html lang="en-US" dir="ltr" data-redirect="true" data-base="/" >
+        <head>
+        <title>PHP Search Engine - Yioop</title>        <meta name="description" content="Yioop.com is a PHP Search Engine demonstrating software from Seekquarry.com" >
+        <meta name="Author" content="Chris Pollett" >
+        <meta name="referrer" content="strict-origin-when-cross-origin" >
+                    <meta name="generator" content="Yioop" >        <meta charset="utf-8" >
+        <meta name="viewport"
+            content="width=device-width, initial-scale=1.0">        <link rel="icon" href="/favicon.ico" >        <link rel="stylesheet" type="text/css" href="/css/search.css" >        <style>
+                    :root
+            {
+                --color-background: #ffffff;
+                --color-foreground: #ffffff;
+                --color-sidebar: #f8f8f8;
+                --color-topbar: #f5f5ff;
+            }
+                    </style>            <noscript>
+            <style>
+            .noscript-hide
+            {
+                display: none;
+            }
+            .top-container
+            {
+                display: contents;
+            }
+            .center-container
+            {
+                margin-top: -65px;
+            }
+            .html-ltr .logo-subsearch
+            {
+                left: 370px;
+            }
+            .html-ltr .body-container
+            {
+                margin-left: 300px;
+            }
+            .html-rtl .nav-container
+            {
+                overflow-y:scroll;
+                position:fixed;
+                right: 0px;
+                top: 0px;
+            }
+            .html-rtl .body-container
+            {
+                margin-right: 300px;
+            }
+            .html-rtl .logo-subsearch
+            {
+                right: 370px;
+            }
+            #admin-menu-options
+            {
+                display: block;
+            }
+            </style>
+            </noscript>        </head>        <body class="html-ltr html-lr-tb" ><div id="body-container" class="body-container  search-body ">
+            <div id="message" ></div><div id="top-container" class="top-container "><div class="none" >[<a href="#center-container">Skip Navigation]</a></div><div id='nav-bar' class="nav-bar">
+            <div class='inner-bar'>
+                    <div class='noscript-hide'>
+        <div class="settings" id="settings-toggle" tabindex="0"
+            onkeydown="javascript:toggleOptions()"
+            onclick="javascript:toggleOptions()" ><div id="settings-toggle-icon" role="img" aria-label="Menu Toggle">&equiv;</div></div></div>            <form id="search-form" method="get" action="/"
+                onsubmit="processSubmit()" onreset="return resetSuggest();">
+            <a href="/"><img class='hide-narrow' loading='lazy' src='/resources/medium-logo.webp' alt='Yioop' ><img class='show-narrow' loading='lazy' src='/resources/small-logo.webp' alt='Yioop' ></a>            <div class="search-box-inner"  tabindex="0">
+            <span class="">
+                                    <input type="search" autocapitalize="none"                   autocomplete="off"
+                  onkeyup="onTypeTerm(event, this)"
+                                id="query-field" name="q" value="golang concurrency"
+                placeholder="Type what to find" >
+            <button type='reset' class='search-reset-button'  ><span role='img'
+            class='icon-glyph' aria-label='Reset' >X</span></button>            <button type='submit' class='search-button'  ><span role='img'
+            class='icon-glyph' aria-label='Search' >🔍</span></button>            </span>
+            </div>
+            </form>
+        </div>
+        </div>
+        <div id="suggest-dropdown">
+            <ul id="suggest-results" class="suggest-list">
+            </ul>
+        </div>
+        <div id='menu-options-background' tabindex='0' onclick='toggleOptions()'></div><div id='nav-container'>                    <nav id="welcome-menu-options" class="menu-options">
+                    <div class='noscript-hide'>
+        <div class="settings"  tabindex="0"
+            onkeydown="javascript:toggleOptions()"
+            onclick="javascript:toggleOptions()" ><div id="settings-toggle-icon-b" role="img" aria-label="Menu Toggle">&equiv;</div></div></div>            <h2><a href="/"><img class='hide-narrow' loading='lazy' src='/resources/medium-logo.webp' alt='Yioop' ><img class='show-narrow' loading='lazy' src='/resources/small-logo.webp' alt='Yioop' ></a></h2>
+            <h2 class="menu-option-heading">Welcome</h2>
+                <ul class='square-list'>
+                <li><a href="/admin">Sign in</a></li>                    <li><a href="/register?a=createAccount">Create Account</a></li>
+                                    </ul>
+            </nav>        <nav id="menu-options" class="menu-options">
+                <h2 class="option-heading" >Categories</h2>
+            <ul class='square-list'>                <li><b><a href="/?q=golang concurrency">Web</a></b></li>                <li><a href="/s/images?q=golang concurrency">Images</a></li>                <li><a href="/s/videos?q=golang concurrency">Video</a></li>                <li><a href="/s/news?q=golang concurrency">News</a></li>                <li><a href="/s/trends?q=golang concurrency">Trends</a></li>                <li><a href="/s/sports?q=golang concurrency">Sports</a></li>        </ul>        <h2 class="option-heading" >Settings</h2>
+            <form id='settings-form' method="post">                <input type="hidden" name='q' value="golang concurrency" >
+                            <ul class='square-list'>
+            <li><label for="time-period"><b>Time:</b></label>         <select  id='time-period'   name='timeperiod'   >
+                    <option value="all" selected="selected">All</option>
+                    <option value="day" >Today</option>
+                    <option value="week" >This week</option>
+                    <option value="month" >This month</option>
+                    <option value="year" >This Year</option>
+            </select></li>            <li><label for="locale"><b>Language:</b></label>        <select id="locale" name="lang" dir="ltr" size="1">
+        <option value="ar">العربية</option><option value="bn">বাংলা</option><option value="de">Deutsch</option><option value="el-GR">Ελληνικά</option><option value="en-US"  selected="selected">English</option><option value="es">Español</option><option value="fa">فارسی</option><option value="fr-FR">Français</option><option value="he">עברית</option><option value="hi">हिन्दी</option><option value="id">Bahasa</option><option value="it">Italiano</option><option value="ja">日本語</option><option value="kn">ಕನ್ನಡ</option><option value="ko">한국어</option><option value="nl">Nederlands</option><option value="pl">Polski</option><option value="pt">Português</option><option value="ru">Русский</option><option value="te">తెలుగు</option><option value="th">ไทย</option><option value="tl">Tagalog</option><option value="tr">Türkçe</option><option value="vi-VN">Tiếng Việt</option><option value="zh-CN">中文</option>        </select>
+        </li>
+            <li><label for="per-page"><b>Links/Page</b></label>        <select  id='per-page'   name='perpage'   >
+                    <option value="-1" selected="selected">Continuous</option>
+                    <option value="10" >10</option>
+                    <option value="20" >20</option>
+                    <option value="30" >30</option>
+                    <option value="50" >50</option>
+                    <option value="60" >60</option>
+                    <option value="100" >100</option>
+            </select></li>
+            <li><label for="open-in-tabs"><b> Open Results in Tabs:</b></label>
+                    <input type="checkbox" id="open-in-tabs"
+                    name="open_in_tabs" value="true"
+                     ></li>
+            <li><label for="safe-search"><b>Safe Search:</b></label>
+                <input type="checkbox" id="safe-search" name="safe_search"
+                    value="true" checked='checked' ></li>
+            <li class="center no-bullet"><button class="small-font"
+                type="submit">Save</button></li>
+            </ul>
+            </form>
+                    <h2 id="tools" class="option-heading">Tools</h2>
+            <ul class="square-list">
+            <li><a href='/p/pages'>Wiki Pages                </a></li><li><a href='/suggest'>Suggest A URL                </a></li>            </ul>    </nav>
+        </div></div><div id="sub-top-container" class="sub-top-container "></div><div id="opposite-container" class="opposite-container "></div><div id="center-container" class="center-container ">            <div class="display-ad">
+            <p>
+                <img alt="" src="/resources/adv-logo.webp" >
+                <a href="https://yioop.com/advertise"
+                   onclick="recordClick(this, '-1'); return false;" >
+                      Advertise for golang concurrency                </a>
+                <span>Do keyword advertising on Yioop!                </span>
+            </p>
+            </div>
+            <script>
+                function recordClick() {
+                    var url = "\/?c=search&a=recordClick&arg=-1";
+                    var http = new XMLHttpRequest();
+                    http.open("POST", url, true);
+                    http.send();
+                }
+            </script>
+        <h2 class="search-stats">(6972 Results)</h2>            <div id='search-body' class="search-body" >
+                            <div id="spell-check" class="spell">Including results for <b>golang concurrence</b>.<br>Search only for <a rel='nofollow' href='?q=golang+concurrency+no%3Aspell_query_expansion&amp;its=1792434054'>golang concurrency</a>.</div>            <div class="search-results"><div class='result'>
+            <div class="result-details"><img class="result-fav" alt="" src="/serp_icon/1792434054/aHR0cHM6Ly9tZWRpYTIuZGV2LnRvL2R5bmFtaWMvaW1hZ2Uvd2lkdGg9MzIsaGVpZ2h0PSxmaXQ9c2NhbGUtZG93bixncmF2aXR5PWF1dG8sZm9ybWF0PWF1dG8vaHR0cHMlM0ElMkYlMkZkZXYtdG8tdXBsb2Fkcy5zMy5hbWF6b25hd3MuY29tJTJGdXBsb2FkcyUyRmFydGljbGVzJTJGOGo3a3ZwNjYwcnF6dDk5enVpOGUucG5n" >            <span class="echo-link" >dev.to/manojkhatri2026/the-thread-battle-go-concurrency-vs-nodejs-event-loop-fro...irst-principles-498g</span>                <span class="result-more"
+                    onclick="toggleDisplay('result-extras-1')"
+                    tabindex="0">&bull;&bull;&bull;</span>                <div id="result-extras-1" class="result-extras">                    <p>
+                                        <span class='word-cloud-spacer'>Words:</span><span class="word-cloud">
+                            <a class='word-cloud-1' href="?its=1792434054&amp;q=node">node</a></span><span class="word-cloud">
+                            <a class='word-cloud-2' href="?its=1792434054&amp;q=js">js</a></span><span class="word-cloud">
+                            <a class='word-cloud-3' href="?its=1792434054&amp;q=backend">backend</a></span><span class="word-cloud">
+                            <a class='word-cloud-4' href="?its=1792434054&amp;q=thread">thread</a></span><span class="word-cloud">
+                            <a class='word-cloud-5' href="?its=1792434054&amp;q=ecosystems">ecosystems</a></span>                <p class="serp-links-score">                        <a href="?a=cache&amp;q=golang concurrency&amp;arg=https%3A%2F%2Fdev.to%2Fmanojkhatri2026%2Fthe-thread-battle-go-concurrency-vs-nodejs-event-loop-from-first-principles-498g&amp;its=1792434054"
+                            rel='nofollow'>
+                            Cached</a>.                        <a href="?a=related&amp;arg=https%3A%2F%2Fdev.to%2Fmanojkhatri2026%2Fthe-thread-battle-go-concurrency-vs-nodejs-event-loop-from-first-principles-498g&amp;its=1792434054" rel='nofollow'>Similar</a>.
+                                                <a href="?q=link%3Ahttps%3A%2F%2Fdev.to%2Fmanojkhatri2026%2Fthe-thread-battle-go-concurrency-vs-nodejs-event-loop-from-first-principles-498g&amp;its=1792434054" rel='nofollow'>Inlinks</a>.                            <a href="?q=ip%3A151.101.66.217&amp;its=1792434054" rel='nofollow'>IP:151.101.66.217</a>. <br class='show-narrow'><span title="Rank:1.09
+Rel:60.10
+" >Score:61.1968</span>                </p>
+                </div>            </div>
+            <h2>
+                            <a href="https://dev.to/manojkhatri2026/the-thread-battle-go-concurrency-vs-nodejs-event-loop-from-first-principles-498g" rel="nofollow"  >The Thread Battle: Go <b>Concurrency</b> vs. Node.js Event Loop from First Principles - DEV Community</a>
+            </h2>
+            <p>When building high-<b>concurrency</b> backend services, two ecosystems dominate the conversation: Node.js. ... Thread Battle: Go <b>Concurrency</b> vs. Node.js </p>        </div>
+        <div class='result'>
+            <div class="result-details"><img class="result-fav" alt="" src="/serp_icon/1792434054/aHR0cHM6Ly9vcGVucmVzdHkub3JnL2Zhdmljb24uaWNv" >            <span class="echo-link" >openresty.org</span>                <span class="result-more"
+                    onclick="toggleDisplay('result-extras-2')"
+                    tabindex="0">&bull;&bull;&bull;</span>                <div id="result-extras-2" class="result-extras">                    <p>
+                                        <span class='word-cloud-spacer'>Words:</span><span class="word-cloud">
+                            <a class='word-cloud-1' href="?its=1792434054&amp;q=openresty">openresty</a></span><span class="word-cloud">
+                            <a class='word-cloud-2' href="?its=1792434054&amp;q=nginx">nginx</a></span><span class="word-cloud">
+                            <a class='word-cloud-3' href="?its=1792434054&amp;q=web">web</a></span><span class="word-cloud">
+                            <a class='word-cloud-4' href="?its=1792434054&amp;q=lua">lua</a></span><span class="word-cloud">
+                            <a class='word-cloud-5' href="?its=1792434054&amp;q=luajit">luajit</a></span>                <p class="serp-links-score">                        <a href="?a=cache&amp;q=golang concurrency&amp;arg=https%3A%2F%2Fopenresty.org%2F&amp;its=1792434054"
+                            rel='nofollow'>
+                            Cached</a>.                        <a href="?a=related&amp;arg=https%3A%2F%2Fopenresty.org%2F&amp;its=1792434054" rel='nofollow'>Similar</a>.
+                                                <a href="?q=link%3Ahttps%3A%2F%2Fopenresty.org%2F&amp;its=1792434054" rel='nofollow'>Inlinks</a>.                            <a href="?q=ip%3A13.59.70.33&amp;its=1792434054" rel='nofollow'>IP:13.59.70.33</a>. <br class='show-narrow'><span title="Rank:8.75
+Rel:37.64
+" >Score:46.3912</span>                </p>
+                </div>            </div>
+            <h2>
+                            <a href="https://openresty.org/" rel="nofollow"  >OpenResty® - High-<b>Concurrency</b> Web Platform Built on Nginx + LuaJIT</a>
+            </h2>
+            <p>that handle massive <b>concurrency</b>.  OpenResty® - High-<b>Concurrency</b> Web </p>                <table><tr><td><a href="https://openresty.org/nginx.html">Nginx</a></td><td><a href="https://openresty.org/components.html">Components</a></td><td><a href="https://openresty.org/download.html">Download</a></td><td><a href="https://openresty.org/getting-started.html">Gettingstarted</a></td><td><a href="https://openresty.org/community.html">Community</a></td><td><a href="https://openresty.org/ann-1031009001.html">Openresty Ann 1031009001</a></td>                </tr></table>        </div>
+        <div class='result'>
+            <div class="result-details"><img class="result-fav" alt="" src="/serp_icon/1792434054/aHR0cHM6Ly9tZWRpYTIuZGV2LnRvL2R5bmFtaWMvaW1hZ2Uvd2lkdGg9MzIsaGVpZ2h0PSxmaXQ9c2NhbGUtZG93bixncmF2aXR5PWF1dG8sZm9ybWF0PWF1dG8vaHR0cHMlM0ElMkYlMkZkZXYtdG8tdXBsb2Fkcy5zMy5hbWF6b25hd3MuY29tJTJGdXBsb2FkcyUyRmFydGljbGVzJTJGOGo3a3ZwNjYwcnF6dDk5enVpOGUucG5n" >            <span class="echo-link" >dev.to/thinkerqaq/concurrency-programming-1-start-with-the-hardware-from-count-t...-visibility-and-1a0o</span>                <span class="result-more"
+                    onclick="toggleDisplay('result-extras-3')"
+                    tabindex="0">&bull;&bull;&bull;</span>                <div id="result-extras-3" class="result-extras">                    <p>
+                                        <span class='word-cloud-spacer'>Words:</span><span class="word-cloud">
+                            <a class='word-cloud-1' href="?its=1792434054&amp;q=count">count</a></span><span class="word-cloud">
+                            <a class='word-cloud-2' href="?its=1792434054&amp;q=1">1</a></span><span class="word-cloud">
+                            <a class='word-cloud-3' href="?its=1792434054&amp;q=concurrency">concurrency</a></span><span class="word-cloud">
+                            <a class='word-cloud-4' href="?its=1792434054&amp;q=fullscreen">fullscreen</a></span><span class="word-cloud">
+                            <a class='word-cloud-5' href="?its=1792434054&amp;q=mode">mode</a></span>                <p class="serp-links-score">                        <a href="?a=cache&amp;q=golang concurrency&amp;arg=https%3A%2F%2Fdev.to%2Fthinkerqaq%2Fconcurrency-programming-1-start-with-the-hardware-from-count-to-atomicity-visibility-and-1a0o&amp;its=1792434054"
+                            rel='nofollow'>
+                            Cached</a>.                        <a href="?a=related&amp;arg=https%3A%2F%2Fdev.to%2Fthinkerqaq%2Fconcurrency-programming-1-start-with-the-hardware-from-count-to-atomicity-visibility-and-1a0o&amp;its=1792434054" rel='nofollow'>Similar</a>.
+                                                <a href="?q=link%3Ahttps%3A%2F%2Fdev.to%2Fthinkerqaq%2Fconcurrency-programming-1-start-with-the-hardware-from-count-to-atomicity-visibility-and-1a0o&amp;its=1792434054" rel='nofollow'>Inlinks</a>.                            <a href="?q=ip%3A151.101.194.217&amp;its=1792434054" rel='nofollow'>IP:151.101.194.217</a>. <br class='show-narrow'><span title="Rank:1.11
+Rel:41.36
+" >Score:42.4742</span>                </p>
+                </div>            </div>
+            <h2>
+                            <a href="https://dev.to/thinkerqaq/concurrency-programming-1-start-with-the-hardware-from-count-to-atomicity-visibility-and-1a0o" rel="nofollow"  >Why count++ Breaks Under <b>Concurrency</b>: Atomicity, Visibility & Ordering — <b>Concurrency</b> Programming (1)</a>
+            </h2>
+            <p>Breaks Under <b>Concurrency</b>: Atomicity, Visibility & Ordering — <b>Concurrency</b> Programming (1) - DEV Community Why  ... Breaks Under <b>Concurrency</b>: </p>        </div>
+                    <h2><a href="?c=search&amp;q=golang+concurrency&s=images"
+                >View More Image Results...</a></h2>
+                <div class="image-list"><div class="sub-image-list" >
+        <figure class="image-detail align-opposite" >
+            <a href="?c=search&amp;q=golang+concurrency&s=images&amp;a=cache&amp;arg=https%3A%2F%2Fwww.twodelta.com%2Fblog%2Fdcoco%2Ffigures%2Ffigure4_concurrency.png&amp;its=1792434054" rel="noopener nofollow noreferer" ><img src="data:image/webp;base64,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" alt="https://www.twodelta.com/blog/dcoco/figures/figure4_concurrency.png" ></a>                <div class="image-dim">2576x1140</div>
+                        <figcaption class="align-same"><div><a href="https://carleton.ca/criminology/wp-content/uploads/sites/41/2026/06/CRCJ-2200-B-Faulkner.pdf" rel="noopener nofollow noreferer" ><b>https://www.twodelta.com/blog/dcoco/figures/figure4_concurrency.png</b></div><div>www.twodelta.com</a></div>            </figcaption>
+            </figure>    </div></div>
+        <div class='result'>
+            <div class="result-details"><img class="result-fav" alt="" src="/serp_icon/1792434054/aHR0cHM6Ly9tZWRpYTIuZGV2LnRvL2R5bmFtaWMvaW1hZ2Uvd2lkdGg9MzIsaGVpZ2h0PSxmaXQ9c2NhbGUtZG93bixncmF2aXR5PWF1dG8sZm9ybWF0PWF1dG8vaHR0cHMlM0ElMkYlMkZkZXYtdG8tdXBsb2Fkcy5zMy5hbWF6b25hd3MuY29tJTJGdXBsb2FkcyUyRmFydGljbGVzJTJGOGo3a3ZwNjYwcnF6dDk5enVpOGUucG5n" >            <span class="echo-link" >dev.to/mechcloud_academy/the-concurrency-revolution-in-modern-java-virtual-threa...ency-and-scoped-2lac</span>                <span class="result-more"
+                    onclick="toggleDisplay('result-extras-5')"
+                    tabindex="0">&bull;&bull;&bull;</span>                <div id="result-extras-5" class="result-extras">                    <p>
+                                        <span class='word-cloud-spacer'>Words:</span><span class="word-cloud">
+                            <a class='word-cloud-1' href="?its=1792434054&amp;q=java">java</a></span><span class="word-cloud">
+                            <a class='word-cloud-2' href="?its=1792434054&amp;q=concurrency">concurrency</a></span><span class="word-cloud">
+                            <a class='word-cloud-3' href="?its=1792434054&amp;q=threads">threads</a></span><span class="word-cloud">
+                            <a class='word-cloud-4' href="?its=1792434054&amp;q=programming">programming</a></span><span class="word-cloud">
+                            <a class='word-cloud-5' href="?its=1792434054&amp;q=virtual">virtual</a></span>                <p class="serp-links-score">                        <a href="?a=cache&amp;q=golang concurrency&amp;arg=https%3A%2F%2Fdev.to%2Fmechcloud_academy%2Fthe-concurrency-revolution-in-modern-java-virtual-threads-structured-concurrency-and-scoped-2lac&amp;its=1792434054"
+                            rel='nofollow'>
+                            Cached</a>.                        <a href="?a=related&amp;arg=https%3A%2F%2Fdev.to%2Fmechcloud_academy%2Fthe-concurrency-revolution-in-modern-java-virtual-threads-structured-concurrency-and-scoped-2lac&amp;its=1792434054" rel='nofollow'>Similar</a>.
+                                                <a href="?q=link%3Ahttps%3A%2F%2Fdev.to%2Fmechcloud_academy%2Fthe-concurrency-revolution-in-modern-java-virtual-threads-structured-concurrency-and-scoped-2lac&amp;its=1792434054" rel='nofollow'>Inlinks</a>.                            <a href="?q=ip%3A151.101.194.217&amp;its=1792434054" rel='nofollow'>IP:151.101.194.217</a>. <br class='show-narrow'><span title="Rank:1.09
+Rel:41.83
+" >Score:42.9231</span>                </p>
+                </div>            </div>
+            <h2>
+                            <a href="https://dev.to/mechcloud_academy/the-concurrency-revolution-in-modern-java-virtual-threads-structured-concurrency-and-scoped-2lac" rel="nofollow"  >The <b>Concurrency</b> Revolution in Modern Java: Virtual Threads, Structured <b>Concurrency</b>, and Scoped Value</a>
+            </h2>
+            <p>Threads, Structured <b>Concurrency</b>, and Scoped Values.  Tagged with java,  ... backend, <b>concurrency</b> ... Threads, Structured <b>Concurrency</b>, and Scoped </p>        </div>
+        <div class='result'>
+            <div class="result-details"><img class="result-fav" alt="" src="/serp_icon/1792434054/aHR0cHM6Ly93d3cuZ3N0YXRpYy5jb20vZGV2cmVsLWRldnNpdGUvcHJvZC92YzExZTRjOWQ0YzA2MDM0NWJhOTg1ODVkNTM4ZDQ1NDZlODQyZjRhNmVlNWM1ZjllODViZTRiZDM0NTc2NzIxNy9kZXZlbG9wZXJzL2ltYWdlcy9mYXZpY29uLW5ldy5wbmc~" >            <span class="echo-link" >developers.google.com/android-publisher/concurrency-considerations</span>                <span class="result-more"
+                    onclick="toggleDisplay('result-extras-6')"
+                    tabindex="0">&bull;&bull;&bull;</span>                <div id="result-extras-6" class="result-extras">                    <p>
+                                        <span class='word-cloud-spacer'>Words:</span><span class="word-cloud">
+                            <a class='word-cloud-1' href="?its=1792434054&amp;q=api">api</a></span><span class="word-cloud">
+                            <a class='word-cloud-2' href="?its=1792434054&amp;q=developer">developer</a></span><span class="word-cloud">
+                            <a class='word-cloud-3' href="?its=1792434054&amp;q=google">google</a></span><span class="word-cloud">
+                            <a class='word-cloud-4' href="?its=1792434054&amp;q=play">play</a></span><span class="word-cloud">
+                            <a class='word-cloud-5' href="?its=1792434054&amp;q=concurrency">concurrency</a></span>                <p class="serp-links-score">                        <a href="?a=cache&amp;q=golang concurrency&amp;arg=https%3A%2F%2Fdevelopers.google.com%2Fandroid-publisher%2Fconcurrency-considerations&amp;its=1792434054"
+                            rel='nofollow'>
+                            Cached</a>.                        <a href="?a=related&amp;arg=https%3A%2F%2Fdevelopers.google.com%2Fandroid-publisher%2Fconcurrency-considerations&amp;its=1792434054" rel='nofollow'>Similar</a>.
+                                                <a href="?q=link%3Ahttps%3A%2F%2Fdevelopers.google.com%2Fandroid-publisher%2Fconcurrency-considerations&amp;its=1792434054" rel='nofollow'>Inlinks</a>.                            <a href="?q=ip%3A142.251.218.110&amp;its=1792434054" rel='nofollow'>IP:142.251.218.110</a>. <br class='show-narrow'><span title="Rank:1.09
+Rel:39.59
+" >Score:40.6784</span>                </p>
+                </div>            </div>
+            <h2>
+                            <a href="https://developers.google.com/android-publisher/concurrency-considerations" rel="nofollow"  ><b>Concurrency</b> considerations | Google Play Developer API | Google for Developers</a>
+            </h2>
+            <p><b>Concurrency</b> considerations | Google Play Developer  ... for Developers <b>Concurrency</b> considerations Skip to main content  ... Uploading Files </p>        </div>
+        <div class='result'>
+            <div class="result-details"><img class="result-fav" alt="" src="/serp_icon/1792434054/aHR0cHM6Ly9pc29jcHAub3JnL2Zhdmljb24uaWNv" >            <span class="echo-link" >isocpp.org/blog/tag/concurrency</span>                <span class="result-more"
+                    onclick="toggleDisplay('result-extras-7')"
+                    tabindex="0">&bull;&bull;&bull;</span>                <div id="result-extras-7" class="result-extras">                    <p>
+                                        <span class='word-cloud-spacer'>Words:</span><span class="word-cloud">
+                            <a class='word-cloud-1' href="?its=1792434054&amp;q=hpx">hpx</a></span><span class="word-cloud">
+                            <a class='word-cloud-2' href="?its=1792434054&amp;q=standard">standard</a></span><span class="word-cloud">
+                            <a class='word-cloud-3' href="?its=1792434054&amp;q=concurrency">concurrency</a></span><span class="word-cloud">
+                            <a class='word-cloud-4' href="?its=1792434054&amp;q=started">started</a></span><span class="word-cloud">
+                            <a class='word-cloud-5' href="?its=1792434054&amp;q=»">»</a></span>                <p class="serp-links-score">                        <a href="?a=cache&amp;q=golang concurrency&amp;arg=https%3A%2F%2Fisocpp.org%2Fblog%2Ftag%2Fconcurrency&amp;its=1792434054"
+                            rel='nofollow'>
+                            Cached</a>.                        <a href="?a=related&amp;arg=https%3A%2F%2Fisocpp.org%2Fblog%2Ftag%2Fconcurrency&amp;its=1792434054" rel='nofollow'>Similar</a>.
+                                                <a href="?q=link%3Ahttps%3A%2F%2Fisocpp.org%2Fblog%2Ftag%2Fconcurrency&amp;its=1792434054" rel='nofollow'>Inlinks</a>.                            <a href="?q=ip%3A104.21.40.206&amp;its=1792434054" rel='nofollow'>IP:104.21.40.206</a>. <br class='show-narrow'><span title="Rank:1.10
+Rel:39.49
+" >Score:40.5934</span>                </p>
+                </div>            </div>
+            <h2>
+                            <a href="https://isocpp.org/blog/tag/concurrency" rel="nofollow"  ><b>concurrency</b> : Standard C++</a>
+            </h2>
+            <p><b>concurrency</b> : Standard C++ Show sidebar » Sign In ... library for <b>Concurrency</b> and Parallelism .  It implements the  ... parallelism and <b>concurrency</b>.  </p>        </div>
+        <div class='result'>
+            <div class="result-details"><img class="result-fav" alt="" src="/serp_icon/1792434054/aHR0cHM6Ly9tZWRpYTIuZGV2LnRvL2R5bmFtaWMvaW1hZ2Uvd2lkdGg9MzIsaGVpZ2h0PSxmaXQ9c2NhbGUtZG93bixncmF2aXR5PWF1dG8sZm9ybWF0PWF1dG8vaHR0cHMlM0ElMkYlMkZkZXYtdG8tdXBsb2Fkcy5zMy5hbWF6b25hd3MuY29tJTJGdXBsb2FkcyUyRmFydGljbGVzJTJGOGo3a3ZwNjYwcnF6dDk5enVpOGUucG5n" >            <span class="echo-link" >dev.to/hidekimori/how-i-climbed-javas-concurrency-staircase-one-frustration-at-a-time-aj8</span>                <span class="result-more"
+                    onclick="toggleDisplay('result-extras-8')"
+                    tabindex="0">&bull;&bull;&bull;</span>                <div id="result-extras-8" class="result-extras">                    <p>
+                                        <span class='word-cloud-spacer'>Words:</span><span class="word-cloud">
+                            <a class='word-cloud-1' href="?its=1792434054&amp;q=java">java</a></span><span class="word-cloud">
+                            <a class='word-cloud-2' href="?its=1792434054&amp;q=concurrency">concurrency</a></span><span class="word-cloud">
+                            <a class='word-cloud-3' href="?its=1792434054&amp;q=bought">bought</a></span><span class="word-cloud">
+                            <a class='word-cloud-4' href="?its=1792434054&amp;q=book">book</a></span><span class="word-cloud">
+                            <a class='word-cloud-5' href="?its=1792434054&amp;q=23">23</a></span>                <p class="serp-links-score">                        <a href="?a=cache&amp;q=golang concurrency&amp;arg=https%3A%2F%2Fdev.to%2Fhidekimori%2Fhow-i-climbed-javas-concurrency-staircase-one-frustration-at-a-time-aj8&amp;its=1792434054"
+                            rel='nofollow'>
+                            Cached</a>.                        <a href="?a=related&amp;arg=https%3A%2F%2Fdev.to%2Fhidekimori%2Fhow-i-climbed-javas-concurrency-staircase-one-frustration-at-a-time-aj8&amp;its=1792434054" rel='nofollow'>Similar</a>.
+                                                <a href="?q=link%3Ahttps%3A%2F%2Fdev.to%2Fhidekimori%2Fhow-i-climbed-javas-concurrency-staircase-one-frustration-at-a-time-aj8&amp;its=1792434054" rel='nofollow'>Inlinks</a>.                            <a href="?q=ip%3A151.101.66.217&amp;its=1792434054" rel='nofollow'>IP:151.101.66.217</a>. <br class='show-narrow'><span title="Rank:1.11
+Rel:40.37
+" >Score:41.4740</span>                </p>
+                </div>            </div>
+            <h2>
+                            <a href="https://dev.to/hidekimori/how-i-climbed-javas-concurrency-staircase-one-frustration-at-a-time-aj8" rel="nofollow"  >How I climbed Java's <b>concurrency</b> staircase, one frustration at a time - DEV Community</a>
+            </h2>
+            <p>I bought my first Java book when I was 23. I wasn't trying to "study <b>concurrency</b>," or "learn. ... Tagged with java, <b>concurrency</b>, beginners, career.   </p>        </div>
+        <div class='result'>
+            <div class="result-details"><img class="result-fav" alt="" src="/serp_icon/1792434054/aHR0cHM6Ly93d3cuaW5mb3dvcmxkLmNvbS93cC1jb250ZW50L3VwbG9hZHMvMjAyNi8xMS9mYXZpY29uLmljbw~~" >            <span class="echo-link" >www.infoworld.com/article/4217735/rustup-1-29-1-brings-concurrency-improvements.html</span>                <span class="result-more"
+                    onclick="toggleDisplay('result-extras-9')"
+                    tabindex="0">&bull;&bull;&bull;</span>                <div id="result-extras-9" class="result-extras">                    <p>
+                                        <span class='word-cloud-spacer'>Words:</span><span class="word-cloud">
+                            <a class='word-cloud-1' href="?its=1792434054&amp;q=1">1</a></span><span class="word-cloud">
+                            <a class='word-cloud-2' href="?its=1792434054&amp;q=rustup">rustup</a></span><span class="word-cloud">
+                            <a class='word-cloud-3' href="?its=1792434054&amp;q=rust">rust</a></span><span class="word-cloud">
+                            <a class='word-cloud-4' href="?its=1792434054&amp;q=components">components</a></span><span class="word-cloud">
+                            <a class='word-cloud-5' href="?its=1792434054&amp;q=installer">installer</a></span>                <p class="serp-links-score">                        <a href="?a=cache&amp;q=golang concurrency&amp;arg=https%3A%2F%2Fwww.infoworld.com%2Farticle%2F4217735%2Frustup-1-29-1-brings-concurrency-improvements.html&amp;its=1792434054"
+                            rel='nofollow'>
+                            Cached</a>.                        <a href="?a=related&amp;arg=https%3A%2F%2Fwww.infoworld.com%2Farticle%2F4217735%2Frustup-1-29-1-brings-concurrency-improvements.html&amp;its=1792434054" rel='nofollow'>Similar</a>.
+                                                <a href="?q=link%3Ahttps%3A%2F%2Fwww.infoworld.com%2Farticle%2F4217735%2Frustup-1-29-1-brings-concurrency-improvements.html&amp;its=1792434054" rel='nofollow'>Inlinks</a>.                            <a href="?q=ip%3A104.21.74.35&amp;its=1792434054" rel='nofollow'>IP:104.21.74.35</a>. <br class='show-narrow'><span title="Rank:1.46
+Rel:39.21
+" >Score:40.6639</span>                </p>
+                </div>            </div>
+            <h2>
+                            <a href="https://www.infoworld.com/article/4217735/rustup-1-29-1-brings-concurrency-improvements.html" rel="nofollow"  >rustup 1.29.1 brings <b>concurrency</b> improvements | InfoWorld</a>
+            </h2>
+            <p>brings <b>concurrency</b> improvements | InfoWorld .  Home  ... brings <b>concurrency</b> improvements news Sep 2, 2026 2 mins ... improves <b>concurrency</b> in two </p>        </div>
+        <div class='result'>
+            <div class="result-details"><img class="result-fav" alt="" src="/serp_icon/1792434054/aHR0cHM6Ly9jZG4udm9jYWJ1bGFyeS5jb20vaW1hZ2VzL2lvcy1pY29ucy8xMTR4MTE0LW9mZjVwbi5wbmc~" >            <span class="echo-link" >www.vocabulary.com/dictionary/concurrency</span>                <span class="result-more"
+                    onclick="toggleDisplay('result-extras-10')"
+                    tabindex="0">&bull;&bull;&bull;</span>                <div id="result-extras-10" class="result-extras">                    <p>
+                                        <span class='word-cloud-spacer'>Words:</span><span class="word-cloud">
+                            <a class='word-cloud-1' href="?its=1792434054&amp;q=concurrency">concurrency</a></span><span class="word-cloud">
+                            <a class='word-cloud-2' href="?its=1792434054&amp;q=vocabulary">vocabulary</a></span><span class="word-cloud">
+                            <a class='word-cloud-3' href="?its=1792434054&amp;q=acting">acting</a></span><span class="word-cloud">
+                            <a class='word-cloud-4' href="?its=1792434054&amp;q=agents">agents</a></span>                <p class="serp-links-score">                        <a href="?a=related&amp;arg=https%3A%2F%2Fwww.vocabulary.com%2Fdictionary%2Fconcurrency&amp;its=1792434054" rel='nofollow'>Similar</a>.
+                                                <a href="?q=link%3Ahttps%3A%2F%2Fwww.vocabulary.com%2Fdictionary%2Fconcurrency&amp;its=1792434054" rel='nofollow'>Inlinks</a>.                            <a href="?q=ip%3A104.18.40.231&amp;its=1792434054" rel='nofollow'>IP:104.18.40.231</a>. <br class='show-narrow'><span title="Rank:1.10
+Rel:39.75
+" >Score:40.8555</span>                </p>
+                </div>            </div>
+            <h2>
+                            <a href="https://www.vocabulary.com/dictionary/concurrency" rel="nofollow"  ><b>Concurrency</b> - Definition, Meaning & Synonyms | Vocabulary.com</a>
+            </h2>
+            <p>events <b>Concurrency</b> - Definition, Meaning & Synonyms |  ... Vocabulary.com <b>concurrency</b>.  acting together, as agents or  ... VocabTrainer™ .  </p>        </div>
+                    </div>
+            </div>
+                    <script>
+        var synthetic_open = "";
+        function recordClick(anchor, info)
+        {
+            if (info == null) {
+                info = encodeURI(anchor.href).replace(/\//g, "%2F");
+            }
+            var url = '/?c=search&a=recordClick&q=golang concurrency&arg=' + info;
+            var destination = synthetic_open ?
+                synthetic_open + encodeURIComponent(anchor.href) :
+                anchor.href;
+            fetch(url)
+                .then((response) => response.json())
+                .then((data) => {
+                    window.location = destination;
+                  })
+                .catch((error) => {
+                    console.error('Error:', error);
+                    return false;
+                });
+            return true;
+        }
+        function initRecordClick()
+        {
+            let links = document.querySelectorAll("div.result h2 a");
+            for (const link of links) {
+                link.onclick = () => {
+                    recordClick(link, null);
+                    return false;
+                };
+            }
+        }
+        initRecordClick();
+        </script>
+        <div class="center"><span class="none">[</span>
+                <a  id="next-button"
+                class="anchor-button"
+                style="margin:10px; width:60%;"
+                onclick='javascript:nextPage();'
+                href="?q=golang+concurrency&amp;its=1792434054&amp;limit=1"
+                 >Next</a>
+                <span class="none">]</span>
+                <script>
+                document.getElementById('next-button').addEventListener(
+                    "click", function(event) {
+                    nextPage();
+                    event.preventDefault();
+                }, true);
+                </script>
+            </div>        <div class=" footer-element">
+                    - <a href="/blog">Blog</a>                    - <a href="/privacy">Privacy</a>                    - <a href="/terms">Terms</a>                    - <a href="/bot">YioopBot</a> <br class="show-narrow">             - <a href="https://www.seekquarry.com/">Developed at SeekQuarry</a> -        </div>
+        <div class=" copyright center">
+        (c) 2026 SeekQuarry LLC - <a href="/">Yioop PHP Search Engine</a>        </div>
+        </div>        <script src="/scripts/basic.js" ></script><script src='/scripts/suggest.js' ></script>                <script src='/locale/en_US/resources/locale.js' ></script>        <div id='tl'></div>
+        <script>
+csrf_name ='YIOOP_TOKEN';            if (typeof yioop_post_scripts === 'undefined') {
+                yioop_post_scripts = [];
+            }
+            yioop_post_scripts.push( function() {
+                var settings_form = elt('settings-form');
+                saveFormState(settings_form);
+                settings_form.submitOnChange = function() {
+                    if (!equalFormSaveState(settings_form)) {
+                        settings_form.submit();
+                    } else {
+                        toggleOptions();
+                    }
+                };
+            }); var nextPage = initNextResultsPage(0, 6972, 10, '?q=golang+concurrency&its=1792434054', 'End of Results');
+;/*keep semi-colon just in case inserted JS didn't have */
+        if (typeof yioop_post_scripts === 'object' ) {
+            for (var callback_index in yioop_post_scripts) {
+                yioop_post_scripts[callback_index]();
+            }
+        }
+                if (typeof placeSearchCallout === "function") {
+            placeSearchCallout();
+            listen(window, "resize", placeSearchCallout);
+        }
+        </script>
+        </div>
+        </body>
+        </html>

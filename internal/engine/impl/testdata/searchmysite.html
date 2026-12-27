@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta charset="utf-8">
+	<meta name="description"
+		content="">
+	<meta name="keywords"
+		content="blog search engine, search personal websites, add search bar to website, free site search tool, custom website search, blog search bar code, ad free custom search, indieweb search, small website search engine">
+	<title>Search My Site - Search Results</title>
+	<link rel="stylesheet" type="text/css" href="/static/css/bootstrap.5.3.7.min.css" />
+	<link rel="stylesheet" type="text/css" href="/static/css/custom.css" />
+	<script defer src="/static/js/bootstrap.5.3.7.min.js"></script>
+	<script async defer data-domain="searchmysite.net" src="https://stats.searchmysite.net/js/plausible.js"></script>
+	<link href="/opensearch.xml" rel="search" title="searchmysite.net" type="application/opensearchdescription+xml">
+	<link rel="stylesheet" type="text/css" href="/static/css/letterpress.css" />
+	
+	<link rel="canonical" href="https://searchmysite.net/search/">
+	
+	<meta name="robots" content="noindex">
+</head>
+
+<body class="d-flex flex-column min-vh-100 sms-body">
+
+	<div class="sms-search-container">
+
+		<header class="search-header sms-layout-header">
+			<nav class="navbar navbar-expand-sm navbar-light" aria-label="searchmysite.net navbar">
+				<div class="container-fluid">
+					<div class="sms-logo">
+						<a href="/"><img src="../../../static/images/searchmysite-logo.svg"
+								alt="Search My Site Logo"></a>
+					</div>
+					<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#topnav"
+						aria-controls="topnav" aria-expanded="false" aria-label="Toggle navigation">
+						<span class="navbar-toggler-icon"></span>
+					</button>
+					<div class="collapse navbar-collapse flex-grow-0 sms-user-nav" id="topnav">
+						<ul class="navbar-nav">
+							<li class="nav-item">
+								<a class="nav-link sms-medium-font" href="/admin/add/">Add Site</a>
+							</li>
+							
+							<li class="nav-item">
+								<a class="nav-link sms-medium-font" href="/admin/manage/">Manage Site</a>
+							</li>
+							
+							
+						</ul>
+					</div>
+				</div>
+			</nav>
+		</header>
+	</div>
+
+	<main class="flex-grow-1">
+		<div class="container-fluid h-100 mt-5 col-md-8">
+
+			
+			<form action="/search/" class="sms-search-form-layout">
+				<div class="row mt-1">
+					<div class="col-md-12 pt-3">
+						<div class="input-group">
+							<input type="search" class="form-control sms-search-input sms-large-font" placeholder="Search..." name="q" id="query" aria-label="Search query" value="golang">
+							<button class="input-group-text sms-search-btn" type="submit">
+								<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor" class="bi bi-search" viewBox="0 0 16 16">
+									<path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"/>
+								</svg>
+							</button>
+						</div>
+					</div>
+				</div>
+			</form>
+
+			<div class="row sms-search-layout">
+				<div class="col-lg-12 text-center mt-1">
+					<nav class="navbar navbar-expand-sm sms-under-search-btns">
+						<ul class="nav">
+							<li class="nav-item">
+								<a class="nav-link sms-large-font" href="/search/browse/">Browse</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link sms-large-font" href="/search/new/">Newest</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link sms-large-font" href="/search/random/" target="_blank" rel="noopener noreferrer">Random</a>
+							</li>
+						</ul>
+						<ul class="nav sms-filters">
+							<li class="nav-item ms-5 sms-pr-0">
+								<a class="sms-large-font sms-filters-icon sms-btn" data-bs-toggle="offcanvas" href="#offcanvas" aria-controls="offcanvas">
+									Filters
+								</a>
+							</li>
+						</ul>	
+					</nav>
+				</div>
+			</div>
+
+			<div class="sms-dotted-line"></div>
+
+
+
+			
+			
+
+<h1 class="visually-hidden">Search Results</h1>
+
+<form method="POST" class="sms-results-form">
+
+	<script>
+		function refreshPage(formName) {
+			formName.submit();
+		}
+	</script>
+
+	
+
+	<div class="row mt-2 sms-results-filter-container">
+		<!-- <div class="col-sm-2 col-md-4 sms-filters">
+						<a class="btn btn-primary" data-bs-toggle="offcanvas" href="#offcanvas" role="button" aria-controls="offcanvas">
+						Filters
+						</a>
+					</div> -->
+		<div class="col-6 sms-feed sms-medium-font">
+			<em>
+				
+				1132 results
+				
+				
+				
+			</em>
+		</div>
+		<div class="col-6 col-md-8 sms-results-top-info">
+			<div class="input-group sms-sort-container">
+				<label class="sms-medium-font sms-sort-label d-none d-sm-block" for="sort">Sort by</label>
+				<select class="form-select sms-select sms-medium-font" id="sort" name="sort"
+					onchange="refreshPage(this.form);">
+					
+					<option value="score desc"  selected>Score (high-low)
+					</option>
+					
+					<option value="published_date desc" >Published (new-old)
+					</option>
+					
+					<option value="page_last_modified desc" >Modified (new-old)
+					</option>
+					
+				</select>
+			</div>
+		</div>
+	</div>
+
+	
+	<div class="row sms-results-list sms-t-48">
+		<div class="col-lg-12">
+			
+			<div class="search-result sms-b-72">
+				<h2 class="sms-h2 sms-b-8 sms-result-title">
+					
+					<a href="https://rachsmith.com/" class="result-title">
+						<span class="result-title-txt">Rach Smith&#39;s notes &amp; nuggets</span>
+					</a>
+				</h2>
+				
+				<p class="sms-p3"><a href="https://rachsmith.com/" class="result-link">https://rachsmith.com/</a></p>
+				
+				<p id="result-hightlight" class="sms-p1">
+					... . 
+ note 
+ : 
+ meta 
+ / 
+ 
+					
+					<b>golang</b> 
+ November 12, 2026 
+ The new site 
+ note 
+ : 
+ meta 
+ / 
+ writing ...
+					
+					
+				</p>
+				
+				
+				
+				<p class="sms-p3 sms-subresult"><a href="https://rachsmith.com/tag/golang" class="result-title-other">golang · Rach Smith&#39;s notes &amp; nuggets</a></p>
+				
+				<p class="sms-p3 sms-subresult"><a href="https://rachsmith.com/tag/development" class="result-title-other">development · Rach Smith&#39;s notes &amp; nuggets</a></p>
+				
+				<p class="sms-p3 sms-subresult"><a href="?q=golang&amp;domain=rachsmith.com" class="result-title-other">All 5 results from rachsmith.com</a></p>
+				
+			</div>
+			
+			<div class="search-result sms-b-72">
+				<h2 class="sms-h2 sms-b-8 sms-result-title">
+					
+					<a href="https://arkadiyt.com/2024/03/03/reverse-engineering-protobuf-definitiions-from-compiled-binaries/" class="result-title">
+						<span class="result-title-txt">Reverse Engineering Protobuf Definitions From Compiled Binaries</span>
+					</a>
+				</h2>
+				
+				<p class="sms-p3"><a href="https://arkadiyt.com/2024/03/03/reverse-engineering-protobuf-definitiions-from-compiled-binaries/" class="result-link">https://arkadiyt.com/2024/03/03/reverse-engineering-protobuf-definitiions-from-compiled-binaries/</a></p>
+				
+				<p id="result-hightlight" class="sms-p1">
+					... &#34;; 
+ message HelloWorld { 
+ string name = 1; 
+ } 
+ If we compile this with protoc to 
+					
+					<b>golang</b> we’ll get some ...
+					
+					
+				</p>
+				
+				
+			</div>
+			
+			<div class="search-result sms-b-72">
+				<h2 class="sms-h2 sms-b-8 sms-result-title">
+					
+					<a href="https://toby3d.me/ru/" class="result-title">
+						<span class="result-title-txt">Домашняя страница | toby3d</span>
+					</a>
+				</h2>
+				
+				<p class="sms-p3"><a href="https://toby3d.me/ru/" class="result-link">https://toby3d.me/ru/</a></p>
+				
+				<p id="result-hightlight" class="sms-p1">
+					... telegramпростой 
+					
+					<b>Golang</b>-пакет для работы с Telegram APIПротив теченияИнтерактивная викторина по типу ...
+					
+					
+				</p>
+				
+				
+				
+				<p class="sms-p3 sms-subresult"><a href="https://source.toby3d.me/explore/repos" class="result-title-other">Explore - NotDotSource</a></p>
+				
+				<p class="sms-p3 sms-subresult"><a href="https://source.toby3d.me/toby3d/telegraph" class="result-title-other">toby3d/telegraph: 📚 Official unofficial Golang bindings for Telegraph API - NotDotSource</a></p>
+				
+				<p class="sms-p3 sms-subresult"><a href="?q=golang&amp;domain=toby3d.me" class="result-title-other">All 26 results from toby3d.me</a></p>
+				
+			</div>
+			
+			<div class="search-result sms-b-72">
+				<h2 class="sms-h2 sms-b-8 sms-result-title">
+					
+					<a href="https://blog.paulhankin.net/tags/golang" class="result-title">
+						<span class="result-title-txt">golang </span>
+					</a>
+				</h2>
+				
+				<p class="sms-p3"><a href="https://blog.paulhankin.net/tags/golang" class="result-link">https://blog.paulhankin.net/tags/golang</a></p>
+				
+				<p id="result-hightlight" class="sms-p1">
+					Programming, Computer Science, Games and Other Things
+					
+					
+				</p>
+				
+				
+			</div>
+			
+			<div class="search-result sms-b-72">
+				<h2 class="sms-h2 sms-b-8 sms-result-title">
+					
+					<a href="https://darrelherbst.com/tags/golang/index.html" class="result-title">
+						<span class="result-title-txt">Golang</span>
+					</a>
+				</h2>
+				
+				<p class="sms-p3"><a href="https://darrelherbst.com/tags/golang/index.html" class="result-link">https://darrelherbst.com/tags/golang/index.html</a></p>
+				
+				<p id="result-hightlight" class="sms-p1">
+					... 
+					
+					<b>Golang</b> 
+ Septa 
+					
+					
+					<b>golang</b> library and command 
+ Starter for an AppEngine go service 
+ Get Google Oauth2 ...
+					
+				</p>
+				
+				
+				
+				<p class="sms-p3 sms-subresult"><a href="https://darrelherbst.com/tags/golang/" class="result-title-other">Golang</a></p>
+				
+				<p class="sms-p3 sms-subresult"><a href="https://darrelherbst.com/project/septa/" class="result-title-other">Septa golang library and command</a></p>
+				
+				<p class="sms-p3 sms-subresult"><a href="?q=golang&amp;domain=darrelherbst.com" class="result-title-other">All 46 results from darrelherbst.com</a></p>
+				
+			</div>
+			
+			<div class="search-result sms-b-72">
+				<h2 class="sms-h2 sms-b-8 sms-result-title">
+					
+					<a href="https://vickiboykis.com/" class="result-title">
+						<span class="result-title-txt">Tech Blog | ✰Vicki Boykis✰ </span>
+					</a>
+				</h2>
+				<p id="result-published-date">29 Oct 2026</p>
+				<p class="sms-p3"><a href="https://vickiboykis.com/" class="result-link">https://vickiboykis.com/</a></p>
+				
+				<p id="result-hightlight" class="sms-p1">
+					★Vicki Boykis★
+					
+					
+				</p>
+				
+				
+				
+				<p class="sms-p3 sms-subresult"><a href="https://vickiboykis.com/essays/" class="result-title-other">Essays | ✰Vicki Boykis✰ </a></p>
+				
+				<p class="sms-p3 sms-subresult"><a href="https://vickiboykis.com/2025/01/23/you-can-just-hack-on-atproto/" class="result-title-other">You can just hack on ATProto | ✰Vicki Boykis✰ </a></p>
+				
+				<p class="sms-p3 sms-subresult"><a href="?q=golang&amp;domain=vickiboykis.com" class="result-title-other">All 5 results from vickiboykis.com</a></p>
+				
+			</div>
+			
+			<div class="search-result sms-b-72">
+				<h2 class="sms-h2 sms-b-8 sms-result-title">
+					
+					<a href="https://www.alexedwards.net/blog" class="result-title">
+						<span class="result-title-txt">Blog– Alex Edwards</span>
+					</a>
+				</h2>
+				
+				<p class="sms-p3"><a href="https://www.alexedwards.net/blog" class="result-link">https://www.alexedwards.net/blog</a></p>
+				
+				<p id="result-hightlight" class="sms-p1">
+					... , 2019 
+ 
+					
+					<b>Golang</b> Interfaces Explained 
+ ★ 
+ Aug 06, 2019 
+ Using PostgreSQL JSONB with Go 
+ May 14, 2019 ...
+					
+					
+				</p>
+				
+				
+				
+				<p class="sms-p3 sms-subresult"><a href="https://www.alexedwards.net/blog?tag=favorite" class="result-title-other">Blog– Alex Edwards</a></p>
+				
+				<p class="sms-p3 sms-subresult"><a href="https://lets-go-further.alexedwards.net" class="result-title-other">Let’s Go Further! Advanced patterns for APIs and web applications in Go</a></p>
+				
+				<p class="sms-p3 sms-subresult"><a href="?q=golang&amp;domain=alexedwards.net" class="result-title-other">All 7 results from alexedwards.net</a></p>
+				
+			</div>
+			
+			<div class="search-result sms-b-72">
+				<h2 class="sms-h2 sms-b-8 sms-result-title">
+					
+					<a href="https://morepablo.com/2023/05/where-have-all-the-hackers-gone.html" class="result-title">
+						<span class="result-title-txt">🤠 &#34;Where have all the hackers gone?&#34; + a way to discuss programming languages 👨‍🎤</span>
+					</a>
+				</h2>
+				
+				<p class="sms-p3"><a href="https://morepablo.com/2023/05/where-have-all-the-hackers-gone.html" class="result-link">https://morepablo.com/2023/05/where-have-all-the-hackers-gone.html</a></p>
+				
+				<p id="result-hightlight" class="sms-p1">
+					...  languages, what are you actually comparing? 
+ While visiting a friend, he noticed I had a 
+					
+					<b>Golang</b> shirt, he ...
+					
+					
+				</p>
+				
+				
+			</div>
+			
+			<div class="search-result sms-b-72">
+				<h2 class="sms-h2 sms-b-8 sms-result-title">
+					
+					<a href="https://kmcd.dev/posts/http0.9-from-scratch/" class="result-title">
+						<span class="result-title-txt">HTTP/0.9 From Scratch | kmcd.dev</span>
+					</a>
+				</h2>
+				<p id="result-published-date">30 Jul 2024</p>
+				<p class="sms-p3"><a href="https://kmcd.dev/posts/http0.9-from-scratch/" class="result-link">https://kmcd.dev/posts/http0.9-from-scratch/</a></p>
+				
+				<p id="result-hightlight" class="sms-p1">
+					...  
+ | 
+ [#networking, #http, #
+					
+					<b>golang</b>, #tutorial]Building the foundation with HTTP/0.9ContentsIntroductionWelcome to the ...
+					
+					
+				</p>
+				
+				
+				
+				<p class="sms-p3 sms-subresult"><a href="https://kmcd.dev/tags/golang/" class="result-title-other">Posts tagged #golang | kmcd.dev</a></p>
+				
+				<p class="sms-p3 sms-subresult"><a href="https://kmcd.dev/tags/performance/" class="result-title-other">Posts tagged #performance | kmcd.dev</a></p>
+				
+				<p class="sms-p3 sms-subresult"><a href="?q=golang&amp;domain=kmcd.dev" class="result-title-other">All 21 results from kmcd.dev</a></p>
+				
+			</div>
+			
+			<div class="search-result sms-b-72">
+				<h2 class="sms-h2 sms-b-8 sms-result-title">
+					
+					<a href="https://syscall.cafe/tags/golang/" class="result-title">
+						<span class="result-title-txt">Golang | syscall.cafe</span>
+					</a>
+				</h2>
+				
+				<p class="sms-p3"><a href="https://syscall.cafe/tags/golang/" class="result-link">https://syscall.cafe/tags/golang/</a></p>
+				
+				<p id="result-hightlight" class="sms-p1">
+					... 
+					
+					<b>Golang</b> 
+ 2025 
+ 18 Mar 
+ Introducing tide, my own text editor ...
+					
+					
+				</p>
+				
+				
+				
+				<p class="sms-p3 sms-subresult"><a href="https://syscall.cafe/tags/" class="result-title-other">Tags | syscall.cafe</a></p>
+				
+				<p class="sms-p3 sms-subresult"><a href="https://syscall.cafe/posts/2025/tide/" class="result-title-other">Introducing tide, my own text editor | syscall.cafe</a></p>
+				
+				<p class="sms-p3 sms-subresult"><a href="?q=golang&amp;domain=syscall.cafe" class="result-title-other">All 3 results from syscall.cafe</a></p>
+				
+			</div>
+			
+		</div>
+	</div>
+	
+	
+
+	<div class="sms-dotted-line sms-b-20"></div>
+
+	<div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvas" aria-labelledby="offcanvasLabel">
+		<div class="offcanvas-header">
+			<h5 class="offcanvas-title" id="offcanvasLabel">Filters</h5>
+			<button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+		</div>
+		<div class="offcanvas-body">
+			
+			
+			Category<br>
+			
+			<div class="form-check">
+				<input class="form-check-input" type="checkbox" name="site_category"
+					value="personal-website" id="site_category-personal-website" onchange="refreshPage(this.form);" >
+				<label class="form-check-label" for="site_category-personal-website">personal-website (1130)</label>
+			</div>
+			
+			<div class="form-check">
+				<input class="form-check-input" type="checkbox" name="site_category"
+					value="independent-website" id="site_category-independent-website" onchange="refreshPage(this.form);" >
+				<label class="form-check-label" for="site_category-independent-website">independent-website (2)</label>
+			</div>
+			
+			
+			
+			
+			Domain<br>
+			
+			<div class="form-check">
+				<input class="form-check-input" type="checkbox" name="domain"
+					value="brightball.com" id="domain-brightball.com" onchange="refreshPage(this.form);" >
+				<label class="form-check-label" for="domain-brightball.com">brightball.com (50)</label>
+			</div>
+			
+			<div class="form-check">
+				<input class="form-check-input" type="checkbox" name="domain"
+					value="circuitshelter.com" id="domain-circuitshelter.com" onchange="refreshPage(this.form);" >
+				<label class="form-check-label" for="domain-circuitshelter.com">circuitshelter.com (48)</label>
+			</div>
+			
+			<div class="form-check">
+				<input class="form-check-input" type="checkbox" name="domain"
+					value="gilesthomas.com" id="domain-gilesthomas.com" onchange="refreshPage(this.form);" >
+				<label class="form-check-label" for="domain-gilesthomas.com">gilesthomas.com (48)</label>
+			</div>
+			
+			<div class="form-check">
+				<input class="form-check-input" type="checkbox" name="domain"
+					value="darrelherbst.com" id="domain-darrelherbst.com" onchange="refreshPage(this.form);" >
+				<label class="form-check-label" for="domain-darrelherbst.com">darrelherbst.com (46)</label>
+			</div>
+			
+			<div class="form-check">
+				<input class="form-check-input" type="checkbox" name="domain"
+					value="cantillo.dev" id="domain-cantillo.dev" onchange="refreshPage(this.form);" >
+				<label class="form-check-label" for="domain-cantillo.dev">cantillo.dev (45)</label>
+			</div>
+			
+			<div class="form-check">
+				<input class="form-check-input" type="checkbox" name="domain"
+					value="willem.dev" id="domain-willem.dev" onchange="refreshPage(this.form);" >
+				<label class="form-check-label" for="domain-willem.dev">willem.dev (36)</label>
+			</div>
+			
+			
+			
+			
+			In web feed<br>
+			
+			<div class="form-check">
+				<input class="form-check-input" type="checkbox" name="in_web_feed"
+					value="False" id="in_web_feed-False" onchange="refreshPage(this.form);" >
+				<label class="form-check-label" for="in_web_feed-False">False (824)</label>
+			</div>
+			
+			<div class="form-check">
+				<input class="form-check-input" type="checkbox" name="in_web_feed"
+					value="True" id="in_web_feed-True" onchange="refreshPage(this.form);" >
+				<label class="form-check-label" for="in_web_feed-True">True (308)</label>
+			</div>
+			
+			
+			
+			
+			Language<br>
+			
+			<div class="form-check">
+				<input class="form-check-input" type="checkbox" name="language_primary"
+					value="en" id="language_primary-en" onchange="refreshPage(this.form);" >
+				<label class="form-check-label" for="language_primary-en">en (949)</label>
+			</div>
+			
+			<div class="form-check">
+				<input class="form-check-input" type="checkbox" name="language_primary"
+					value="fr" id="language_primary-fr" onchange="refreshPage(this.form);" >
+				<label class="form-check-label" for="language_primary-fr">fr (8)</label>
+			</div>
+			
+			<div class="form-check">
+				<input class="form-check-input" type="checkbox" name="language_primary"
+					value="zh" id="language_primary-zh" onchange="refreshPage(this.form);" >
+				<label class="form-check-label" for="language_primary-zh">zh (4)</label>
+			</div>
+			
+			<div class="form-check">
+				<input class="form-check-input" type="checkbox" name="language_primary"
+					value="da" id="language_primary-da" onchange="refreshPage(this.form);" >
+				<label class="form-check-label" for="language_primary-da">da (1)</label>
+			</div>
+			
+			<div class="form-check">
+				<input class="form-check-input" type="checkbox" name="language_primary"
+					value="de" id="language_primary-de" onchange="refreshPage(this.form);" >
+				<label class="form-check-label" for="language_primary-de">de (1)</label>
+			</div>
+			
+			<div class="form-check">
+				<input class="form-check-input" type="checkbox" name="language_primary"
+					value="it" id="language_primary-it" onchange="refreshPage(this.form);" >
+				<label class="form-check-label" for="language_primary-it">it (1)</label>
+			</div>
+			
+			<div class="form-check">
+				<input class="form-check-input" type="checkbox" name="language_primary"
+					value="ru" id="language_primary-ru" onchange="refreshPage(this.form);" >
+				<label class="form-check-label" for="language_primary-ru">ru (1)</label>
+			</div>
+			
+			
+			
+		</div>
+	</div>
+
+	<nav aria-label="Page navigation">
+
+		<div class="row">
+			<div class="col-lg-2">
+				<a class="btn align-baseline sms-feed-link" href="https://searchmysite.net/api/v1/feed/search/?q=golang"><span
+						class="sms-feed-label sms-medium-font">Feed</span></a>
+			</div>
+			<div class="col-lg-10">
+				<ul class="pagination pg-blue justify-content-end">
+					
+					
+					<li class="page-item active"><a class="page-link">1</a></li>
+					
+					
+					
+					<button type="submit" name="page" value="2" class="page-item page-link">2</button>
+					
+					
+					
+					<button type="submit" name="page" value="3" class="page-item page-link">3</button>
+					
+					
+					
+					<button type="submit" name="page" value="4" class="page-item page-link">4</button>
+					
+					
+					
+					<button type="submit" name="page" value="5" class="page-item page-link">5</button>
+					
+					
+					
+					<button type="submit" name="page" value="6" class="page-item page-link">6</button>
+					
+					
+					
+					<button type="submit" name="page" value="7" class="page-item page-link">7</button>
+					
+					
+					
+					<button type="submit" name="page" value="8" class="page-item page-link">8</button>
+					
+					
+					
+					<button type="submit" name="page" value="9" class="page-item page-link">9</button>
+					
+					
+					
+					<button type="submit" name="page" value="10" class="page-item page-link">10</button>
+					
+					
+				</ul>
+			</div>
+		</div>
+	</nav>
+
+	
+
+</form>
+
+
+			<div class="row mt-5">
+				<div class="col"></div>
+			</div>
+		</div>
+	</main>
+
+	<footer class="footer">
+		<div class="container-fluid">
+			<div class="row justify-content-sm-around justify-content-md-evenly align-items-start ms-3 me-3">
+				<div class="col-12 col-md-auto order-2 order-md-1 text-md-start ">
+					<h4 class="sms-h4">Product</h4>
+					<ul class="list-unstyled sms-list-2">
+						<li><a href="/pages/about/">About</a></li>
+						<li><a href="/pages/privacy/">Privacy</a></li>
+						<li><a href="/pages/terms/">Terms</a></li>
+						<li><a href="/pages/website-search-tool/">Website Search Tool</a></li>
+					</ul>
+					<div class="mt-5">
+						<p class="small fw-lighter">Made and hosted in the EU &#x1F1EA;&#x1F1FA;</p>
+						<p class="small fw-lighter">
+							<a href="https://aeliantech.com/" target="_blank">Aelian Tech Ltd</a>
+							and open source contributors, 2020-2026
+						</p>
+					</div>
+				</div>
+				<div class="col-12 col-md-auto order-1 order-md-2 text-md-start mb-4">
+					<h4 class="sms-h4">Community</h4>
+					<ul class="list-unstyled sms-list-2">
+						<li><a href="https://blog.searchmysite.net/">Blog</a></li>
+						<li><a href="/admin/contact/">Contact</a></li>
+						<li><a href="https://github.com/searchmysite/searchmysite.net/discussions">Discussion</a>
+						</li>
+						<li><a href="/pages/documentation/">Documentation</a></li>
+						<li><a href="https://github.com/searchmysite/searchmysite.net">Source</a></li>
+					</ul>
+				</div>
+			</div>
+		</div>
+	</footer>
+
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a70617733a1c6dcc',t:'MTc5ODM1MTA4Ng=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a70617733a1c6dcc',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+
+</html>

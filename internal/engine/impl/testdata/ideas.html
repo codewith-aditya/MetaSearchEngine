@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<head><title>IDEAS/RePEc search</title>
+
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" integrity="sha256-pdY4ejLKO67E0CM2tbPtq1DJ3VGDVVdqAR6j3ZwdiE4=" crossorigin="anonymous">
+    <link rel="stylesheet" href="/css/font-awesome.min.css">
+    <link href="/css/normalnew.css" rel="stylesheet" type="text/css"/>
+    <link href="/css/pushy.css" rel="stylesheet" type="text/css"/>
+    <link rel="icon" type="image.jpg" href="/favicon.ico">
+
+</head>
+
+<body onload="checkCookie()">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G63YGSJVZ7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-G63YGSJVZ7');
+</script>
+<div class="container">
+    <div id="header" class="row">
+      <nav class="navbar navbar-collapse navbar-expand-md" role="navigation">
+          <a class="navbar-brand" href="/">
+            <img width="125" src="/ideas4.jpg" border="0" alt="IDEAS home">
+          </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-toggle="collapse" data-target="#mobilesearch" aria-controls="mobilesearch" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"><i class="bi bi-search"></i></span>
+        </button>
+        <div class="collapse" id="mobilesearch">
+          <div class="form-inline">
+          <form method="POST" action="/cgi-bin/htsearch2" id="mobilesearch" role="search" class="card card-body">
+            <div class="input-group">
+              <input class="form-control" type="text" name="q" value="" placeholder="Search econ literature">
+              <span class="input-group-btn">
+              <button type="submit" class="btn" style="background-color: #2d4e8b; color: white;" aria-label="Search">
+                <i class="bi-search"></i>
+              </button>
+              <!--  <input class="btn btn-default btn-lg fa" type="submit" value="&#xf002;" style="color:white;background-color:#2d4e8b;">-->
+              </span>
+            </div>
+            <a href="/search.html" class="advanced-search">Advanced search</a>
+          </form>
+          </div>
+          </div>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-toggle="collapse" data-target="#mobilemenu" aria-controls="mobilemenu" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"><i class="bi bi-list"></i></span>
+        </button>
+        <div class="collapse" id="mobilemenu">
+          <ul class="navbar-nav mr-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="/">Economic literature:</a> <a href="/i/p.html">papers</A>, <a href="/i/a.html">articles</A>, <a href="/i/c.html">software</A>, <a href="/i/h.html">chapters</A>, <a href="
+/i/b.html">books</A>.
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="/i/e.html">Authors</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="http://edirc.repec.org/">Institutions</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="/top/">Rankings</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="/help.html" target="NEW">Help/FAQ  <i class="bi bi-box-arrow-up-right"></i></a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="/cgi-bin/myideas.cgi">MyIDEAS <I class="bi bi-lightbulb"></I></a>
+            </li>
+            <li class="nav-item">
+              <span class="nav-text">More options at page bottom</span>
+            </li>
+          </ul>
+        </div>
+        <div class="d-none d-md-inline">
+          <ul class="nav nav-fill" id="topnav">
+            <li class="nav-item">
+              <a class="nav-link" href="/">Economic literature</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="/i/e.html">Authors</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="http://edirc.repec.org/">Institutions</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="/top/">Rankings</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="/help.html" target="NEW">Help/FAQ  <i class="bi bi-box-arrow-up-right"></i></a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="/cgi-bin/myideas.cgi" style="color:blue;">MyIDEAS <I class="bi bi-lightbulb"></I> <small>(now improved)</small></a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+
+
+    <div class="row">
+      <div style="margin-top: -10px;">
+
+
+        <div id="sidebar" class="sidebar-nav-fixed pull-right d-none d-print-none d-md-inline col-md-3">
+          <div class="inline-form">
+          <form method="POST" action="/cgi-bin/htsearch2" id="topsearch" role="search" class="navbar-form navbar-right">
+            <div class="input-group">
+              <input class="form-control" type="text" name="q" value="" placeholder="Search econ literature">
+              <button type="submit" class="btn" style="background-color: #2d4e8b; color: white;" aria-label="Search">
+                <i class="bi-search"></i>
+              </button>
+<!--            <input class="btn fa" type="submit" value="&#xf002;" style="color:white;background-color:#2d4e8b;">-->
+            </div>
+            <a href="/search.html" class="advanced-search">Advanced search</a>
+          </form>
+          </div>
+          <div id="menu">
+            <h3>Browse Econ Literature</h3>
+            <ul>
+              <li><a href="/i/p.html">Working papers</a></li>
+              <li><a href="/i/a.html">Journals</a></li>
+              <li><a href="/i/c.html">Software components</a></li>
+              <li><a href="/i/b.html">Books</a></li>
+              <li><a href="/i/h.html">Book chapters</a></li>
+              <li><a href="/j/">JEL classification</a></li>
+            </ul>
+
+            <h3>More features</h3>
+            <ul>
+              <li><a href="http://nep.repec.org/">Subscribe to new research</a></li>
+              <li><a href="https://biblio.repec.org/">RePEc Biblio</a></li>
+              <li><a href="https://authors.repec.org/">Author registration</a></li>
+              <li><a href="/v/">Economics Virtual Seminar Calendar</a></li>
+              <li><a href="https://confwatcher.b2ideas.eu/"><font color="red">ConfWatcher</font></a> NEW!</li>
+            </ul>
+            <script async src="https://news.google.com/swg/js/v1/publisher.js"></script>
+            <div google-add-preferred-source-btn></div>    
+          </div>
+        </div>
+        <div class="d-none d-print-block">
+          <img width="145" src="/ideas4.jpg" border="0" alt="IDEAS home"> Printed from https://ideas.repec.org<!--#echo var="REQUEST_URI"-->
+        </div>
+
+        <div id="main" class="col-12 col-md-9">
+        <div class="site-overlay"></div>
+          <div class="d-print-none">
+<div id="messages" class="col-xs-12">
+<!--<p><font color="red">IDEAS is struggling with massive bot traffic, please be patient. We apologize for the inconvenience.</font></p>-->
+<span class="share-block">
+ &nbsp;<a href="https://bsky.app/intent/compose?text=Found%20on%20RePEc/IDEAS:%20https://ideas.repec.org/%20&#128161;" target="_NEW"><i class="bi bi-bluesky"></i></a>&nbsp;
+            <share-to-mastodon message="Found on RePEc/IDEAS:" url='https://ideas.repec.org/'><font color="#2d4e8b"><i class="bi bi-mastodon"></i></font></share-to-mastodon>
+            <a class="share-twitter bi bi-twitter-x" href="#" title="Share on Twitter"></a>
+            <a class="share-facebook bi bi-facebook" href="#" title="Share on Facebook"></a>
+            <a class="share-reddit bi bi-reddit" href="#" title="Share on Reddit"></a>
+            <a class="share-linkedin bi bi-linkedin" href="#"  title="Share on LinkedIn"></a>
+            <a class="share-email bi bi-envelope" href="#"  title="Share by Email"></a>
+            <a class="share-print bi bi-printer" href="#" title="Print this page"></a>
+</span>
+<span id="myideas">
+<a href="/cgi-bin/myideas.cgi" data-bs-toggle="tooltip" data-toggle="tooltip" title="MyIDEAS: not logged in">
+<i class="bi bi-lightbulb"></i>
+<i class="bi bi-lock"></i>&nbsp;</a>
+</span>
+
+<script>
+function loadDoc(url,cfunc) {
+  var xhttp = new XMLHttpRequest();
+  xhttp.onreadystatechange = function() {
+    if (xhttp.readyState == 4 && xhttp.status == 200) {
+      cfunc(xhttp);
+    }
+  };
+  xhttp.open("GET", url, true);
+  xhttp.send();
+}
+function myFunction(xhttp) {
+  document.getElementById("response").innerHTML = xhttp.responseText;
+}
+</script><span id="response"></span>
+</div>
+          </div>
+          <div id="content-block">
+
+<h1>IDEAS/RePEc search</h1>
+
+<form method="POST" action="/cgi-bin/htsearch2"> 
+        <input type="hidden" name="form" value="extended">
+        <input type="hidden" name="wm" value="wrd">
+        <input type="hidden" name="dt" value="range">
+        <div class="row" style="margin-top: 12px; margin-bottom: 12px;">
+          <div class="form-group col-auto">
+            <select name="ul" class="form-control input-sm" id="ul-select">
+    
+<option value="" select="selected"
+>All</option>
+    <option value="%/a/%"
+>Articles</option>
+    <option value="%/p/%"
+>Papers</option>
+    <option value="%/h/%"
+>Chapters</option>
+    <option value="%/b/%"
+>Books</option>
+    <option value="%/c/%"
+>Software</option>
+            </select>
+          </div>
+          <div class="col-12 col-md">
+            <input class="form-control fill" type="text" name="q" value=' monetary policy ' style="float: left;">
+          </div>
+          <div class="col-auto">
+              <button type="submit" class="btn" style="background-color: #2d4e8b; color: white;" aria-label="Search">
+                <i class="bi-search"></i>
+              </button>
+           <!--<button class="btn btn-lg fa" type="submit" name="cmd" value="Search!" style="color:white;background-color:#2d4e8b;">&#xf002;</button>-->
+          </div>
+        </div>
+        <div class="row" style="margin-top: 12px; margin-bottom: 12px;">
+          <div class="col-12 col-sm-6 col-lg-3">
+            <div class="form-group">
+              <label class="control-label" for="wf-select">
+                In:</label>
+              <div>
+                <select id="wf-select" class="form-control input-sm" name="wf">
+                  <option value="4BFF"
+>Whole record </option>
+                  <option value="F000"
+>Abstract</option>
+                  <option value="0F00"
+>Keywords</option>
+                  <option value="00F0"
+>Title</option>
+                  <option value="000F"
+>Author</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-3">
+            <div class="form-group">
+              <label for="s-select" class="control-label">Sort by:</label>
+              <div>
+                <select id="s-select" class="form-control input-sm" name="s">
+                  <option value="R"
+>Relevance</option>
+                  <option value="d"
+>Oldest</option>
+                  <option value="D"
+>Most recent</option>
+                  <option value="C"
+>Most cited</option>
+                  <option value="T"
+>Title alphabet</option>
+                  <option value="A"
+>Recently added</option>
+                  <option value="S"
+>Recent & relevant</option>
+                  <option value="Q"
+>Relevant & cited</option>
+                  <option value="B"
+>Recent & cited</option>
+  </select>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-3">
+            <div class="form-group">
+              <label for="from-select" class="control-label">From: </label>
+              <div>
+                <select class="form-control input-sm" name="db" id="from-select">
+                  <option value=""
+ selected
+>Any Year</option>
+    <option value="01/01/2026"
+>2026</option>
+    <option value="01/01/2025"
+>2025</option>
+    <option value="01/01/2024"
+>2024</option>
+    <option value="01/01/2023"
+>2023</option>
+    <option value="01/01/2022"
+>2022</option>
+    <option value="01/01/2021"
+>2021</option>
+    <option value="01/01/2020"
+>2020</option>
+    <option value="01/01/2019"
+>2019</option>
+    <option value="01/01/2018"
+>2018</option>
+    <option value="01/01/2017"
+>2017</option>
+    <option value="01/01/2016"
+>2016</option>
+    <option value="01/01/2015"
+>2015</option>
+    <option value="01/01/2014"
+>2014</option>
+    <option value="01/01/2013"
+>2013</option>
+    <option value="01/01/2012"
+>2012</option>
+    <option value="01/01/2011"
+>2011</option>
+    <option value="01/01/2010"
+>2010</option>
+    <option value="01/01/2009"
+>2009</option>
+    <option value="01/01/2008"
+>2008</option>
+    <option value="01/01/2007"
+>2007</option>
+    <option value="01/01/2006"
+>2006</option>
+    <option value="01/01/2005"
+>2005</option>
+    <option value="01/01/2004"
+>2004</option>
+    <option value="01/01/2003"
+>2003</option>
+    <option value="01/01/2002"
+>2002</option>
+    <option value="01/01/2001"
+>2001</option>
+    <option value="01/01/2000"
+>2000</option>
+    <option value="01/01/1999"
+>1999</option>
+    <option value="01/01/1998"
+>1998</option>
+    <option value="01/01/1997"
+>1997</option>
+    <option value="01/01/1996"
+>1996</option>
+    <option value="01/01/1995"
+>1995</option>
+    <option value="01/01/1994"
+>1994</option>
+    <option value="01/01/1993"
+>1993</option>
+    <option value="01/01/1992"
+>1992</option>
+    <option value="01/01/1991"
+>1991</option>
+    <option value="01/01/1990"
+>1990</option>
+    <option value="01/01/1985"
+>1985</option>
+    <option value="01/01/1980"
+>1980</option>
+    <option value="01/01/1975"
+>1975</option>
+    <option value="01/01/1970"
+>1970</option>
+    <option value="01/01/1960"
+>1960</option>
+    <option value="01/01/1950"
+>1950</option>
+    <option value="01/01/1940"
+>1940</option>
+    <option value="01/01/1930"
+>1930</option>
+    <option value="01/01/1900"
+>1900</option>
+    <option value="01/01/1800"
+>1800</option>
+    <option value="01/01/1700"
+>1700</option>
+                </select>
+              </div>
+            </div>
+      </div>
+
+          <div class="col-12 col-sm-6 col-lg-3">
+            <div class="form-group">
+              <label for="to-select" class="control-label">To: </label>
+              <div class="">
+                <select id="to-select" class="form-control input-sm" name="de">
+                  <option value=""
+ selected
+>Any Year</option>
+    <option value="31/12/2026"
+>2026</option>
+    <option value="31/12/2025"
+>2025</option>
+    <option value="31/12/2024"
+>2024</option>
+    <option value="31/12/2023"
+>2023</option>
+    <option value="31/12/2022"
+>2022</option>
+    <option value="31/12/2021"
+>2021</option>
+    <option value="31/12/2020"
+>2020</option>
+    <option value="31/12/2019"
+>2019</option>
+    <option value="31/12/2018"
+>2018</option>
+    <option value="31/12/2017"
+>2017</option>
+    <option value="31/12/2016"
+>2016</option>
+    <option value="31/12/2015"
+>2015</option>
+    <option value="31/12/2014"
+>2014</option>
+    <option value="31/12/2013"
+>2013</option>
+    <option value="31/12/2012"
+>2012</option>
+    <option value="31/12/2011"
+>2011</option>
+    <option value="31/12/2010"
+>2010</option>
+    <option value="31/12/2009"
+>2009</option>
+    <option value="31/12/2008"
+>2008</option>
+    <option value="31/12/2007"
+>2007</option>
+    <option value="31/12/2006"
+>2006</option>
+    <option value="31/12/2005"
+>2005</option>
+    <option value="31/12/2004"
+>2004</option>
+    <option value="31/12/2003"
+>2003</option>
+    <option value="31/12/2002"
+>2002</option>
+    <option value="31/12/2001"
+>2001</option>
+    <option value="31/12/2000"
+>2000</option>
+    <option value="31/12/1999"
+>1999</option>
+    <option value="31/12/1998"
+>1998</option>
+    <option value="31/12/1997"
+>1997</option>
+    <option value="31/12/1996"
+>1996</option>
+    <option value="31/12/1995"
+>1995</option>
+    <option value="31/12/1994"
+>1994</option>
+    <option value="31/12/1993"
+>1993</option>
+    <option value="31/12/1992"
+>1992</option>
+    <option value="31/12/1991"
+>1991</option>
+    <option value="31/12/1990"
+>1990</option>
+    <option value="31/12/1985"
+>1985</option>
+    <option value="31/12/1980"
+>1980</option>
+    <option value="31/12/1975"
+>1975</option>
+    <option value="31/12/1970"
+>1970</option>
+    <option value="31/12/1960"
+>1960</option>
+    <option value="31/12/1950"
+>1950</option>
+    <option value="31/12/1940"
+>1940</option>
+    <option value="31/12/1930"
+>1930</option>
+    <option value="31/12/1900"
+>1900</option>
+    <option value="31/12/1800"
+>1800</option>
+    <option value="31/12/1700"
+>1700</option>
+                </select>
+
+          </div>
+            </div>
+          </div>
+        </div>
+      <span style="position:absolute;right:0px;transform: translateY(-12px);color:red">New search options! See the <a href="/search.html">search page</a></span>
+      </form>
+    </div>
+    
+
+<font color="red">RePEc Biblio entry about <a href="https://biblio.repec.org/entry/iabdabe.html">Money and monetary policy</A>.<P></font> Found 101194 results
+ for <i>monetary policy</i>, showing 
+1-10
+<ol class="list-group" start="1">
+<li class="list-group-item downfree"> International <b>monetary</b> Fund (2003): <a href="https://ideas.repec.org/p/imf/imfwpa/2003-094.html" target="_blank">Cross&#45;Country&#32;and&#32;Cross&#45;Sector&#32;Analysis&#32;of&#32;Transparency&#32;of&#32;<b>Monetary</b>&#32;and&#32;Financial&#32;<b>Policies</b></a><hr>In&#32;this&#32;paper&#32;we&#32;construct&#32;indices&#32;of&#32;transparency&#32;of&#32;<b>monetary</b>&#32;and&#32;financial&#32;<b>policies</b>&#44;&#32;based&#32;on&#32;self&#45;evaluations&#32;carried&#32;out&#32;by&#32;135&#32;IMF&#32;member&#32;countries&#32;in&#32;1999&#44;&#32;and&#32;use&#32;them&#32;to&#32;identify&#32;transparency&#32;patterns&#32;across&#32;different&#32;<b>policies</b>&#32;and&#32;country&#32;groups&#46;&#32;We&#32;find&#32;that&#32;across&#32;all&#32;countries&#44;&#32;transparency&#32;is&#32;highest&#32;in&#32;the&#32;formulation&#32;and&#32;conduct&#32;of&#32;<b>monetary</b>&#32;<b>policy</b>&#32;and&#32;lowest&#32;in&#32;insurance&#32;supervision&#32;and&#32;deposit&#45;insurance&#32;oversight&#46;&#32;Across&#32;country&#32;groups&#32;having&#32;similar&#32;political&#x2F;economic&#32;characteristics&#44;&#32;the&#32;average&#32;degree&#32;of&#32;transparency&#32;is&#32;highest&#32;in&#32;advanced&#32;countries&#32;and&#32;lowest&#32;in&#32;developing&#32;ones&#32;for&#32;both&#32;<b>monetary</b>&#32;<b>policy</b>&#32;and&#32;those&#32;financial&#32;<b>policies</b>&#32;for&#32;which&#32;there&#32;are&#32;differences&#32;between&#32;country&#32;group&#32;means&#46; <font color="green">(6&nbsp;citations)</font><br><i>RePEc:imf:imfwpa:2003/094</i>
+<span onclick="loadDoc('https://ideas.repec.org/cgi-bin/myiadd3.cgi?RePEc:imf:imfwpa:2003/094',myFunction);return true;"> <font color="#0000fc"><i class="bi bi-bookmark"></i>&nbsp;Save to MyIDEAS <i class="bi bi-lightbulb"></i></font></span></li>
+
+<li class="list-group-item downfree"> International <b>monetary</b> Fund (1998): <a href="https://ideas.repec.org/p/imf/imfwpa/1998-025.html" target="_blank">Coordination&#32;of&#32;<b>Monetary</b>&#32;and&#32;Fiscal&#32;<b>Policies</b></a><hr>Recently&#44;&#32;<b>monetary</b>&#32;authorities&#32;have&#32;increasingly&#32;focused&#32;on&#32;implementing&#32;<b>policies</b>&#32;to&#32;ensure&#32;price&#32;stability&#32;and&#32;strengthen&#32;central&#32;bank&#32;independence&#46;&#32;... This&#32;“divorce”&#32;of&#32;<b>monetary</b>&#32;and&#32;debt&#32;management&#32;functions&#32;in&#32;no&#32;way&#32;lessens&#32;the&#32;need&#32;for&#32;effective&#32;coordination&#32;of&#32;<b>monetary</b>&#32;and&#32;fiscal&#32;<b>policy</b>&#32;if&#32;overall&#32;economic&#32;performance&#32;is&#32;to&#32;be&#32;optimized&#32;and&#32;maintained&#32;in&#32;the&#32;long&#32;term&#46;&#32; <font color="green">(12&nbsp;citations)</font><br><i>RePEc:imf:imfwpa:1998/025</i>
+<span onclick="loadDoc('https://ideas.repec.org/cgi-bin/myiadd3.cgi?RePEc:imf:imfwpa:1998/025',myFunction);return true;"> <font color="#0000fc"><i class="bi bi-bookmark"></i>&nbsp;Save to MyIDEAS <i class="bi bi-lightbulb"></i></font></span></li>
+
+<li class="list-group-item downfree"> International <b>monetary</b> Fund (1988): <a href="https://ideas.repec.org/p/imf/imfwpa/1988-014.html" target="_blank">Exchange&#32;Rate&#32;Arrangements&#32;and&#32;<b>Monetary</b>&#32;<b>Policy</b></a><hr>This&#32;paper&#32;examines&#32;the&#32;relationship&#32;between&#32;<b>monetary</b>&#32;and&#32;exchange&#32;rate&#32;<b>policies</b>&#32;by&#32;considering&#32;the&#32;factors&#32;that&#32;have&#32;led&#32;the&#32;authorities&#32;in&#32;developed&#32;and&#32;developing&#32;countries&#32;in&#32;Asia&#32;to&#32;alter&#32;their&#32;use&#32;of&#32;<b>monetary</b>&#32;<b>policy</b>&#32;instruments&#32;and&#32;exchange&#32;rate&#32;arrangements&#32;since&#32;the&#32;mid&#45;1970s&#46;&#32;There&#32;is&#32;first&#32;consideration&#32;of&#32;the&#32;extent&#32;to&#32;which&#32;real&#32;and&#32;<b>monetary</b>&#32;shocks&#44;&#32;country&#32;size&#44;&#32;and&#32;the&#32;degree&#32;of&#32;goods&#32;and&#32;capital&#32;market&#32;integration&#32;can&#32;explain&#32;the&#32;evolution&#32;of&#32;exchange&#32;rate&#32;arrangements&#46;&#32;There&#32;is&#32;then&#32;an&#32;examination&#32;of&#32;the&#32;factors&#32;influencing&#32;the&#32;choice&#32;of&#32;money&#32;and&#32;credit&#32;<b>policy</b>&#32;instruments&#46;&#32;Finally&#44;&#32;there&#32;is&#32;a&#32;discussion&#32;of&#32;integrating&#32;<b>monetary</b>&#32;and&#32;exchange&#32;<b>policies</b>&#32;with&#32;extensive&#32;trade&#32;and&#32;financial&#32;market&#32;reforms&#46; <font color="green">(2&nbsp;citations)</font><br><i>RePEc:imf:imfwpa:1988/014</i>
+<span onclick="loadDoc('https://ideas.repec.org/cgi-bin/myiadd3.cgi?RePEc:imf:imfwpa:1988/014',myFunction);return true;"> <font color="#0000fc"><i class="bi bi-bookmark"></i>&nbsp;Save to MyIDEAS <i class="bi bi-lightbulb"></i></font></span></li>
+
+<li class="list-group-item downfree"> International <b>monetary</b> Fund (2016): <a href="https://ideas.repec.org/p/imf/imfscr/2016-176.html" target="_blank">Asean&#45;5&#32;Cluster&#32;Report&#58;&#32;Evolution&#32;of&#32;<b>Monetary</b>&#32;<b>Policy</b>&#32;Frameworks</a><hr>This&#32;paper&#32;examines&#32;the&#32;evolution&#32;of&#32;<b>monetary</b>&#32;<b>policy</b>&#32;frameworks&#32;of&#32;the&#32;Association&#32;of&#32;Southeast&#32;Asian&#32;Nations&#32;&#40;ASEAN&#41;&#45;5&#32;economies&#44;&#32;with&#32;particular&#32;focus&#32;on&#32;changes&#32;since&#32;the&#32;Asian&#32;financial&#32;crisis&#32;and&#32;the&#32;more&#32;recent&#32;period&#32;of&#32;unconventional&#32;<b>monetary</b>&#32;<b>policies</b>&#32;in&#32;advanced&#32;economies&#46;&#32;<b>Monetary</b>&#32;<b>policy</b>&#32;frameworks&#32;of&#32;the&#32;ASEAN&#45;5&#32;economies&#32;have&#32;on&#32;the&#32;whole&#32;performed&#32;well&#32;since&#32;the&#32;crisis&#44;&#32;delivering&#32;both&#32;price&#32;and&#32;financial&#32;stability&#32;during&#32;a&#32;period&#32;of&#32;significant&#32;domestic&#32;and&#32;regional&#32;transformation&#32;and&#32;global&#32;macroeconomic&#32;and&#32;financial&#32;turmoil&#46;&#32;Not&#32;surprisingly&#44;&#32;therefore&#44;&#32;successful&#32;outcomes&#32;in&#32;most&#32;cases&#32;entailed&#32;significant&#32;changes&#32;to&#32;operating&#32;frameworks&#32;and&#32;refinement&#32;of&#32;<b>policy</b>&#32;objectives&#46; <font color="green">(4&nbsp;citations)</font><br><i>RePEc:imf:imfscr:2016/176</i>
+<span onclick="loadDoc('https://ideas.repec.org/cgi-bin/myiadd3.cgi?RePEc:imf:imfscr:2016/176',myFunction);return true;"> <font color="#0000fc"><i class="bi bi-bookmark"></i>&nbsp;Save to MyIDEAS <i class="bi bi-lightbulb"></i></font></span></li>
+
+<li class="list-group-item downfree"> International <b>monetary</b> Fund (2020): <a href="https://ideas.repec.org/p/imf/imfscr/2020-163.html" target="_blank">Republic&#32;of&#32;Belarus&#58;&#32;Technical&#32;Assistance&#32;Report&#45;<b>Monetary</b>&#32;<b>Policy</b>&#32;Modeling</a><hr>This&#32;Technical&#32;Assistance&#32;&#40;TA&#41;&#32;report&#32;on&#32;the&#32;Republic&#32;of&#32;Belarus&#32;focuses&#32;on&#32;various&#32;aspects&#32;of&#32;<b>monetary</b>&#32;<b>policy</b>&#32;modeling&#46;&#32;... Moreover&#44;&#32;the&#32;mission&#32;worked&#32;with&#32;the&#32;modeling&#32;team&#32;to&#32;deepen&#32;its&#32;understanding&#32;of&#32;the&#32;QPM’s&#32;role&#32;in&#32;<b>policy</b>&#32;decision&#32;making&#32;and&#32;in&#32;internal&#32;communication&#46;&#32;Adopting&#32;Inflation&#32;Targeting&#32;and&#32;increasing&#32;<b>monetary</b>&#32;<b>policy</b>&#32;effectiveness&#32;would&#32;require&#32;broad&#45;based&#32;reforms&#32;as&#32;compressively&#32;outlined&#32;in&#32;the&#32;developed&#32;Road&#32;Map&#32;for&#32;Transitioning&#32;to&#32;Inflation&#32;Targeting&#46;&#32;This&#32;medium&#45;term&#32;TA&#32;project&#32;aims&#32;to&#32;primarily&#32;help&#32;the&#32;NBRB&#32;with&#32;medium&#45;term&#32;inflation&#32;forecasting&#32;and&#32;<b>policy</b>&#32;analysis&#32;and&#32;related&#32;tools&#32;to&#32;effectively&#32;support&#32;<b>policy</b>&#32;making&#46;&#32;The&#32;project&#32;composed&#32;of&#32;series&#32;of&#32;TA&#32;and&#32;training&#32;missions&#32;particularly&#32;focused&#32;on&#32;the&#32;preparation&#32;of&#32;forecasts&#32;and&#32;<b>policy</b>&#32;analyses&#44;&#32;the&#32;medium&#45;term&#32;forecasting&#32;and&#32;<b>policy</b>&#32;analysis&#32;model&#44;&#32;and&#32;presentations&#32;of&#32;the&#32;forecasts&#32;and&#32;<b>policy</b>&#32;analysis&#46;<br><i>RePEc:imf:imfscr:2020/163</i>
+<span onclick="loadDoc('https://ideas.repec.org/cgi-bin/myiadd3.cgi?RePEc:imf:imfscr:2020/163',myFunction);return true;"> <font color="#0000fc"><i class="bi bi-bookmark"></i>&nbsp;Save to MyIDEAS <i class="bi bi-lightbulb"></i></font></span></li>
+
+<li class="list-group-item downfree"> International <b>monetary</b> Fund (1988): <a href="https://ideas.repec.org/p/imf/imfwpa/1988-088.html" target="_blank"><b>Monetary</b>&#32;<b>Policy</b>&#32;Strategies</a><hr>The&#32;paper&#32;considers&#32;the&#32;merits&#32;of&#32;rules&#32;and&#32;discretion&#32;for&#32;<b>monetary</b>&#32;<b>policy</b>&#32;when&#32;the&#32;structure&#32;of&#32;the&#32;macroeconomic&#32;model&#32;and&#32;the&#32;probability&#32;distributions&#32;of&#32;disturbances&#32;are&#32;not&#32;well&#32;defined&#46;&#32;It&#32;is&#32;argued&#32;that&#32;when&#32;it&#32;is&#32;costly&#32;to&#32;delay&#32;<b>policy</b>&#32;reactions&#32;to&#32;seldom&#45;experienced&#32;shocks&#32;until&#32;formal&#32;algorithmic&#32;learning&#32;has&#32;been&#32;accomplished&#44;&#32;and&#32;when&#32;time&#32;consistency&#32;problems&#32;are&#32;significant&#44;&#32;a&#32;mixed&#32;strategy&#32;that&#32;combines&#32;a&#32;simple&#32;verifiable&#32;rule&#32;with&#32;discretion&#32;is&#32;attractive&#46;&#32; <font color="green">(3&nbsp;citations)</font><br><i>RePEc:imf:imfwpa:1988/088</i>
+<span onclick="loadDoc('https://ideas.repec.org/cgi-bin/myiadd3.cgi?RePEc:imf:imfwpa:1988/088',myFunction);return true;"> <font color="#0000fc"><i class="bi bi-bookmark"></i>&nbsp;Save to MyIDEAS <i class="bi bi-lightbulb"></i></font></span></li>
+
+<li class="list-group-item downfree"> International <b>monetary</b> Fund (1991): <a href="https://ideas.repec.org/p/imf/imfwpa/1991-127.html" target="_blank">Financial&#32;Sector&#32;Reforms&#32;and&#32;<b>Monetary</b>&#32;<b>Policy</b></a><hr>Such&#32;reforms&#44;&#32;and&#32;the&#32;developments&#32;that&#32;follow&#44;&#32;have&#32;important&#32;implications&#32;for&#32;the&#32;design&#32;and&#32;conduct&#32;of&#32;<b>monetary</b>&#32;<b>policy</b>&#46;&#32;This&#32;paper&#32;provides&#32;an&#32;overview&#32;of&#32;the&#32;linkages&#32;between&#32;financial&#32;sector&#32;reforms&#32;and&#32;the&#32;<b>monetary</b>&#32;<b>policy</b>&#32;framework&#44;&#32;focusing&#32;in&#32;particular&#32;on&#32;the&#32;objectives&#44;&#32;instruments&#44;&#32;and&#32;operating&#32;procedures&#32;of&#32;<b>monetary</b>&#32;<b>policy</b>&#46; <font color="green">(2&nbsp;citations)</font><br><i>RePEc:imf:imfwpa:1991/127</i>
+<span onclick="loadDoc('https://ideas.repec.org/cgi-bin/myiadd3.cgi?RePEc:imf:imfwpa:1991/127',myFunction);return true;"> <font color="#0000fc"><i class="bi bi-bookmark"></i>&nbsp;Save to MyIDEAS <i class="bi bi-lightbulb"></i></font></span></li>
+
+<li class="list-group-item downfree"> International <b>monetary</b> Fund (2005): <a href="https://ideas.repec.org/p/imf/imfwpa/2005-086.html" target="_blank">Following&#32;Germany’s&#32;Lead&#58;&#32;Using&#32;International&#32;<b>Monetary</b>&#32;Linkages&#32;to&#32;Identify&#32;the&#32;Effect&#32;of&#32;<b>Monetary</b>&#32;<b>Policy</b>&#32;on&#32;the&#32;Economy</a><hr>Forward&#45;looking&#32;behavior&#32;on&#32;the&#32;part&#32;of&#32;the&#32;<b>monetary</b>&#32;authority&#32;leads&#32;least&#32;squares&#32;estimates&#32;to&#32;understate&#32;the&#32;true&#32;growth&#32;consequences&#32;of&#32;<b>monetary</b>&#32;<b>policy</b>&#32;interventions&#46;&#32;... We&#32;show&#32;that&#32;the&#32;difference&#32;between&#32;least&#32;squares&#32;and&#32;instrumental&#32;variables&#32;estimates&#32;provides&#32;bounds&#32;for&#32;the&#32;degree&#32;of&#32;endogeneity&#32;in&#32;<b>monetary</b>&#32;<b>policy</b>&#46;&#32;The&#32;results&#32;confirm&#32;a&#32;considerable&#32;downward&#32;bias&#32;of&#32;estimates&#32;that&#32;do&#32;not&#32;account&#32;for&#32;potential&#32;forward&#45;looking&#32;<b>monetary</b>&#32;<b>policy</b>&#32;decisions&#46;&#32;The&#32;bias&#32;is&#32;higher&#32;for&#32;countries&#32;whose&#32;<b>monetary</b>&#32;<b>policy</b>&#32;was&#32;more&#32;independent&#32;of&#32;Germany&#46; <font color="green">(1 citation)</font><br><i>RePEc:imf:imfwpa:2005/086</i>
+<span onclick="loadDoc('https://ideas.repec.org/cgi-bin/myiadd3.cgi?RePEc:imf:imfwpa:2005/086',myFunction);return true;"> <font color="#0000fc"><i class="bi bi-bookmark"></i>&nbsp;Save to MyIDEAS <i class="bi bi-lightbulb"></i></font></span></li>
+
+<li class="list-group-item downfree"> International <b>monetary</b> Fund (2008): <a href="https://ideas.repec.org/p/imf/imfwpa/2008-288.html" target="_blank">Is&#32;<b>Monetary</b>&#32;<b>Policy</b>&#32;Effective&#32;When&#32;Credit&#32;is&#32;Low&#63;</a><hr><b>Monetary</b>&#32;<b>policy</b>&#44;&#32;at&#32;least&#32;in&#32;part&#44;&#32;operates&#32;through&#32;both&#32;an&#32;interest&#32;rate&#32;and&#32;credit&#32;channel&#46;&#32;The&#32;question&#32;arises&#44;&#32;therefore&#44;&#32;whether&#32;<b>monetary</b>&#32;<b>policy</b>&#32;is&#32;a&#32;less&#32;potent&#32;a&#32;device&#32;in&#32;affecting&#32;output&#32;and&#32;inflation&#32;in&#32;countries&#32;that&#32;have&#32;low&#32;levels&#32;of&#32;credit&#32;and&#32;where&#32;investment&#32;and&#32;consumption&#32;are&#32;not&#32;financed&#32;by&#32;borrowing&#32;in&#32;local&#32;currency&#46;&#32;... The&#32;data&#32;suggests&#32;that&#32;the&#32;effectiveness&#32;of&#32;changes&#32;in&#32;<b>policy</b>&#32;interest&#32;rates&#32;in&#32;influencing&#32;the&#32;path&#32;of&#32;inflation&#32;appear&#32;to&#32;be&#32;unrelated&#32;to&#32;the&#32;level&#32;of&#32;credit&#32;and&#32;that&#44;&#32;instead&#44;&#32;the&#32;willingness&#32;to&#32;allow&#32;exchange&#32;rate&#32;flexibility&#32;is&#32;a&#32;far&#32;more&#32;important&#32;determining&#32;factor&#46; <font color="green">(5&nbsp;citations)</font><br><i>RePEc:imf:imfwpa:2008/288</i>
+<span onclick="loadDoc('https://ideas.repec.org/cgi-bin/myiadd3.cgi?RePEc:imf:imfwpa:2008/288',myFunction);return true;"> <font color="#0000fc"><i class="bi bi-bookmark"></i>&nbsp;Save to MyIDEAS <i class="bi bi-lightbulb"></i></font></span></li>
+
+<li class="list-group-item downfree"> Michiel De Pooter &amp; Giovanni Favara &amp; Michele Modugno &amp; Jason J. Wu (2020): <a href="https://ideas.repec.org/p/fip/fedgfe/2020-32.html" target="_blank"><b>Monetary</b>&#32;<b>Policy</b>&#32;Uncertainty&#32;and&#32;<b>Monetary</b>&#32;<b>Policy</b>&#32;Surprises</a><hr><b>Monetary</b>&#32;<b>policy</b>&#32;uncertainty&#32;affects&#32;the&#32;transmission&#32;of&#32;<b>monetary</b>&#32;<b>policy</b>&#32;shocks&#32;to&#32;longer&#45;term&#32;nominal&#32;and&#32;real&#32;yields&#46;&#32;For&#32;a&#32;given&#32;<b>monetary</b>&#32;<b>policy</b>&#32;shock&#44;&#32;the&#32;reaction&#32;of&#32;yields&#32;is&#32;more&#32;pronounced&#32;when&#32;the&#32;level&#32;of&#32;<b>monetary</b>&#32;<b>policy</b>&#32;uncertainty&#32;is&#32;low&#46;&#32;Primary&#32;dealers&#32;and&#32;other&#32;investors&#32;adjust&#32;their&#32;interest&#32;rate&#32;positions&#32;more&#32;when&#32;<b>monetary</b>&#32;<b>policy</b>&#32;uncertainty&#32;is&#32;low&#32;than&#32;when&#32;uncertainty&#32;is&#32;high&#46;&#32;These&#32;portfolio&#32;adjustments&#32;likely&#32;explain&#32;the&#32;larger&#32;pass&#45;through&#32;of&#32;a&#32;<b>monetary</b>&#32;<b>policy</b>&#32;shock&#32;to&#32;bond&#32;yields&#32;when&#32;uncertainty&#32;is&#32;low&#46;&#32;These&#32;findings&#32;shed&#32;new&#32;light&#32;on&#32;the&#32;role&#32;that&#32;<b>monetary</b>&#32;<b>policy</b>&#32;uncertainty&#32;plays&#32;in&#32;the&#32;transmission&#32;of&#32;<b>monetary</b>&#32;<b>policy</b>&#32;to&#32;financial&#32;markets&#46; <font color="green">(36&nbsp;citations)</font><br><i>RePEc:fip:fedgfe:2020-32</i>
+<span onclick="loadDoc('https://ideas.repec.org/cgi-bin/myiadd3.cgi?RePEc:fip:fedgfe:2020-32',myFunction);return true;"> <font color="#0000fc"><i class="bi bi-bookmark"></i>&nbsp;Save to MyIDEAS <i class="bi bi-lightbulb"></i></font></span></li>
+
+</ol>
+
+   <nav>
+      <ul class="pagination flex-wrap">
+<li class="page-item
+ active
+"><form action="htsearch2" method="post" class="inline"><input type="hidden" name="q" value="monetary policy"><input type="hidden" name="cmd" value="Search"><input type="hidden" name="np" value="0"><button type="submit" value="submit" class="page-link">1</button></form></li>
+<li class="page-item
+"><form action="htsearch2" method="post" class="inline"><input type="hidden" name="q" value="monetary policy"><input type="hidden" name="cmd" value="Search"><input type="hidden" name="np" value="1"><button type="submit" value="submit" class="page-link">2</button></form></li>
+<li class="page-item
+"><form action="htsearch2" method="post" class="inline"><input type="hidden" name="q" value="monetary policy"><input type="hidden" name="cmd" value="Search"><input type="hidden" name="np" value="2"><button type="submit" value="submit" class="page-link">3</button></form></li>
+<li class="page-item
+"><form action="htsearch2" method="post" class="inline"><input type="hidden" name="q" value="monetary policy"><input type="hidden" name="cmd" value="Search"><input type="hidden" name="np" value="3"><button type="submit" value="submit" class="page-link">4</button></form></li>
+<li class="page-item
+"><form action="htsearch2" method="post" class="inline"><input type="hidden" name="q" value="monetary policy"><input type="hidden" name="cmd" value="Search"><input type="hidden" name="np" value="4"><button type="submit" value="submit" class="page-link">5</button></form></li>
+</ul>
+   </nav>
+     
+<script>
+function loadDoc(url,cfunc) {
+  var xhttp = new XMLHttpRequest();
+  xhttp.onreadystatechange = function() {
+    if (xhttp.readyState == 4 && xhttp.status == 200) {
+      cfunc(xhttp);
+    }
+  };
+  xhttp.open("GET", url, true);
+  xhttp.send();
+}
+function myFunction(xhttp) {
+  document.getElementById("response").innerHTML = xhttp.responseText;
+}
+    function getCookie(name) {
+        var cookies = document.cookie.split(';');
+        for (var i in cookies) {
+            var cookie = cookies[i].trim().split('=');
+            if (cookie[0] == name) {
+                return cookie[1];
+            }
+        }
+        return null;
+    }
+
+function checkCookie() {
+    var content = getCookie("MyIDEAS");
+    if (content) {
+         document.getElementById("myideas").innerHTML = `<A HREF="/cgi-bin/myideas.cgi" data-bs-toggle="tooltip" data-toggle="tooltip" title="MyIDEAS: logged in"><i class="bi bi-lightbulb"></i> <i class="bi bi-unlock"></i>&nbsp;</a> <A HREF="/cgi-bin/myideas.cgi#myikeywords"><i class="bi bi-search"></i>&nbsp;My&nbsp;keywords</A> <!--<i class="bi bi-search-heart"></i>&nbsp; <span onclick="loadDoc('https://ideas.repec.org/cgi-bin/myiadd2.cgi',myFunction);return true;">follow this keyword search (disabled)</span>--> <span id="response"></span>`;
+    } else {
+         document.getElementById("myideas").innerHTML = `<A HREF="/cgi-bin/myideas.cgi" data-bs-toggle="tooltip" data-toggle="tooltip" title="MyIDEAS: not logged in"><i class="bi bi-lightbulb"></i> <i class="bi bi-lock"></i>&nbsp;</a> <A HREF="/cgi-bin/myideas.cgi#myikeywords"><i class="bi bi-search"></i>&nbsp;My&nbsp;keywords</A> <!--<i class="bi bi-search-heart"></i>&nbsp; <span onclick="loadDoc('https://ideas.repec.org/cgi-bin/myiadd2.cgi',myFunction);return true;">follow this keyword search (disabled)</span>--> <span id="response"></span>`;
+    }
+}
+</script>
+</div>
+
+
+</div>
+</div>
+<div id="footer" class="row d-print-none">
+  <div class="col-sm-6 more-services">
+    <h3 style="border-bottom: 1px solid #111; position: relative; right:0.9em;">More services and features</h3>
+    <div class="row">
+      <div class="list-group col">
+        <a href="/cgi-bin/myideas.cgi" class="list-group-item">
+          <h4 class="list-group-item-heading">MyIDEAS</h4>
+          <p class="list-group-item-text">Follow serials, authors, keywords &amp; more</p>
+        </a>
+        <a href="http://nep.repec.org/" class="list-group-item" target="_blank">
+          <h4 class="list-group-item-heading">New papers by email <i class="bi bi-box-arrow-up-right"></i></h4>
+          <p class="list-group-item-text">Subscribe to new additions to RePEc</p>
+        </a>
+        <a href="http://authors.repec.org/" class="list-group-item">
+          <h4 class="list-group-item-heading">Author registration</h4>
+          <p class="list-group-item-text">Public profiles for Economics researchers</p>
+        </a>
+        <a href="http://ideas.repec.org/top/" class="list-group-item">
+          <h4 class="list-group-item-heading">Rankings</h4>
+          <p class="list-group-item-text">Various research rankings in Economics</p>
+        </a>
+        <a href="http://genealogy.repec.org/" class="list-group-item">
+          <h4 class="list-group-item-heading">RePEc Genealogy</h4>
+          <p class="list-group-item-text">Who was a student of whom, using RePEc</p>
+        </a>
+        <a href="http://biblio.repec.org/" class="list-group-item">
+          <h4 class="list-group-item-heading">RePEc Biblio</h4>
+          <p class="list-group-item-text">Curated articles &amp; papers on economics topics</p>
+        </a>
+      </div>
+      <div class="list-group col">
+        <a href="http://mpra.ub.uni-muenchen.de/" class="list-group-item" target="_blank">
+          <h4 class="list-group-item-heading">MPRA  <i class="bi bi-box-arrow-up-right"></i></h4>
+          <p class="list-group-item-text">Upload your paper to be listed on RePEc and IDEAS</p>
+        </a>
+        <a href="https://nep.repec.org/" class="list-group-item" target="_blank">
+          <h4>New papers by email <i class="bi bi-box-arrow-up-right"></i></h4>
+          <p class="list-group-item-text">Subscribe to new additions to RePEc</p>
+        </a>
+        <a href="http://econacademics.org/" class="list-group-item">
+          <h4 class="list-group-item-heading">EconAcademics</h4>
+          <p class="list-group-item-text">Blog aggregator for economics research</p>
+        </a>
+        <a href="http://plagiarism.repec.org/" class="list-group-item">
+          <h4 class="list-group-item-heading">Plagiarism</h4>
+          <p class="list-group-item-text">Cases of plagiarism in Economics</p>
+        </a>
+      </div>
+      </div>
+    </div>
+    <div class="col-sm more-services">
+      <h3 style="border-bottom: 1px solid #111;">About RePEc</h3>
+      <div class="list-group col">
+        <a href="http://repec.org/" class="list-group-item" target="_blank">
+          <h4 class="list-group-item-heading">RePEc home <i class="bi bi-box-arrow-up-right"></i></h4>
+          <p class="list-group-item-text">Initiative for open bibliographies in Economics</p>
+        </a>
+        <a href="http://blog.repec.org/" class="list-group-item" target="_blank">
+          <h4 class="list-group-item-heading">Blog <i class="bi bi-box-arrow-up-right"></i></h4>
+          <p class="list-group-item-text">News about RePEc</p>
+        </a>
+        <a href="/help.html" class="list-group-item" target="_blank">
+          <h4 class="list-group-item-heading">Help/FAQ <i class="bi bi-box-arrow-up-right"></i></h4>
+          <p class="list-group-item-text">Questions about IDEAS and RePEc</p>
+        </a>
+        <a href="/team.html" class="list-group-item">
+          <h4 class="list-group-item-heading">RePEc team</h4>
+          <p class="list-group-item-text">RePEc volunteers</p>
+        </a>
+        <a href="/archives.html" class="list-group-item">
+          <h4 class="list-group-item-heading">Participating archives</h4>
+          <p class="list-group-item-text">Publishers indexing in RePEc</p>
+        </a>
+        <a href="https://ideas.repec.org/privacy.html" class="list-group-item" target="_blank">
+          <h4 class="list-group-item-heading">Privacy statement <i class="bi bi-box-arrow-up-right"></i></h4>
+        </a>
+      </div>
+    </div>
+    <div class="col-sm more-services">
+      <h3 style="border-bottom: 1px solid #111;">Help us</h3>
+      <div class="list-group col">
+        <a href="/corrections.html" class="list-group-item">
+          <h4 class="list-group-item-heading">Corrections</h4>
+          <p class="list-group-item-text">Found an error or omission?</p>
+        </a>
+        <a href="/volunteers.html" class="list-group-item">
+          <h4 class="list-group-item-heading">Volunteers</h4>
+          <p class="list-group-item-text">Opportunities to help RePEc</p>
+        </a>
+        <a href="/participate.html" class="list-group-item">
+          <h4 class="list-group-item-heading">Get papers listed</h4>
+          <p class="list-group-item-text">Have your research listed on RePEc</p>
+        </a>
+        <a href="/stepbystep.html" class="list-group-item">
+          <h4 class="list-group-item-heading">Open a RePEc archive</h4>
+          <p class="list-group-item-text">Have your institution's/publisher's output listed on RePEc</p>
+        </a>
+        <a href="/getdata.html" class="list-group-item">
+          <h4 class="list-group-item-heading">Get RePEc data</h4>
+          <p class="list-group-item-text">Use data assembled by RePEc</p>
+        </a>
+      </div>
+    </div>
+</div>
+<div class="row">
+  <div class="col-12" style="text-align: center; padding-top: 10px;">
+    <div id="sidelogos">
+      <a href="https://ideas.repec.org/">IDEAS</a> is a <a href="http://repec.org/" target="_blank">RePEc <i class="bi bi-box-arrow-up-right"></i></a> service. RePEc uses bibliographic data supplied by the respective
+ publishers.
+    </div>
+  </div>
+
+
+</div>
+</div>
+
+
+<script src="https://code.jquery.com/jquery-3.2.1.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@justinribeiro/share-to-mastodon@0.2.0/dist/share-to-mastodon.js">
+<script src="/css/ideas.js"></script>
+<script>
+function myFunction(xhttp) {
+  document.getElementById("response").innerHTML = xhttp.responseText;
+}
+$(document).ready(function() {
+    // show active tab on reload
+    if (location.hash !== '') $('a[href="' + location.hash + '"]').tab('show');
+
+    // remember the hash in the URL without jumping
+//    $('a[data-toggle="tab"]').on('shown.bs.tab', function(e) {
+//       if(history.pushState) {
+//            history.pushState(null, null, '#'+$(e.target).attr('href').substr(1));
+//       } else {
+//            location.hash = '#'+$(e.target).attr('href').substr(1);
+//       }
+//    });
+});
+</script>
+

@@ -1,12 +1,10 @@
 # Engines
 
-Snapshot: **2026-12-26 21:07 UTC** — 83 engines configured, 70 enabled,
-13 disabled, 0 configured without a compiled implementation.
-84 engine types are registered in `internal/engine/impl`.
+Snapshot: **2026-12-27 06:13 UTC** — 193 engines configured, **169 enabled**,
+24 disabled, 0 without a compiled adapter. 171 engine
+types are registered in `internal/engine/impl`.
 
-Per-category engine counts (enabled only): it 19, general 18, repos 13, science 12, scientific publications 9, web 7, files 6, images 6, news 5, music 4, videos 4, social media 3, map 2.
-
-Weights follow the measurement in [ENGINES_QUALITY.md](ENGINES_QUALITY.md).
+Per-category engine counts (enabled only): it 41, general 38, science 24, images 21, repos 21, scientific publications 16, videos 15, files 14, news 12, music 10, web 8, social media 6, map 3.
 
 | Engine | key | shortcut | categories | paging | weight | default | implementation |
 |---|---|---|---|---|---|---|---|
@@ -93,15 +91,121 @@ Weights follow the measurement in [ENGINES_QUALITY.md](ENGINES_QUALITY.md).
 | currency | currency | cur | general | no | 1 | enabled | currency.go |
 | timezone | timezone | tz | general | no | 1 | enabled | timezone.go |
 | marginalia | marginalia | mg | general | yes | 1 | disabled | marginalia.go |
+| wiby | wiby | wy | general | no | 1 | enabled | wiby.go |
+| nasa images | nasa | nasa | images | no | 1 | enabled | nasa.go |
+| cleveland art | clevelandart | cle | images | yes | 1 | enabled | clevelandart.go |
+| wellcome collection | wellcome | wcol | images | yes | 1 | enabled | wellcome.go |
+| v&a collection | vam | vam | images | yes | 1 | enabled | vam.go |
+| smk (denmark) | smk | smk | images | yes | 1 | enabled | smk.go |
+| esahubble | hubble | hst | images | yes | 1 | enabled | hubble.go |
+| science museum group | sciencemuseum | smg | images | no | 1 | enabled | sciencemuseum.go |
+| ideas (repec) | ideas | ideas | science, scientific publications | yes | 1 | enabled | ideas.go |
+| figshare | figshare | fig | science, scientific publications | yes | 0.8 | enabled | figshare.go |
+| osf | osf | osf | science, scientific publications | yes | 1 | enabled | osf.go |
+| plos | plos | plos | science, scientific publications | yes | 1 | enabled | plos.go |
+| ntrs (nasa) | ntrs | ntrs | science, scientific publications | yes | 1 | enabled | ntrs.go |
+| dryad | dryad | dryad | science, scientific publications | yes | 1 | enabled | dryad.go |
+| inspire hep | inspire | inspire | science, scientific publications | yes | 1 | enabled | inspire.go |
+| youtube | youtube | yt | videos | no | 1 | enabled | youtube.go |
+| acfun | acfun | acf | videos | no | 1 | enabled | acfun.go |
+| bitchute | bitchute | bit | videos | yes | 1 | enabled | bitchute.go |
+| brave api | braveapi | braveapi | general | no | 1 | disabled | braveapi.go |
+| exa | exaapi | exa | general | no | 1 | disabled | exaapi.go |
+| wolfram alpha api | wolframalpha_api | waa | general | no | 1 | disabled | wolframalpha_api.go |
+| youtube api | youtube_api | yta | videos, music | no | 1 | disabled | youtube_api.go |
+| searxng instance | searxng | sxng | general | no | 1 | disabled | searxng.go |
+| torznab | torznab | torznab | files | no | 1 | disabled | torznab.go |
+| elasticsearch | elasticsearch | els | general | no | 1 | disabled | elasticsearch.go |
+| 360 search | 360search | 360so | general | no | 1 | enabled | 360search.go |
+| chinaso news | chinaso | chinaso | news | no | 1 | enabled | chinaso.go |
+| naver | naver | nvr | general, web | no | 1 | enabled | naver.go |
+| yahoo japan | yahoo_japan | yjp | general | yes | 1 | enabled | yahoo_japan.go |
+| baidu | baidu | bd | general | no | 1 | disabled | baidu.go |
+| sogou | sogou | sogou | general | no | 1 | disabled | sogou.go |
+| yandex | yandex | yd | general | no | 1 | disabled | yandex.go |
+| 1337x | 1337x | 1337x | files | yes | 1 | disabled | 1337x.go |
+| btdig | btdigg | bt | files | yes | 1 | enabled | btdigg.go |
+| pirate bay | piratebay | tpb | files | no | 1 | enabled | piratebay.go |
+| knaben | knaben | kbn | files | yes | 1 | enabled | knaben.go |
+| rutor | rutor | rut | files | yes | 1 | enabled | rutor.go |
+| torrents.csv | torrents_csv | tcsv | files | no | 1 | enabled | torrents_csv.go |
+| dmhy | dmhy | dmhy | files | yes | 1 | enabled | dmhy.go |
+| encyclosearch | encyclosearch | ecs | general | yes | 1 | enabled | encyclosearch.go |
+| yioop | yioop | yio | general | yes | 1 | enabled | yioop.go |
+| searchmysite | searchmysite | sms | general | no | 1 | enabled | searchmysite.go |
+| rawweb | rawweb | rw | general | yes | 1 | enabled | rawweb.go |
+| fynd | fynd | fynd | general | yes | 1 | enabled | fynd.go |
+| reloado | reloado | rel | general | yes | 1 | enabled | reloado.go |
+| authentic | authentic | aut | general | yes | 1 | enabled | authentic.go |
+| wallhaven | wallhaven | wh | images | yes | 1 | enabled | wallhaven.go |
+| artstation | artstation | as | images | yes | 1 | enabled | artstation.go |
+| pixiv | pixiv | px | images | yes | 1 | enabled | pixiv.go |
+| openclipart | openclipart | ocl | images | no | 1 | enabled | openclipart.go |
+| stocksnap | stocksnap | snp | images | no | 1 | enabled | stocksnap.go |
+| pxhere | pxhere | pxh | images | yes | 1 | enabled | pxhere.go |
+| yandex images | yandex_images | yxi | images | no | 1 | enabled | yandex_images.go |
+| bbc news | bbc | bbc | news | yes | 1 | enabled | bbc.go |
+| the conversation | theconversation | conv | news | yes | 1 | enabled | theconversation.go |
+| techcrunch | techcrunch | tc | news, it | yes | 1 | enabled | techcrunch.go |
+| phys.org | physorg | phys | news, science | yes | 1 | enabled | physorg.go |
+| 9to5mac | 9to5mac | 9to5 | news, it | yes | 1 | enabled | 9to5mac.go |
+| spaceflight news | spaceflightnews | sfn | news, science | yes | 1 | enabled | spaceflightnews.go |
+| invidious | invidious | iv | videos | yes | 1 | enabled | invidious.go |
+| piped | piped | pp | videos | no | 1 | enabled | piped.go |
+| peertube | peertube | pt | videos | yes | 1 | enabled | peertube.go |
+| sepiasearch | sepiasearch | sps | videos | yes | 1 | enabled | sepiasearch.go |
+| bilibili | bilibili | bil | videos | yes | 1 | enabled | bilibili.go |
+| rutube | rutube | rt | videos | yes | 1 | enabled | rutube.go |
+| bing videos | bing_videos | biv | videos | yes | 1 | enabled | bing_videos.go |
+| musicbrainz | musicbrainz | mb | music | yes | 0.5 | enabled | musicbrainz.go |
+| audius | audius | aud | music | yes | 1 | enabled | audius.go |
+| libre.fm | librefm | lfm | music | no | 0.6 | enabled | librefm.go |
+| internet archive audio | archive_audio | iaa | music | yes | 1 | enabled | archive_audio.go |
+| mixcloud | mixcloud | mc | music | yes | 1 | enabled | mixcloud.go |
+| aur | aur | aur | it, repos | no | 1 | enabled | aur.go |
+| flathub | flathub | flathub | it, repos | no | 1 | enabled | flathub.go |
+| snapcraft | snapcraft | snap | it, repos | no | 1 | enabled | snapcraft.go |
+| debian packages | debian | deb | it, repos | no | 1 | enabled | debian.go |
+| alpine packages | alpine | alp | it, repos | yes | 1 | enabled | alpine.go |
+| arch linux packages | archlinux | arch | it, repos | no | 1 | enabled | archlinux.go |
+| clojars | clojars | clj | it, repos | yes | 1 | enabled | clojars.go |
+| sourcegraph | sourcegraph | sg | it, repos | no | 1 | enabled | sourcegraph.go |
+| wiktionary (definitions) | wiktionary | wikt | general | no | 1 | enabled | wiktionary.go |
+| wikibooks (books) | wikibooks | wb | general, files | no | 1 | enabled | wikibooks.go |
+| wikivoyage (travel) | wikivoyage | wvoy | general | no | 1 | enabled | wikivoyage.go |
+| wikispecies (taxa) | wikispecies | wsp | general, science | no | 1 | enabled | wikispecies.go |
+| datamuse | datamuse | dmus | general | no | 1 | enabled | datamuse.go |
+| dictionary api | dictionaryapi | dict | general | no | 1 | enabled | dictionaryapi.go |
+| open-meteo geocoding | openmeteo | meteo | map | no | 1 | enabled | openmeteo.go |
+| wikimini | mediawiki | wmini | general | no | 1 | enabled | mediawiki.go |
+| arch linux wiki | mediawiki | archw | it | no | 1 | enabled | mediawiki.go |
+| nixos wiki | mediawiki | nixw | it | no | 1 | enabled | mediawiki.go |
+| minecraft wiki | mediawiki | mcw | general | no | 1 | enabled | mediawiki.go |
+| wikicommons files | mediawiki | wcf | files | no | 1 | enabled | mediawiki.go |
+| wikicommons images | mediawiki | wci | images | no | 1 | enabled | mediawiki.go |
+| wikicommons audio | mediawiki | wca | music | no | 1 | enabled | mediawiki.go |
+| wikicommons videos | mediawiki | wcv | videos | no | 1 | enabled | mediawiki.go |
+| askubuntu | stackexchange | au | it | no | 1 | enabled | stackexchange.go |
+| superuser | stackexchange | su | it | no | 1 | enabled | stackexchange.go |
+| serverfault | stackexchange | sf | it | no | 1 | enabled | stackexchange.go |
+| math.stackexchange | stackexchange | math | science | no | 1 | enabled | stackexchange.go |
+| physics.stackexchange | stackexchange | phys | science | no | 1 | enabled | stackexchange.go |
+| unix.stackexchange | stackexchange | unix | it | no | 1 | enabled | stackexchange.go |
+| security.stackexchange | stackexchange | sec | it | no | 1 | enabled | stackexchange.go |
+| english.stackexchange | stackexchange | eng | general | no | 1 | enabled | stackexchange.go |
+| discuss.python | discourse | py | it | no | 1 | enabled | discourse.go |
+| rust users | discourse | rust | it | no | 1 | enabled | discourse.go |
+| hugging face forums | discourse | hff | it | no | 1 | enabled | discourse.go |
+| golang forum | discourse | gof | it | no | 1 | enabled | discourse.go |
+| home assistant community | discourse | hac | it | no | 1 | enabled | discourse.go |
+| lemmy.ml | lemmy | lml | social media | no | 1 | enabled | lemmy.go |
+| lemmy.world | lemmy | lmw | social media | no | 1 | enabled | lemmy.go |
+| beehaw | lemmy | bh | social media | no | 1 | enabled | lemmy.go |
 
-Disabled engines are disabled on purpose: their upstream operator gates scripted
-clients behind bot protection, the API refuses the shared egress, or the
-measured latency is too high for a default fan-out. The comment above each entry
-in `settings.yml` says which one it hit.
+Disabled engines are off for a reason: a bot wall, a dead endpoint, an expired
+free tier, or a credential the operator must supply. The comment above each entry
+in `settings.yml` says which one. Every parser keeps an offline fixture test, and
+archived captures are labelled as such inside the test file.
 
-## Re-check this table
-
-```bash
-grep -rho 'engine.Register("[a-z_]*"' internal/engine/impl | sort -u
-./metasucherengine -c settings.yml -d 2>&1 | grep "not implemented"
-```
+Still missing from SearXNG's catalogue: [ENGINE_COVERAGE.md](ENGINE_COVERAGE.md),
+grouped by porting route.

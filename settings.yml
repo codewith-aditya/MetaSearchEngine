@@ -62,8 +62,8 @@ server:
   cors: false
 
 outgoing:
-  request_timeout: 4.0
-  max_request_timeout: 8.0
+  request_timeout: 3.0
+  max_request_timeout: 6.0
   pool_connections: 100
   pool_maxsize: 20
   useragent_suffix: ""
@@ -605,6 +605,7 @@ engines:
 
   # ------------------------------------------------------------------- batch B
   - name: itchio
+    timeout: 6.0
     engine: itchio
     shortcut: itch
     categories: [general]
@@ -647,6 +648,7 @@ engines:
     paging: true
 
   - name: flickr
+    timeout: 8.0
     engine: flickr
     shortcut: fl
     categories: [images]
@@ -704,3 +706,699 @@ engines:
     # JSON API (api.marginalia.nu/public/search/<q>), no key. Verified live:
     # 20 hits in ~0.8 s, but the endpoint has a per-IP budget and then hangs
     # silently for ~10 minutes. Enable it on a quiet instance.
+
+  - name: wiby
+    timeout: 4.0
+    engine: wiby
+    shortcut: wy
+    categories: [general]
+    # Small hand-curated indie web index; answers without a key.
+
+  - name: nasa images
+    engine: nasa
+    shortcut: nasa
+    categories: [images]
+
+  - name: cleveland art
+    engine: clevelandart
+    shortcut: cle
+    categories: [images]
+    paging: true
+
+  - name: wellcome collection
+    engine: wellcome
+    shortcut: wcol
+    categories: [images]
+    paging: true
+
+  - name: v&a collection
+    engine: vam
+    shortcut: vam
+    categories: [images]
+    paging: true
+
+  - name: smk (denmark)
+    engine: smk
+    shortcut: smk
+    categories: [images]
+    paging: true
+
+  - name: esahubble
+    engine: hubble
+    shortcut: hst
+    categories: [images]
+    paging: true
+
+  - name: science museum group
+    engine: sciencemuseum
+    shortcut: smg
+    categories: [images]
+    timeout: 10.0
+    # CloudFront answers 429 for ~30 min after a few rapid requests.
+
+  # ------------------------------------------------------ academic (extra)
+  - name: ideas (repec)
+    engine: ideas
+    shortcut: ideas
+    categories: [science, scientific publications]
+    paging: true
+    timeout: 10.0
+
+  - name: figshare
+    engine: figshare
+    shortcut: fig
+    categories: [science, scientific publications]
+    paging: true
+    weight: 0.8              # full-text ranking is recency weighted
+
+  - name: osf
+    engine: osf
+    shortcut: osf
+    categories: [science, scientific publications]
+    paging: true
+    timeout: 10.0
+
+  - name: plos
+    engine: plos
+    shortcut: plos
+    categories: [science, scientific publications]
+    paging: true
+
+  - name: ntrs (nasa)
+    engine: ntrs
+    shortcut: ntrs
+    categories: [science, scientific publications]
+    paging: true
+    timeout: 10.0
+
+  - name: dryad
+    engine: dryad
+    shortcut: dryad
+    categories: [science, scientific publications]
+    paging: true
+    timeout: 10.0
+
+  - name: inspire hep
+    engine: inspire
+    shortcut: inspire
+    categories: [science, scientific publications]
+    paging: true
+
+  - name: youtube
+    engine: youtube
+    shortcut: yt
+    categories: [videos]
+    # The results page is heavy; one request per query, no paging.
+
+  - name: acfun
+    engine: acfun
+    shortcut: acf
+    categories: [videos]
+
+  - name: bitchute
+    engine: bitchute
+    shortcut: bit
+    categories: [videos]
+    paging: true
+    max_page: 5
+
+  # ------------------------------------------------- key-backed engines
+  # Disabled until a credential is supplied. Each reads its option from this
+  # entry (api_key, base_url, index) and refuses to load without it.
+  - name: brave api
+    engine: braveapi
+    shortcut: braveapi
+    categories: [general]
+    api_key: ""
+    disabled: true
+
+  - name: exa
+    engine: exaapi
+    shortcut: exa
+    categories: [general]
+    api_key: ""
+    disabled: true
+
+  - name: wolfram alpha api
+    engine: wolframalpha_api
+    shortcut: waa
+    categories: [general]
+    app_id: ""
+    disabled: true
+
+  - name: youtube api
+    engine: youtube_api
+    shortcut: yta
+    categories: [videos, music]
+    api_key: ""
+    disabled: true
+
+  - name: searxng instance
+    engine: searxng
+    shortcut: sxng
+    categories: [general]
+    base_url: ""
+    disabled: true
+
+  - name: torznab
+    engine: torznab
+    shortcut: torznab
+    categories: [files]
+    base_url: ""
+    api_key: ""
+    disabled: true
+
+  - name: elasticsearch
+    engine: elasticsearch
+    shortcut: els
+    categories: [general]
+    base_url: ""
+    index: ""
+    disabled: true
+
+  # ----------------------------------------------------- regional engines
+  - name: 360 search
+    timeout: 6.0
+    engine: 360search
+    shortcut: 360so
+    categories: [general]
+
+  - name: chinaso news
+    engine: chinaso
+    shortcut: chinaso
+    categories: [news]
+
+  - name: naver
+    timeout: 8.0
+    engine: naver
+    shortcut: nvr
+    categories: [general, web]
+
+  - name: yahoo japan
+    timeout: 8.0
+    engine: yahoo_japan
+    shortcut: yjp
+    categories: [general]
+    paging: true
+
+  - name: baidu
+    engine: baidu
+    shortcut: bd
+    categories: [general]
+    disabled: true
+    # Connect timeout from this network; parser tested on an archived capture.
+
+  - name: sogou
+    engine: sogou
+    shortcut: sogou
+    categories: [general]
+    disabled: true
+    # Connect timeout from this network; parser tested on an archived capture.
+
+  - name: yandex
+    engine: yandex
+    shortcut: yd
+    categories: [general]
+    disabled: true
+    # Captcha wall (302 /showcaptchafast); parser tested on an archived capture.
+
+  # ------------------------------------------------- torrent / file indexes
+  - name: 1337x
+    engine: 1337x
+    shortcut: 1337x
+    categories: [files]
+    paging: true
+    disabled: true
+    # Host unreachable from this network; the parser is tested on an archived capture.
+
+  - name: btdig
+    engine: btdigg
+    shortcut: bt
+    categories: [files]
+    paging: true
+
+  - name: pirate bay
+    engine: piratebay
+    shortcut: tpb
+    categories: [files]
+
+  - name: knaben
+    engine: knaben
+    shortcut: kbn
+    categories: [files]
+    paging: true
+
+  - name: rutor
+    engine: rutor
+    shortcut: rut
+    categories: [files]
+    paging: true
+
+  - name: torrents.csv
+    engine: torrents_csv
+    shortcut: tcsv
+    categories: [files]
+
+  - name: dmhy
+    engine: dmhy
+    shortcut: dmhy
+    categories: [files]
+    paging: true
+
+  # ------------------------------------------------ indie / misc web search
+  - name: encyclosearch
+    timeout: 6.0
+    engine: encyclosearch
+    shortcut: ecs
+    categories: [general]
+    paging: true
+
+  - name: yioop
+    timeout: 6.0
+    engine: yioop
+    shortcut: yio
+    categories: [general]
+    paging: true
+
+  - name: searchmysite
+    engine: searchmysite
+    shortcut: sms
+    categories: [general]
+
+  - name: rawweb
+    engine: rawweb
+    shortcut: rw
+    categories: [general]
+    paging: true
+
+  - name: fynd
+    engine: fynd
+    shortcut: fynd
+    categories: [general]
+    paging: true
+
+  - name: reloado
+    engine: reloado
+    shortcut: rel
+    categories: [general]
+    paging: true
+
+  - name: authentic
+    engine: authentic
+    shortcut: aut
+    categories: [general]
+    paging: true
+
+  # --------------------------------------------------- images (extra 2)
+  - name: wallhaven
+    engine: wallhaven
+    shortcut: wh
+    categories: [images]
+    paging: true
+
+  - name: artstation
+    engine: artstation
+    shortcut: as
+    categories: [images]
+    paging: true
+
+  - name: pixiv
+    engine: pixiv
+    shortcut: px
+    categories: [images]
+    paging: true
+
+  - name: openclipart
+    engine: openclipart
+    shortcut: ocl
+    categories: [images]
+
+  - name: stocksnap
+    engine: stocksnap
+    shortcut: snp
+    categories: [images]
+
+  - name: pxhere
+    engine: pxhere
+    shortcut: pxh
+    categories: [images]
+    paging: true
+
+  - name: yandex images
+    engine: yandex_images
+    shortcut: yxi
+    categories: [images]
+
+  # ----------------------------------------------------- news (extra)
+  - name: bbc news
+    engine: bbc
+    shortcut: bbc
+    categories: [news]
+    paging: true
+
+  - name: the conversation
+    engine: theconversation
+    shortcut: conv
+    categories: [news]
+    paging: true
+
+  - name: techcrunch
+    engine: techcrunch
+    shortcut: tc
+    categories: [news, it]
+    paging: true
+
+  - name: phys.org
+    engine: physorg
+    shortcut: phys
+    categories: [news, science]
+    paging: true
+
+  - name: 9to5mac
+    engine: 9to5mac
+    shortcut: 9to5
+    categories: [news, it]
+    paging: true
+
+  - name: spaceflight news
+    engine: spaceflightnews
+    shortcut: sfn
+    categories: [news, science]
+    paging: true
+
+  # ---------------------------------------------------- video (extra)
+  - name: invidious
+    engine: invidious
+    shortcut: iv
+    categories: [videos]
+    paging: true
+    # base_url: "https://invidious.materialio.us"   # any instance
+
+  - name: piped
+    engine: piped
+    shortcut: pp
+    categories: [videos]
+    # base_url: "https://api.piped.private.coffee"
+
+  - name: peertube
+    engine: peertube
+    shortcut: pt
+    categories: [videos]
+    paging: true
+    # base_url: "https://makertube.net"
+
+  - name: sepiasearch
+    engine: sepiasearch
+    shortcut: sps
+    categories: [videos]
+    paging: true
+
+  - name: bilibili
+    engine: bilibili
+    shortcut: bil
+    categories: [videos]
+    paging: true
+
+  - name: rutube
+    engine: rutube
+    shortcut: rt
+    categories: [videos]
+    paging: true
+
+  - name: bing videos
+    engine: bing_videos
+    shortcut: biv
+    categories: [videos]
+    paging: true
+
+  # --------------------------------------------------- music (extra)
+  - name: musicbrainz
+    engine: musicbrainz
+    shortcut: mb
+    categories: [music]
+    paging: true
+    max_page: 5
+    timeout: 10.0
+    weight: 0.5              # title-biased ranking; also 1 req/s etiquette
+
+  - name: audius
+    engine: audius
+    shortcut: aud
+    categories: [music]
+    paging: true
+    max_page: 5
+
+  - name: libre.fm
+    engine: librefm
+    shortcut: lfm
+    categories: [music]
+    weight: 0.6              # artist search only
+
+  - name: internet archive audio
+    engine: archive_audio
+    shortcut: iaa
+    categories: [music]
+    paging: true
+
+  - name: mixcloud
+    engine: mixcloud
+    shortcut: mc
+    categories: [music]
+    paging: true
+    max_page: 5
+
+  # ---------------------------------------- package registries (extra)
+  - name: aur
+    engine: aur
+    shortcut: aur
+    categories: [it, repos]
+
+  - name: flathub
+    engine: flathub
+    shortcut: flathub
+    categories: [it, repos]
+
+  - name: snapcraft
+    engine: snapcraft
+    shortcut: snap
+    categories: [it, repos]
+
+  - name: debian packages
+    engine: debian
+    shortcut: deb
+    categories: [it, repos]
+
+  - name: alpine packages
+    engine: alpine
+    shortcut: alp
+    categories: [it, repos]
+    paging: true
+    max_page: 5
+
+  - name: arch linux packages
+    engine: archlinux
+    shortcut: arch
+    categories: [it, repos]
+
+  - name: clojars
+    engine: clojars
+    shortcut: clj
+    categories: [it, repos]
+    paging: true
+    max_page: 5
+
+  - name: sourcegraph
+    engine: sourcegraph
+    shortcut: sg
+    categories: [it, repos]
+
+  # ------------------------------- dedicated wiki + reference adapters
+  - name: wiktionary (definitions)
+    engine: wiktionary
+    shortcut: wikt
+    categories: [general]
+    language: en
+
+  - name: wikibooks (books)
+    engine: wikibooks
+    shortcut: wb
+    categories: [general, files]
+    language: en
+
+  - name: wikivoyage (travel)
+    engine: wikivoyage
+    shortcut: wvoy
+    categories: [general]
+    language: en
+
+  - name: wikispecies (taxa)
+    engine: wikispecies
+    shortcut: wsp
+    categories: [general, science]
+
+  - name: datamuse
+    engine: datamuse
+    shortcut: dmus
+    categories: [general]
+
+  - name: dictionary api
+    engine: dictionaryapi
+    shortcut: dict
+    categories: [general]
+
+  - name: open-meteo geocoding
+    engine: openmeteo
+    shortcut: meteo
+    categories: [map]
+
+  # ------------------------------------------------------- wikis (one adapter)
+  - name: wikimini
+    engine: mediawiki
+    shortcut: wmini
+    categories: [general]
+    base_url: "https://en.wikimini.org"
+
+  - name: arch linux wiki
+    engine: mediawiki
+    shortcut: archw
+    categories: [it]
+    base_url: "https://wiki.archlinux.org"
+
+  - name: nixos wiki
+    engine: mediawiki
+    shortcut: nixw
+    categories: [it]
+    base_url: "https://wiki.nixos.org"
+
+  - name: minecraft wiki
+    engine: mediawiki
+    shortcut: mcw
+    categories: [general]
+    base_url: "https://minecraft.wiki"
+
+  - name: wikicommons files
+    engine: mediawiki
+    shortcut: wcf
+    categories: [files]
+    base_url: "https://commons.wikimedia.org"
+    namespaces: "6"
+
+  - name: wikicommons images
+    engine: mediawiki
+    shortcut: wci
+    categories: [images]
+    base_url: "https://commons.wikimedia.org"
+    namespaces: "6"
+
+  - name: wikicommons audio
+    engine: mediawiki
+    shortcut: wca
+    categories: [music]
+    base_url: "https://commons.wikimedia.org"
+    namespaces: "6"
+
+  - name: wikicommons videos
+    engine: mediawiki
+    shortcut: wcv
+    categories: [videos]
+    base_url: "https://commons.wikimedia.org"
+    namespaces: "6"
+
+  # ------------------------------------- Stack Exchange sites (same adapter)
+  - name: askubuntu
+    engine: stackexchange
+    shortcut: au
+    categories: [it]
+    site: askubuntu
+
+  - name: superuser
+    engine: stackexchange
+    shortcut: su
+    categories: [it]
+    site: superuser
+
+  - name: serverfault
+    engine: stackexchange
+    shortcut: sf
+    categories: [it]
+    site: serverfault
+
+  - name: math.stackexchange
+    engine: stackexchange
+    shortcut: math
+    categories: [science]
+    site: math
+
+  - name: physics.stackexchange
+    engine: stackexchange
+    shortcut: phys
+    categories: [science]
+    site: physics
+
+  - name: unix.stackexchange
+    engine: stackexchange
+    shortcut: unix
+    categories: [it]
+    site: unix
+
+  - name: security.stackexchange
+    engine: stackexchange
+    shortcut: sec
+    categories: [it]
+    site: security
+
+  - name: english.stackexchange
+    engine: stackexchange
+    shortcut: eng
+    categories: [general]
+    site: english
+
+  # ------------------------------------------- Discourse communities
+  - name: discuss.python
+    engine: discourse
+    shortcut: py
+    categories: [it]
+    base_url: "https://discuss.python.org"
+
+  - name: rust users
+    engine: discourse
+    shortcut: rust
+    categories: [it]
+    base_url: "https://users.rust-lang.org"
+
+  - name: hugging face forums
+    engine: discourse
+    shortcut: hff
+    categories: [it]
+    base_url: "https://discuss.huggingface.co"
+
+  - name: golang forum
+    engine: discourse
+    shortcut: gof
+    categories: [it]
+    base_url: "https://forum.golangbridge.org"
+
+  - name: home assistant community
+    engine: discourse
+    shortcut: hac
+    categories: [it]
+    base_url: "https://community.home-assistant.io"
+
+  # -------------------------------------------------- Lemmy instances
+  - name: lemmy.ml
+    engine: lemmy
+    shortcut: lml
+    categories: [social media]
+    base_url: "https://lemmy.ml"
+
+  - name: lemmy.world
+    engine: lemmy
+    shortcut: lmw
+    categories: [social media]
+    base_url: "https://lemmy.world"
+
+  - name: beehaw
+    engine: lemmy
+    shortcut: bh
+    categories: [social media]
+    base_url: "https://beehaw.org"

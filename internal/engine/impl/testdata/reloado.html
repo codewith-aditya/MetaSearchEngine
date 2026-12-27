@@ -1,0 +1,1406 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>golang – Reloado Suche</title>
+    <meta name="robots" content="noindex, follow">
+    <meta name="description" content="Suchergebnisse für „golang“ bei Reloado – Web, Wissen, Nachrichten und Videos in einer Suche.">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="search" type="application/opensearchdescription+xml" title="Reloado" href="https://www.reloado.com/opensearch.xml">
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="stylesheet" href="/assets/vendor/bootstrap-5.3.3/bootstrap.min.css">
+    <link rel="stylesheet" href="/assets/vendor/fontawesome-6.5.1/css/all.min.css">
+    <style>
+        body { background: #fff; color: #3c4043; font-family: Arial, sans-serif; overflow-x: hidden; }
+
+        /* ── Header ── */
+        #search-header {
+            border-bottom: none;
+            padding: 12px 16px 0;
+            position: sticky;
+            top: 0;
+            background: #fff;
+            z-index: 100;
+        }
+        .logo-sm {
+            font-size: 1.7rem;
+            font-weight: 700;
+            letter-spacing: -1px;
+            text-decoration: none;
+        }
+        .logo-sm .l1 { color: #1a73e8; }
+        .logo-sm .l2 { color: #0b5ed7; }
+        .logo-sm .l3 { color: #0d47a1; }
+        .logo-sm .l4 { color: #1565c0; }
+        .logo-sm .l5 { color: #0277bd; }
+        .logo-sm .l6 { color: #0288d1; }
+        .logo-sm .l7 { color: #039be5; }
+
+        .header-search-input {
+            border-radius: 24px;
+            border: 1px solid #dfe1e5;
+            padding: 10px 18px;
+            font-size: .95rem;
+            max-width: 580px;
+            transition: box-shadow .15s, border-color .15s;
+        }
+        .header-search-input:focus {
+            border-color: #1a73e8;
+            box-shadow: 0 1px 6px rgba(26,115,232,.3);
+            outline: none;
+        }
+        .suggest-wrap { position: relative; }
+        .suggest-dropdown {
+            position: absolute;
+            top: calc(100% - 10px);
+            left: 0; right: 0;
+            background: #fff;
+            border: 1px solid #dfe1e5;
+            border-top: none;
+            border-radius: 0 0 24px 24px;
+            box-shadow: 0 4px 8px rgba(0,0,0,.12);
+            z-index: 200;
+            list-style: none;
+            margin: 0;
+            padding: 6px 0 8px;
+            display: none;
+        }
+        .suggest-dropdown.open { display: block; }
+        .suggest-input-open {
+            border-radius: 24px 24px 0 0 !important;
+            border-bottom-color: transparent !important;
+        }
+        .suggest-dropdown li {
+            padding: 8px 18px;
+            cursor: pointer;
+            font-size: .92rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .suggest-dropdown li:hover,
+        .suggest-dropdown li.ac-active { background: #f8f9fa; }
+
+        .header-search-input { padding-right: 52px; }
+        .header-search-btn {
+            position: absolute;
+            top: 50%; right: 6px;
+            transform: translateY(-50%);
+            width: 36px; height: 36px;
+            border: 0; border-radius: 50%;
+            background: transparent;
+            color: #1a73e8;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .header-search-btn:hover, .header-search-btn:focus-visible { background: #e8f0fe; outline: none; }
+        .visually-hidden-focusable:focus { position: static !important; }
+        .result-excerpt b { color: #202124; font-weight: 700; }
+
+        /* ── Results area ── */
+        #results-col { max-width: 660px; }
+
+        /* ── City map card ── */
+        .city-card {
+            border: 1px solid #dfe1e5;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 24px;
+        }
+        .city-map {
+            width: 100%;
+            height: 220px;
+            display: block;
+            background: #e6edf5;
+            position: relative;
+        }
+        .city-map .pin {
+            background: #0a66d8; border-color: #0a66d8; color: #fff;
+            font: 700 12px/1 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+            padding: 5px 7px; border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,.25); white-space: nowrap;
+        }
+        .city-map .pin::after { content: ""; position: absolute; left: 50%; bottom: -5px; margin-left: -5px; border: 5px solid transparent; border-bottom: 0; border-top-color: inherit; }
+        .city-map .fl-attr {
+            position: absolute; left: 6px; bottom: 4px; z-index: 2;
+            font-size: 10px; line-height: 1.4; color: #334;
+            background: rgba(255,255,255,.75); padding: 1px 5px; border-radius: 4px;
+        }
+        .city-map .fl-attr a { color: #334; text-decoration: none; }
+        .city-map .maplibregl-ctrl-group { border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,.2); }
+
+        /* ── Source favicon ── */
+        .result-favicon {
+            width: 16px;
+            height: 16px;
+            border-radius: 3px;
+            flex-shrink: 0;
+        }
+
+        /* ── Result item ── */
+        .result-item { padding: 16px 0; border-bottom: 1px solid #f0f0f0; }
+        .result-item:last-child { border-bottom: none; }
+
+        .result-display-url { color: #202124; font-size: .8rem; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .result-display-url .result-source-domain { color: #70757a; }
+
+        .result-title a {
+            color: #1a0dab;
+            font-size: 1.1rem;
+            text-decoration: none;
+            font-weight: 400;
+            word-break: break-word;
+            overflow-wrap: anywhere;
+        }
+        .result-title a:hover { text-decoration: underline; }
+        .result-excerpt { color: #4d5156; font-size: .9rem; line-height: 1.5; margin-top: 4px; word-break: break-word; overflow-wrap: anywhere; }
+        .result-extra   { color: #70757a; font-size: .8rem; margin-top: 3px; word-break: break-word; overflow-wrap: anywhere; }
+
+        /* ── type=search clear button ── */
+        input[type="search"]::-webkit-search-cancel-button {
+            -webkit-appearance: auto;
+            cursor: pointer;
+        }
+
+        /* ── Video thumbnail ── */
+        .result-thumbnail {
+            width: 130px;
+            min-width: 130px;
+            height: 76px;
+            object-fit: cover;
+            border-radius: 6px;
+            margin-left: 12px;
+        }
+
+        /* ── Pagination ── */
+        .pagination .page-link {
+            color: #1a73e8;
+            border: none;
+            border-radius: 50% !important;
+            width: 40px; height: 40px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: .95rem;
+        }
+        .pagination .page-item.active .page-link {
+            background: #1a73e8;
+            color: #fff;
+        }
+        .pagination .page-link:hover { background: #e8f0fe; }
+
+        /* ── Stats bar ── */
+        .results-stats { color: #70757a; font-size: .83rem; margin-bottom: 16px; }
+
+        /* ── Ad sidebar ── */
+        .ad-sidebar-sticky {
+            position: sticky;
+            top: 95px;
+        }
+
+        footer { background: #f2f2f2; border-top: 1px solid #e4e4e4; padding: 12px 24px; font-size: .85rem; color: #70757a; }
+        footer a { color: #70757a; text-decoration: none; }
+        footer a:hover { text-decoration: underline; }
+
+        /* ── Calculator card ── */
+        .calc-card {
+            border: 1px solid #dfe1e5;
+            border-radius: 10px;
+            padding: 16px 20px 14px;
+            margin-bottom: 24px;
+        }
+
+        /* ── Weather card ── */
+        .weather-card {
+            border: 1px solid #dfe1e5;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 24px;
+        }
+
+        /* ── Tab navigation ── */
+        .tab-nav {
+            display: flex;
+            gap: 0;
+            margin-top: 8px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            border-bottom: 1px solid #e4e4e4;
+        }
+        .tab-nav::-webkit-scrollbar { display: none; }
+        .tab-link {
+            font-size: .78rem;
+            color: #70757a;
+            text-decoration: none;
+            padding: 5px 10px;
+            border-bottom: 3px solid transparent;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            transition: color .15s, border-color .15s;
+            margin-bottom: -1px;
+        }
+        .tab-link:hover { color: #202124; }
+        .tab-link.active { color: #1a73e8; border-bottom-color: #1a73e8; font-weight: 500; }
+
+        /* ── Shopping cards ── */
+        .shopping-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+        .ebay-card {
+            border: 1px solid #dfe1e5;
+            border-radius: 10px;
+            overflow: hidden;
+            text-decoration: none;
+            color: #3c4043;
+            display: flex;
+            flex-direction: column;
+            transition: box-shadow .2s, transform .2s;
+        }
+        .ebay-card:hover { box-shadow: 0 4px 18px rgba(0,0,0,.13); transform: translateY(-2px); color: #3c4043; }
+        .ebay-card-img { width: 100%; height: 200px; object-fit: contain; background: #f8f9fa; padding: 8px; display: flex; align-items: center; justify-content: center; }
+        .ebay-card-img img { max-width: 100%; max-height: 100%; object-fit: contain; }
+        .ebay-card-img .fa { font-size: 2.5rem; color: #ddd; }
+        .ebay-card-body { padding: 10px 12px; flex: 1; display: flex; flex-direction: column; gap: 4px; }
+        .ebay-card-title { font-size: .88rem; font-weight: 500; line-height: 1.4; color: #1a0dab; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .ebay-card-price { font-size: 1.1rem; font-weight: 700; color: #E53238; }
+        .ebay-card-cta { align-self: flex-start; margin-top: auto; padding-top: 6px; font-size: .78rem; color: #1a73e8; font-weight: 500; }
+        .ebay-card-cta i { font-size: .7rem; }
+        .shopping-disclaimer { font-size: .75rem; color: #70757a; margin-top: 12px; }
+
+        /* ── Pixabay image grid ── */
+        .pix-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 8px; }
+        .pix-item { position: relative; border-radius: 8px; overflow: hidden; aspect-ratio: 4/3; display: block; }
+        .pix-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s; }
+        .pix-item:hover img { transform: scale(1.05); }
+        .pix-overlay { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,.65)); color: #fff; font-size: .7rem; padding: 18px 7px 5px; opacity: 0; transition: opacity .2s; }
+        .pix-item:hover .pix-overlay { opacity: 1; }
+        .pix-disclaimer { font-size: .75rem; color: #70757a; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+<!-- ── Header ── -->
+<a href="#results-col" class="visually-hidden-focusable">Zu den Suchergebnissen springen</a>
+
+<header id="search-header">
+    <div class="d-flex align-items-center gap-3 flex-wrap">
+        <a href="/" class="logo-sm" aria-label="Reloado Startseite">
+            <span class="l1">R</span><span class="l2">e</span><span class="l3">l</span><span class="l4">o</span><span class="l5">a</span><span class="l6">d</span><span class="l7">o</span>
+        </a>
+        <form action="search" method="get" class="flex-grow-1 suggest-wrap" style="max-width:580px" role="search">
+                        <label for="header-search" class="visually-hidden">Suchbegriff</label>
+            <input
+                type="search"
+                name="q"
+                id="header-search"
+                value="golang"
+                class="form-control header-search-input w-100"
+                autocomplete="off"
+                spellcheck="false"
+                enterkeyhint="search"
+                role="combobox"
+                aria-autocomplete="list"
+                aria-expanded="false"
+                aria-controls="suggest-list"
+            >
+            <button type="submit" class="header-search-btn" aria-label="Suchen">
+                <i class="fa fa-magnifying-glass" aria-hidden="true"></i>
+            </button>
+        </form>
+    </div>
+    <nav class="tab-nav" aria-label="Suchbereiche">
+        <a href="search?q=golang" class="tab-link active" aria-current="page">
+            <i class="fa fa-globe" aria-hidden="true"></i> Web
+        </a>
+        <a href="search?q=golang&amp;tab=shopping" class="tab-link ">
+            <i class="fa fa-bag-shopping" aria-hidden="true"></i> Shopping
+        </a>
+        <a href="search?q=golang&amp;tab=bilder" class="tab-link ">
+            <i class="fa fa-image" aria-hidden="true"></i> Bilder
+        </a>
+    </nav>
+</header>
+
+<!-- ── Main ── -->
+<main class="container-fluid px-3 px-md-4 mt-4">
+    <div class="row">
+        <div class="col-12 col-lg-7 offset-lg-1" id="results-col">
+            <h1 class="visually-hidden">Suchergebnisse für „golang“</h1>
+
+            
+            
+            
+            
+            <!-- ── Stats ── -->
+                        <div class="results-stats">
+                Ungefähr 201 Ergebnisse (Seite 1)
+            </div>
+            
+            <!-- ── Results ── -->
+                                    <div class="result-item">
+                <div class="d-flex align-items-start">
+                    <div class="flex-grow-1">
+                        <!-- Favicon + display URL -->
+                        <div class="d-flex align-items-center gap-2 mb-1">
+                                                        <img src="/favicon-proxy.php?d=de.wikipedia.org" alt="" class="result-favicon" width="16" height="16" loading="lazy">
+                            <span class="result-display-url" style="max-width:min(450px,calc(100vw - 80px))">
+                                de.wikipedia.org › wiki › Go_(Programmiersprache)                            </span>
+                                                    </div>
+
+                        <!-- Title -->
+                        <h2 class="result-title h6 m-0">
+                            <a href="https://de.wikipedia.org/wiki/Go_%28Programmiersprache%29" target="_blank" rel="noopener">
+                                Go (Programmiersprache)                            </a>
+                        </h2>
+
+                        <!-- Excerpt -->
+                                                <div class="result-excerpt">Go (auch <b>Golang</b>) ist eine kompilierbare Programmiersprache, die Nebenläufigkeit und automatische Speicherbereinigung unterstützt. Entwickelt wurde Go von</div>
+                        
+                        <!-- Extra meta -->
+                                            </div>
+
+                    <!-- Thumbnail (videos) -->
+                                    </div>
+            </div>
+                        <div class="result-item">
+                <div class="d-flex align-items-start">
+                    <div class="flex-grow-1">
+                        <!-- Favicon + display URL -->
+                        <div class="d-flex align-items-center gap-2 mb-1">
+                                                        <img src="/favicon-proxy.php?d=de.wikipedia.org" alt="" class="result-favicon" width="16" height="16" loading="lazy">
+                            <span class="result-display-url" style="max-width:min(450px,calc(100vw - 80px))">
+                                de.wikipedia.org › wiki › Rob_Pike                            </span>
+                                                    </div>
+
+                        <!-- Title -->
+                        <h2 class="result-title h6 m-0">
+                            <a href="https://de.wikipedia.org/wiki/Rob_Pike" target="_blank" rel="noopener">
+                                Rob Pike                            </a>
+                        </h2>
+
+                        <!-- Excerpt -->
+                                                <div class="result-excerpt">Talks, 9. Mai 2007. Structural Regular Expressions von Rob Pike. Blog commandcenter.blogspot.com. http://c2.com/cgi/wiki?RobPike Go-FAQ auf <b>golang</b>.org</div>
+                        
+                        <!-- Extra meta -->
+                                            </div>
+
+                    <!-- Thumbnail (videos) -->
+                                    </div>
+            </div>
+                        <div class="result-item">
+                <div class="d-flex align-items-start">
+                    <div class="flex-grow-1">
+                        <!-- Favicon + display URL -->
+                        <div class="d-flex align-items-center gap-2 mb-1">
+                                                        <img src="/favicon-proxy.php?d=de.wikipedia.org" alt="" class="result-favicon" width="16" height="16" loading="lazy">
+                            <span class="result-display-url" style="max-width:min(450px,calc(100vw - 80px))">
+                                de.wikipedia.org › wiki › Tabulatorstopp                            </span>
+                                                    </div>
+
+                        <!-- Title -->
+                        <h2 class="result-title h6 m-0">
+                            <a href="https://de.wikipedia.org/wiki/Tabulatorstopp" target="_blank" rel="noopener">
+                                Tabulatorstopp                            </a>
+                        </h2>
+
+                        <!-- Excerpt -->
+                                                <div class="result-excerpt">Archiviert vom Original am 5. Oktober 2017; abgerufen am 28. März 2018 (Freeware-Produktseite). Package tabwriter. <b>golang</b>.org, abgerufen am 28. März 2018.</div>
+                        
+                        <!-- Extra meta -->
+                                            </div>
+
+                    <!-- Thumbnail (videos) -->
+                                    </div>
+            </div>
+                        <div class="result-item">
+                <div class="d-flex align-items-start">
+                    <div class="flex-grow-1">
+                        <!-- Favicon + display URL -->
+                        <div class="d-flex align-items-center gap-2 mb-1">
+                                                        <img src="/favicon-proxy.php?d=de.wikipedia.org" alt="" class="result-favicon" width="16" height="16" loading="lazy">
+                            <span class="result-display-url" style="max-width:min(450px,calc(100vw - 80px))">
+                                de.wikipedia.org › wiki › Behavior_Driven_Development                            </span>
+                                                    </div>
+
+                        <!-- Title -->
+                        <h2 class="result-title h6 m-0">
+                            <a href="https://de.wikipedia.org/wiki/Behavior_Driven_Development" target="_blank" rel="noopener">
+                                Behavior Driven Development                            </a>
+                        </h2>
+
+                        <!-- Excerpt -->
+                                                <div class="result-excerpt">2012 (englisch). Codeception. Abgerufen am 23. September 2018. Ginkgo. A <b>Golang</b> BDD Testing Framework. Abgerufen am 23. September 2018. Kiwi. Abgerufen</div>
+                        
+                        <!-- Extra meta -->
+                                            </div>
+
+                    <!-- Thumbnail (videos) -->
+                                    </div>
+            </div>
+                        <div class="result-item">
+                <div class="d-flex align-items-start">
+                    <div class="flex-grow-1">
+                        <!-- Favicon + display URL -->
+                        <div class="d-flex align-items-center gap-2 mb-1">
+                                                        <img src="/favicon-proxy.php?d=de.wikipedia.org" alt="" class="result-favicon" width="16" height="16" loading="lazy">
+                            <span class="result-display-url" style="max-width:min(450px,calc(100vw - 80px))">
+                                de.wikipedia.org › wiki › Golok                            </span>
+                                                    </div>
+
+                        <!-- Title -->
+                        <h2 class="result-title h6 m-0">
+                            <a href="https://de.wikipedia.org/wiki/Golok" target="_blank" rel="noopener">
+                                Golok                            </a>
+                        </h2>
+
+                        <!-- Excerpt -->
+                                                <div class="result-excerpt">Das Golok-Schwert (auch <b>Golang</b>,Gollok, Golong, Goloq) ist eine traditionelle Waffe und Werkzeug aus Malaysia. Es wurde von den Malayischen Stämmen entwickelt</div>
+                        
+                        <!-- Extra meta -->
+                                            </div>
+
+                    <!-- Thumbnail (videos) -->
+                                    </div>
+            </div>
+                        <div class="result-item">
+                <div class="d-flex align-items-start">
+                    <div class="flex-grow-1">
+                        <!-- Favicon + display URL -->
+                        <div class="d-flex align-items-center gap-2 mb-1">
+                                                        <img src="/favicon-proxy.php?d=academic.oup.com" alt="" class="result-favicon" width="16" height="16" loading="lazy">
+                            <span class="result-display-url" style="max-width:min(450px,calc(100vw - 80px))">
+                                academic.oup.com                            </span>
+                                                    </div>
+
+                        <!-- Title -->
+                        <h2 class="result-title h6 m-0">
+                            <a href="https://doi.org/10.1093/nargab/lqag085" target="_blank" rel="noopener">
+                                Unveiling the terra cognita of sequence spaces using Cartesian projection of asymmetric distances.                            </a>
+                        </h2>
+
+                        <!-- Excerpt -->
+                                                <div class="result-excerpt">Visualizing relationships within massive biological datasets remains a significant challenge, particularly as sequence length and volume increase. We introduce CAPASYDIS (Cartesian Projections of Asymmetric Distances), a scalable approach designed to…</div>
+                        
+                        <!-- Extra meta -->
+                                                <div class="result-extra">
+                                                        <i class="fa fa-user-pen me-1"></i>Ramette A.                                                    </div>
+                                            </div>
+
+                    <!-- Thumbnail (videos) -->
+                                    </div>
+            </div>
+                        <div class="result-item">
+                <div class="d-flex align-items-start">
+                    <div class="flex-grow-1">
+                        <!-- Favicon + display URL -->
+                        <div class="d-flex align-items-center gap-2 mb-1">
+                                                        <img src="/favicon-proxy.php?d=de.wikipedia.org" alt="" class="result-favicon" width="16" height="16" loading="lazy">
+                            <span class="result-display-url" style="max-width:min(450px,calc(100vw - 80px))">
+                                de.wikipedia.org › wiki › Deno_(Software)                            </span>
+                                                    </div>
+
+                        <!-- Title -->
+                        <h2 class="result-title h6 m-0">
+                            <a href="https://de.wikipedia.org/wiki/Deno_%28Software%29" target="_blank" rel="noopener">
+                                Deno (Software)                            </a>
+                        </h2>
+
+                        <!-- Excerpt -->
+                                                <div class="result-excerpt">Juni 2018, abgerufen am 6. Juni 2020 (englisch). denoland/deno, branch „<b>golang</b>“. In: Github. Abgerufen am 6. Juni 2020 (englisch). Suggestion: Look into</div>
+                        
+                        <!-- Extra meta -->
+                                            </div>
+
+                    <!-- Thumbnail (videos) -->
+                                    </div>
+            </div>
+                        <div class="result-item">
+                <div class="d-flex align-items-start">
+                    <div class="flex-grow-1">
+                        <!-- Favicon + display URL -->
+                        <div class="d-flex align-items-center gap-2 mb-1">
+                                                        <img src="/favicon-proxy.php?d=sciencedirect.com" alt="" class="result-favicon" width="16" height="16" loading="lazy">
+                            <span class="result-display-url" style="max-width:min(450px,calc(100vw - 80px))">
+                                sciencedirect.com                            </span>
+                                                    </div>
+
+                        <!-- Title -->
+                        <h2 class="result-title h6 m-0">
+                            <a href="https://doi.org/10.1016/j.dib.2026.113128" target="_blank" rel="noopener">
+                                An empirical dataset combining repository metrics and pipeline workflows for predictive software analytics.                            </a>
+                        </h2>
+
+                        <!-- Excerpt -->
+                                                <div class="result-excerpt">This data article presents a comprehensive dataset that captures the workflow history of Continuous Integration and Continuous Deployment (CI/CD) pipelines, along with the code-level repository metrics. There are 303,079 distinct execution records fr…</div>
+                        
+                        <!-- Extra meta -->
+                                                <div class="result-extra">
+                                                        <i class="fa fa-user-pen me-1"></i>Sanusi FA, Faruna JO.                                                    </div>
+                                            </div>
+
+                    <!-- Thumbnail (videos) -->
+                                    </div>
+            </div>
+                        <div class="result-item">
+                <div class="d-flex align-items-start">
+                    <div class="flex-grow-1">
+                        <!-- Favicon + display URL -->
+                        <div class="d-flex align-items-center gap-2 mb-1">
+                                                        <img src="/favicon-proxy.php?d=de.wikipedia.org" alt="" class="result-favicon" width="16" height="16" loading="lazy">
+                            <span class="result-display-url" style="max-width:min(450px,calc(100vw - 80px))">
+                                de.wikipedia.org › wiki › Libvirt                            </span>
+                                                    </div>
+
+                        <!-- Title -->
+                        <h2 class="result-title h6 m-0">
+                            <a href="https://de.wikipedia.org/wiki/Libvirt" target="_blank" rel="noopener">
+                                Libvirt                            </a>
+                        </h2>
+
+                        <!-- Excerpt -->
+                                                <div class="result-excerpt">zusätzlichen Programmiersprachen offiziell unterstützt: C Java OCaml Perl PHP Ruby <b>Golang</b> Derzeit können mit libvirt etwa ein Dutzend Virtualisierungstechnologien</div>
+                        
+                        <!-- Extra meta -->
+                                            </div>
+
+                    <!-- Thumbnail (videos) -->
+                                    </div>
+            </div>
+                        <div class="result-item">
+                <div class="d-flex align-items-start">
+                    <div class="flex-grow-1">
+                        <!-- Favicon + display URL -->
+                        <div class="d-flex align-items-center gap-2 mb-1">
+                                                        <img src="/favicon-proxy.php?d=mdpi.com" alt="" class="result-favicon" width="16" height="16" loading="lazy">
+                            <span class="result-display-url" style="max-width:min(450px,calc(100vw - 80px))">
+                                mdpi.com                            </span>
+                                                    </div>
+
+                        <!-- Title -->
+                        <h2 class="result-title h6 m-0">
+                            <a href="https://doi.org/10.3390/s25092683" target="_blank" rel="noopener">
+                                LLM-Based Unknown Function Automated Modeling in Sensor-Driven Systems for Multi-Language Software Security Verification.                            </a>
+                        </h2>
+
+                        <!-- Excerpt -->
+                                                <div class="result-excerpt">The rapid expansion of the Internet of Things (IoT) has made software security and reliability a critical concern. With multi-language programs running on edge computing, embedded systems, and sensors, each connected device represents a potential att…</div>
+                        
+                        <!-- Extra meta -->
+                                                <div class="result-extra">
+                                                        <i class="fa fa-user-pen me-1"></i>Deng L, Zhong Q, Song J, Lei H, Li W.                                                    </div>
+                                            </div>
+
+                    <!-- Thumbnail (videos) -->
+                                    </div>
+            </div>
+                        <div class="result-item">
+                <div class="d-flex align-items-start">
+                    <div class="flex-grow-1">
+                        <!-- Favicon + display URL -->
+                        <div class="d-flex align-items-center gap-2 mb-1">
+                                                        <img src="/favicon-proxy.php?d=de.wikipedia.org" alt="" class="result-favicon" width="16" height="16" loading="lazy">
+                            <span class="result-display-url" style="max-width:min(450px,calc(100vw - 80px))">
+                                de.wikipedia.org › wiki › Kommentar_(Programmierung)                            </span>
+                                                    </div>
+
+                        <!-- Title -->
+                        <h2 class="result-title h6 m-0">
+                            <a href="https://de.wikipedia.org/wiki/Kommentar_%28Programmierung%29" target="_blank" rel="noopener">
+                                Kommentar (Programmierung)                            </a>
+                        </h2>
+
+                        <!-- Excerpt -->
+                                                <div class="result-excerpt">beendet durch bestimmte Zeichen im nachfolgenden Code Code C, C++, C#, D, Go (<b>GoLang</b>), JavaScript, PHP, Java, CSS, SQL Blockkommentar Code /* Ein Kommentar,</div>
+                        
+                        <!-- Extra meta -->
+                                            </div>
+
+                    <!-- Thumbnail (videos) -->
+                                    </div>
+            </div>
+                        <div class="result-item">
+                <div class="d-flex align-items-start">
+                    <div class="flex-grow-1">
+                        <!-- Favicon + display URL -->
+                        <div class="d-flex align-items-center gap-2 mb-1">
+                                                        <img src="/favicon-proxy.php?d=academic.oup.com" alt="" class="result-favicon" width="16" height="16" loading="lazy">
+                            <span class="result-display-url" style="max-width:min(450px,calc(100vw - 80px))">
+                                academic.oup.com                            </span>
+                                                    </div>
+
+                        <!-- Title -->
+                        <h2 class="result-title h6 m-0">
+                            <a href="https://doi.org/10.1093/nargab/lqaf066" target="_blank" rel="noopener">
+                                VariantFoldRNA: a flexible, containerized, and scalable pipeline for genome-wide riboSNitch prediction.                            </a>
+                        </h2>
+
+                        <!-- Excerpt -->
+                                                <div class="result-excerpt">Single nucleotide polymorphisms (SNPs) can alter RNA structure by changing the proportions of existing conformations or leading to new conformations in the structural ensemble. Such structure-changing SNPs, or riboSNitches, have been associated with …</div>
+                        
+                        <!-- Extra meta -->
+                                                <div class="result-extra">
+                                                        <i class="fa fa-user-pen me-1"></i>Kirven KJ, Bevilacqua PC, Assmann SM.                                                    </div>
+                                            </div>
+
+                    <!-- Thumbnail (videos) -->
+                                    </div>
+            </div>
+                        <div class="result-item">
+                <div class="d-flex align-items-start">
+                    <div class="flex-grow-1">
+                        <!-- Favicon + display URL -->
+                        <div class="d-flex align-items-center gap-2 mb-1">
+                                                        <img src="/favicon-proxy.php?d=de.wikipedia.org" alt="" class="result-favicon" width="16" height="16" loading="lazy">
+                            <span class="result-display-url" style="max-width:min(450px,calc(100vw - 80px))">
+                                de.wikipedia.org › wiki › MobileCoin                            </span>
+                                                    </div>
+
+                        <!-- Title -->
+                        <h2 class="result-title h6 m-0">
+                            <a href="https://de.wikipedia.org/wiki/MobileCoin" target="_blank" rel="noopener">
+                                MobileCoin                            </a>
+                        </h2>
+
+                        <!-- Excerpt -->
+                                                <div class="result-excerpt">connected the its Layer2 network, and also contribute codes for Node in <b>Golang</b>. Deposit &amp; withdrawal are available on @MixinMessenger. 18. Januar 2021</div>
+                        
+                        <!-- Extra meta -->
+                                            </div>
+
+                    <!-- Thumbnail (videos) -->
+                                    </div>
+            </div>
+                        <div class="result-item">
+                <div class="d-flex align-items-start">
+                    <div class="flex-grow-1">
+                        <!-- Favicon + display URL -->
+                        <div class="d-flex align-items-center gap-2 mb-1">
+                                                        <img src="/favicon-proxy.php?d=nature.com" alt="" class="result-favicon" width="16" height="16" loading="lazy">
+                            <span class="result-display-url" style="max-width:min(450px,calc(100vw - 80px))">
+                                nature.com                            </span>
+                                                    </div>
+
+                        <!-- Title -->
+                        <h2 class="result-title h6 m-0">
+                            <a href="https://doi.org/10.1038/s41467-025-63757-9" target="_blank" rel="noopener">
+                                SARST2 high-throughput and resource-efficient protein structure alignment against massive databases.                            </a>
+                        </h2>
+
+                        <!-- Excerpt -->
+                                                <div class="result-excerpt">The flood of protein structural Big Data is coming. With the belief that biotech researchers deserve powerful analysis engines to overcome the challenge of rapidly increasing computational demands, we are devoted to developing efficient protein struc…</div>
+                        
+                        <!-- Extra meta -->
+                                                <div class="result-extra">
+                                                        <i class="fa fa-user-pen me-1"></i>Lo WC, Warshel A, Lo CH, Choke CY, Li YJ, Yen SC, Yang JY, Weng SW.                                                    </div>
+                                            </div>
+
+                    <!-- Thumbnail (videos) -->
+                                    </div>
+            </div>
+                        <div class="result-item">
+                <div class="d-flex align-items-start">
+                    <div class="flex-grow-1">
+                        <!-- Favicon + display URL -->
+                        <div class="d-flex align-items-center gap-2 mb-1">
+                                                        <img src="/favicon-proxy.php?d=doi.org" alt="" class="result-favicon" width="16" height="16" loading="lazy">
+                            <span class="result-display-url" style="max-width:min(450px,calc(100vw - 80px))">
+                                doi.org/10.1101/2024.09.06.24313068                            </span>
+                                                    </div>
+
+                        <!-- Title -->
+                        <h2 class="result-title h6 m-0">
+                            <a href="https://doi.org/10.1101/2024.09.06.24313068" target="_blank" rel="noopener">
+                                Leveraging Machine Learning &amp; Mobile Application Technology for Vitiligo Management: A Proof-of-Concept                            </a>
+                        </h2>
+
+                        <!-- Excerpt -->
+                                                <div class="result-excerpt">Vitiligo, a dermatological condition characterized by depigmented patches on the skin, affects up to 2% of the global population. Its management is complex, often hindered by delayed diagnosis due to limited access to dermatologists and/ digital tool…</div>
+                        
+                        <!-- Extra meta -->
+                                                <div class="result-extra">
+                                                        <i class="fa fa-user-pen me-1"></i>Abdolahnejad M, Jeong H, Lin V, Ng T, Altaki E, Mo A, Yildiz B, Chan HO, Hong C, Joshi R.                                                    </div>
+                                            </div>
+
+                    <!-- Thumbnail (videos) -->
+                                    </div>
+            </div>
+                        <div class="result-item">
+                <div class="d-flex align-items-start">
+                    <div class="flex-grow-1">
+                        <!-- Favicon + display URL -->
+                        <div class="d-flex align-items-center gap-2 mb-1">
+                                                        <img src="/favicon-proxy.php?d=sciencedirect.com" alt="" class="result-favicon" width="16" height="16" loading="lazy">
+                            <span class="result-display-url" style="max-width:min(450px,calc(100vw - 80px))">
+                                sciencedirect.com                            </span>
+                                                    </div>
+
+                        <!-- Title -->
+                        <h2 class="result-title h6 m-0">
+                            <a href="https://doi.org/10.1016/j.crmeth.2025.101271" target="_blank" rel="noopener">
+                                Homomorphic encryption enables privacy preserving polygenic risk scores.                            </a>
+                        </h2>
+
+                        <!-- Excerpt -->
+                                                <div class="result-excerpt">Polygenic risk score models (PRSs) are important tools in precision medicine, enabling personalized risk prediction; however, they raise privacy concerns. Fully homomorphic encryption (FHE) provides a potential solution, allowing computation on encry…</div>
+                        
+                        <!-- Extra meta -->
+                                                <div class="result-extra">
+                                                        <i class="fa fa-user-pen me-1"></i>Knight E, Li J, Jensen M, Yolou I, Kockan C, Gerstein M.                                                    </div>
+                                            </div>
+
+                    <!-- Thumbnail (videos) -->
+                                    </div>
+            </div>
+                        <div class="result-item">
+                <div class="d-flex align-items-start">
+                    <div class="flex-grow-1">
+                        <!-- Favicon + display URL -->
+                        <div class="d-flex align-items-center gap-2 mb-1">
+                                                        <img src="/favicon-proxy.php?d=de.wikipedia.org" alt="" class="result-favicon" width="16" height="16" loading="lazy">
+                            <span class="result-display-url" style="max-width:min(450px,calc(100vw - 80px))">
+                                de.wikipedia.org › wiki › Android-Softwareentwicklung                            </span>
+                                                    </div>
+
+                        <!-- Title -->
+                        <h2 class="result-title h6 m-0">
+                            <a href="https://de.wikipedia.org/wiki/Android-Softwareentwicklung" target="_blank" rel="noopener">
+                                Android-Softwareentwicklung                            </a>
+                        </h2>
+
+                        <!-- Excerpt -->
+                                                <div class="result-excerpt">Android-Softwareentwicklung ist der Prozess, durch den Mobile Apps für Geräte mit dem Betriebssystem Android erstellt werden. Unter Verwendung des Android</div>
+                        
+                        <!-- Extra meta -->
+                                            </div>
+
+                    <!-- Thumbnail (videos) -->
+                                    </div>
+            </div>
+                        <div class="result-item">
+                <div class="d-flex align-items-start">
+                    <div class="flex-grow-1">
+                        <!-- Favicon + display URL -->
+                        <div class="d-flex align-items-center gap-2 mb-1">
+                                                        <img src="/favicon-proxy.php?d=sciencedirect.com" alt="" class="result-favicon" width="16" height="16" loading="lazy">
+                            <span class="result-display-url" style="max-width:min(450px,calc(100vw - 80px))">
+                                sciencedirect.com                            </span>
+                                                    </div>
+
+                        <!-- Title -->
+                        <h2 class="result-title h6 m-0">
+                            <a href="https://doi.org/10.1016/j.cmpb.2024.108347" target="_blank" rel="noopener">
+                                Evaluation of technical approaches for real-time data transfer from electronic health record systems.                            </a>
+                        </h2>
+
+                        <!-- Excerpt -->
+                                                <div class="result-excerpt">Background and objectiveReal-time data (RTD) are data that are delivered immediately after creation. The key feature of RTD is low delivery latency. Information systems in health care are extremely time-sensitive and their building block is the elect…</div>
+                        
+                        <!-- Extra meta -->
+                                                <div class="result-extra">
+                                                        <i class="fa fa-user-pen me-1"></i>Kirilov N, Dugas M.                                                    </div>
+                                            </div>
+
+                    <!-- Thumbnail (videos) -->
+                                    </div>
+            </div>
+                        <div class="result-item">
+                <div class="d-flex align-items-start">
+                    <div class="flex-grow-1">
+                        <!-- Favicon + display URL -->
+                        <div class="d-flex align-items-center gap-2 mb-1">
+                                                        <img src="/favicon-proxy.php?d=nature.com" alt="" class="result-favicon" width="16" height="16" loading="lazy">
+                            <span class="result-display-url" style="max-width:min(450px,calc(100vw - 80px))">
+                                nature.com                            </span>
+                                                    </div>
+
+                        <!-- Title -->
+                        <h2 class="result-title h6 m-0">
+                            <a href="https://doi.org/10.1038/s41598-026-41895-4" target="_blank" rel="noopener">
+                                Industrial internet data management framework with blockchain integration for data integrity assurance and access control resolution.                            </a>
+                        </h2>
+
+                        <!-- Excerpt -->
+                                                <div class="result-excerpt">Amid the wave of digitalization, blockchain technology has emerged as the times re-quire, leveraging its characteristics such as decentralization and immutability. The Industrial Internet is experiencing vigorous development; however, it faces challe…</div>
+                        
+                        <!-- Extra meta -->
+                                                <div class="result-extra">
+                                                        <i class="fa fa-user-pen me-1"></i>Han J, Wang B, Han J, Xia T, Wu L, Zhang W, Chen Y, Peng X.                                                    </div>
+                                            </div>
+
+                    <!-- Thumbnail (videos) -->
+                                    </div>
+            </div>
+                        <div class="result-item">
+                <div class="d-flex align-items-start">
+                    <div class="flex-grow-1">
+                        <!-- Favicon + display URL -->
+                        <div class="d-flex align-items-center gap-2 mb-1">
+                                                        <img src="/favicon-proxy.php?d=doi.org" alt="" class="result-favicon" width="16" height="16" loading="lazy">
+                            <span class="result-display-url" style="max-width:min(450px,calc(100vw - 80px))">
+                                doi.org/10.1177/00368504261445860                            </span>
+                                                    </div>
+
+                        <!-- Title -->
+                        <h2 class="result-title h6 m-0">
+                            <a href="https://doi.org/10.1177/00368504261445860" target="_blank" rel="noopener">
+                                MHBDS: Healthcare blockchain data sharing scheme based on SMPC and TRP-PBFT.                            </a>
+                        </h2>
+
+                        <!-- Excerpt -->
+                                                <div class="result-excerpt">The decentralized and immutable nature of blockchain technology offers promising avenues for secure healthcare data sharing among legitimate institutions. However, current blockchain systems face critical bottlenecks in handling large volumes of medi…</div>
+                        
+                        <!-- Extra meta -->
+                                                <div class="result-extra">
+                                                        <i class="fa fa-user-pen me-1"></i>Zhang L, Luo J, Hao Z, Yang Q.                                                    </div>
+                                            </div>
+
+                    <!-- Thumbnail (videos) -->
+                                    </div>
+            </div>
+                        <div class="result-item">
+                <div class="d-flex align-items-start">
+                    <div class="flex-grow-1">
+                        <!-- Favicon + display URL -->
+                        <div class="d-flex align-items-center gap-2 mb-1">
+                                                        <img src="/favicon-proxy.php?d=elifesciences.org" alt="" class="result-favicon" width="16" height="16" loading="lazy">
+                            <span class="result-display-url" style="max-width:min(450px,calc(100vw - 80px))">
+                                elifesciences.org                            </span>
+                                                    </div>
+
+                        <!-- Title -->
+                        <h2 class="result-title h6 m-0">
+                            <a href="https://doi.org/10.7554/elife.103977" target="_blank" rel="noopener">
+                                Exploring neurodevelopment via spatiotemporal collation of anatomical networks with NeuroSC.                            </a>
+                        </h2>
+
+                        <!-- Excerpt -->
+                                                <div class="result-excerpt">Volume electron microscopy (vEM) datasets such as those generated for connectome studies allow nanoscale quantifications and comparisons of the cell biological features underpinning circuit architectures. Quantifying cell biological relationships in …</div>
+                        
+                        <!-- Extra meta -->
+                                                <div class="result-extra">
+                                                        <i class="fa fa-user-pen me-1"></i>Koonce NL, Emerson SE, Bhaskar D, Kuchroo M, Moyle MW, Arroyo-Morales P, Vázquez-Martínez N, Emerson JI, Krishnaswamy S, Mohler WA, Colón-Ramos DA.                                                    </div>
+                                            </div>
+
+                    <!-- Thumbnail (videos) -->
+                                    </div>
+            </div>
+                        <div class="result-item">
+                <div class="d-flex align-items-start">
+                    <div class="flex-grow-1">
+                        <!-- Favicon + display URL -->
+                        <div class="d-flex align-items-center gap-2 mb-1">
+                                                        <img src="/favicon-proxy.php?d=sciencedirect.com" alt="" class="result-favicon" width="16" height="16" loading="lazy">
+                            <span class="result-display-url" style="max-width:min(450px,calc(100vw - 80px))">
+                                sciencedirect.com                            </span>
+                                                    </div>
+
+                        <!-- Title -->
+                        <h2 class="result-title h6 m-0">
+                            <a href="https://doi.org/10.1016/j.csbj.2024.01.002" target="_blank" rel="noopener">
+                                HiOmics: A cloud-based one-stop platform for the comprehensive analysis of large-scale omics data.                            </a>
+                        </h2>
+
+                        <!-- Excerpt -->
+                                                <div class="result-excerpt">Analyzing the vast amount of omics data generated comprehensively by high-throughput sequencing technology is of utmost importance for scientists. In this context, we propose HiOmics, a cloud-based platform equipped with nearly 300 plugins designed f…</div>
+                        
+                        <!-- Extra meta -->
+                                                <div class="result-extra">
+                                                        <i class="fa fa-user-pen me-1"></i>Li W, Zhang Z, Xie B, He Y, He K, Qiu H, Lu Z, Jiang C, Pan X, He Y, Hu W, Liu W, Que T, Hu Y.                                                    </div>
+                                            </div>
+
+                    <!-- Thumbnail (videos) -->
+                                    </div>
+            </div>
+                        <div class="result-item">
+                <div class="d-flex align-items-start">
+                    <div class="flex-grow-1">
+                        <!-- Favicon + display URL -->
+                        <div class="d-flex align-items-center gap-2 mb-1">
+                                                        <img src="/favicon-proxy.php?d=onlinelibrary.wiley.com" alt="" class="result-favicon" width="16" height="16" loading="lazy">
+                            <span class="result-display-url" style="max-width:min(450px,calc(100vw - 80px))">
+                                onlinelibrary.wiley.com                            </span>
+                                                    </div>
+
+                        <!-- Title -->
+                        <h2 class="result-title h6 m-0">
+                            <a href="https://doi.org/10.1002/mp.70633" target="_blank" rel="noopener">
+                                CT texture phantom dataset with paired image quality assessments for quantitative imaging.                            </a>
+                        </h2>
+
+                        <!-- Excerpt -->
+                                                <div class="result-excerpt">To establish a public repository of computed tomography (CT) texture phantom images paired with objective 3D image quality measurements from multiple scanner models using a diverse range of imaging protocols, facilitating investigations into relation…</div>
+                        
+                        <!-- Extra meta -->
+                                                <div class="result-extra">
+                                                        <i class="fa fa-user-pen me-1"></i>Daly MA, Hoffman JM, Hernandez AM, Uneri A, Varghese BA, Levy J, McNitt-Gray MF.                                                    </div>
+                                            </div>
+
+                    <!-- Thumbnail (videos) -->
+                                    </div>
+            </div>
+                        <div class="result-item">
+                <div class="d-flex align-items-start">
+                    <div class="flex-grow-1">
+                        <!-- Favicon + display URL -->
+                        <div class="d-flex align-items-center gap-2 mb-1">
+                                                        <img src="/favicon-proxy.php?d=doi.org" alt="" class="result-favicon" width="16" height="16" loading="lazy">
+                            <span class="result-display-url" style="max-width:min(450px,calc(100vw - 80px))">
+                                doi.org/10.21037/mhealth-24-2                            </span>
+                                                    </div>
+
+                        <!-- Title -->
+                        <h2 class="result-title h6 m-0">
+                            <a href="https://doi.org/10.21037/mhealth-24-2" target="_blank" rel="noopener">
+                                Capture of real-time data from electronic health records: scenarios and solutions.                            </a>
+                        </h2>
+
+                        <!-- Excerpt -->
+                                                <div class="result-excerpt">BackgroundThe integration of real-time data (RTD) in the electronic health records (EHRs) is transforming the healthcare of tomorrow. In this work, the common scenarios of capturing RTD in the healthcare from EHRs are studied and the approaches and t…</div>
+                        
+                        <!-- Extra meta -->
+                                                <div class="result-extra">
+                                                        <i class="fa fa-user-pen me-1"></i>Kirilov N.                                                    </div>
+                                            </div>
+
+                    <!-- Thumbnail (videos) -->
+                                    </div>
+            </div>
+                        <div class="result-item">
+                <div class="d-flex align-items-start">
+                    <div class="flex-grow-1">
+                        <!-- Favicon + display URL -->
+                        <div class="d-flex align-items-center gap-2 mb-1">
+                                                        <img src="/favicon-proxy.php?d=journals.plos.org" alt="" class="result-favicon" width="16" height="16" loading="lazy">
+                            <span class="result-display-url" style="max-width:min(450px,calc(100vw - 80px))">
+                                journals.plos.org                            </span>
+                                                    </div>
+
+                        <!-- Title -->
+                        <h2 class="result-title h6 m-0">
+                            <a href="https://doi.org/10.1371/journal.pone.0340797" target="_blank" rel="noopener">
+                                Repeated pattern detection on fabric: A survey and novel approach.                            </a>
+                        </h2>
+
+                        <!-- Excerpt -->
+                                                <div class="result-excerpt">Modern textile industries frequently apply patterns, such as brand logos or motifs, in near-regular arrangements to create visually appealing products. Consequently, the application of computer vision for pattern recognition is highly valuable for au…</div>
+                        
+                        <!-- Extra meta -->
+                                                <div class="result-extra">
+                                                        <i class="fa fa-user-pen me-1"></i>Ayyurek E, Marcuzzo M, Zangari A, Giudice L, Bigaglia G, Pistellato M, Albarelli A, Gasparetto A.                                                    </div>
+                                            </div>
+
+                    <!-- Thumbnail (videos) -->
+                                    </div>
+            </div>
+                        <div class="result-item">
+                <div class="d-flex align-items-start">
+                    <div class="flex-grow-1">
+                        <!-- Favicon + display URL -->
+                        <div class="d-flex align-items-center gap-2 mb-1">
+                                                        <img src="/favicon-proxy.php?d=doi.org" alt="" class="result-favicon" width="16" height="16" loading="lazy">
+                            <span class="result-display-url" style="max-width:min(450px,calc(100vw - 80px))">
+                                doi.org/10.30953/bhty.v8.411                            </span>
+                                                    </div>
+
+                        <!-- Title -->
+                        <h2 class="result-title h6 m-0">
+                            <a href="https://doi.org/10.30953/bhty.v8.411" target="_blank" rel="noopener">
+                                Hyperledger Fabric-Powered Digital Identity Scheme: Transforming CIA-Triad Security in IoMT Integrated Healthcare Eco-System.                            </a>
+                        </h2>
+
+                        <!-- Excerpt -->
+                                                <div class="result-excerpt">This study underscores blockchain technology&#039;s potential to tackle critical healthcare challenges, including data security, interoperability, and collaboration, delivering a scalable and efficient framework that enhances patient trust, operational ef…</div>
+                        
+                        <!-- Extra meta -->
+                                                <div class="result-extra">
+                                                        <i class="fa fa-user-pen me-1"></i>Jena S, Barik RC, Padhan S.                                                    </div>
+                                            </div>
+
+                    <!-- Thumbnail (videos) -->
+                                    </div>
+            </div>
+                        <div class="result-item">
+                <div class="d-flex align-items-start">
+                    <div class="flex-grow-1">
+                        <!-- Favicon + display URL -->
+                        <div class="d-flex align-items-center gap-2 mb-1">
+                                                        <img src="/favicon-proxy.php?d=academic.oup.com" alt="" class="result-favicon" width="16" height="16" loading="lazy">
+                            <span class="result-display-url" style="max-width:min(450px,calc(100vw - 80px))">
+                                academic.oup.com                            </span>
+                                                    </div>
+
+                        <!-- Title -->
+                        <h2 class="result-title h6 m-0">
+                            <a href="https://doi.org/10.1093/molbev/msag140" target="_blank" rel="noopener">
+                                Segmentally Duplicated Regulatory Elements Undergo Human-Specific Rewiring.                            </a>
+                        </h2>
+
+                        <!-- Excerpt -->
+                                                <div class="result-excerpt">Gene regulatory innovation underlies many phenotypic transitions. Transposable elements are an established mechanism for creating families of cis-acting elements with shared sequence features and the potential to establish co-regulatory networks. To …</div>
+                        
+                        <!-- Extra meta -->
+                                                <div class="result-extra">
+                                                        <i class="fa fa-user-pen me-1"></i>Weaver S, Lowe CB.                                                    </div>
+                                            </div>
+
+                    <!-- Thumbnail (videos) -->
+                                    </div>
+            </div>
+                        <div class="result-item">
+                <div class="d-flex align-items-start">
+                    <div class="flex-grow-1">
+                        <!-- Favicon + display URL -->
+                        <div class="d-flex align-items-center gap-2 mb-1">
+                                                        <img src="/favicon-proxy.php?d=doi.org" alt="" class="result-favicon" width="16" height="16" loading="lazy">
+                            <span class="result-display-url" style="max-width:min(450px,calc(100vw - 80px))">
+                                doi.org/10.12688/f1000research.109148.3                            </span>
+                                                    </div>
+
+                        <!-- Title -->
+                        <h2 class="result-title h6 m-0">
+                            <a href="https://doi.org/10.12688/f1000research.109148.3" target="_blank" rel="noopener">
+                                Study of bypassing Microsoft Windows Security using the MITRE CALDERA Framework                            </a>
+                        </h2>
+
+                        <!-- Excerpt -->
+                                                <div class="result-excerpt">Background: Microsoft Windows Security is a recently implemented safeguard for the Windows operating systems, including the latest versions of Windows10 and 11. However, there is a major shortcoming in this system to stop Advanced Persistent Threat (…</div>
+                        
+                        <!-- Extra meta -->
+                                                <div class="result-extra">
+                                                        <i class="fa fa-user-pen me-1"></i>Mohamed N.                                                    </div>
+                                            </div>
+
+                    <!-- Thumbnail (videos) -->
+                                    </div>
+            </div>
+                        <div class="result-item">
+                <div class="d-flex align-items-start">
+                    <div class="flex-grow-1">
+                        <!-- Favicon + display URL -->
+                        <div class="d-flex align-items-center gap-2 mb-1">
+                                                        <img src="/favicon-proxy.php?d=doi.org" alt="" class="result-favicon" width="16" height="16" loading="lazy">
+                            <span class="result-display-url" style="max-width:min(450px,calc(100vw - 80px))">
+                                doi.org/10.2196/50730                            </span>
+                                                    </div>
+
+                        <!-- Title -->
+                        <h2 class="result-title h6 m-0">
+                            <a href="https://doi.org/10.2196/50730" target="_blank" rel="noopener">
+                                Automatic Recommender System of Development Platforms for Smart Contract-Based Health Care Insurance Fraud Detection Solutions: Taxonomy and Performance Evaluation.                            </a>
+                        </h2>
+
+                        <!-- Excerpt -->
+                                                <div class="result-excerpt">BackgroundHealth care insurance fraud is on the rise in many ways, such as falsifying information and hiding third-party liability. This can result in significant losses for the medical health insurance industry. Consequently, fraud detection is cruc…</div>
+                        
+                        <!-- Extra meta -->
+                                                <div class="result-extra">
+                                                        <i class="fa fa-user-pen me-1"></i>Kaafarani R, Ismail L, Zahwe O.                                                    </div>
+                                            </div>
+
+                    <!-- Thumbnail (videos) -->
+                                    </div>
+            </div>
+                        <div class="result-item">
+                <div class="d-flex align-items-start">
+                    <div class="flex-grow-1">
+                        <!-- Favicon + display URL -->
+                        <div class="d-flex align-items-center gap-2 mb-1">
+                                                        <img src="/favicon-proxy.php?d=nature.com" alt="" class="result-favicon" width="16" height="16" loading="lazy">
+                            <span class="result-display-url" style="max-width:min(450px,calc(100vw - 80px))">
+                                nature.com                            </span>
+                                                    </div>
+
+                        <!-- Title -->
+                        <h2 class="result-title h6 m-0">
+                            <a href="https://doi.org/10.1038/s41598-025-93913-6" target="_blank" rel="noopener">
+                                Blockchain ensuring academic integrity with a degree verification prototype.                            </a>
+                        </h2>
+
+                        <!-- Excerpt -->
+                                                <div class="result-excerpt">Blockchain technology has transformed information management through decentralization, security and immutability. However, a gap persists in its application for the issuance and verification of professional qualifications in education. This study pre…</div>
+                        
+                        <!-- Extra meta -->
+                                                <div class="result-extra">
+                                                        <i class="fa fa-user-pen me-1"></i>Cardenas-Quispe MA, Pacheco A.                                                    </div>
+                                            </div>
+
+                    <!-- Thumbnail (videos) -->
+                                    </div>
+            </div>
+                        <div class="result-item">
+                <div class="d-flex align-items-start">
+                    <div class="flex-grow-1">
+                        <!-- Favicon + display URL -->
+                        <div class="d-flex align-items-center gap-2 mb-1">
+                                                        <img src="/favicon-proxy.php?d=doi.org" alt="" class="result-favicon" width="16" height="16" loading="lazy">
+                            <span class="result-display-url" style="max-width:min(450px,calc(100vw - 80px))">
+                                doi.org/10.1155/2022/8209854                            </span>
+                                                    </div>
+
+                        <!-- Title -->
+                        <h2 class="result-title h6 m-0">
+                            <a href="https://doi.org/10.1155/2022/8209854" target="_blank" rel="noopener">
+                                Blockchain-Based Decentralized Cloud Solutions for Data Transfer.                            </a>
+                        </h2>
+
+                        <!-- Excerpt -->
+                                                <div class="result-excerpt">Cloud computing has increased its service area and user experience above traditional platforms through virtualization and resource integration, resulting in substantial economic and societal advantages. Cloud computing is experiencing a significant s…</div>
+                        
+                        <!-- Extra meta -->
+                                                <div class="result-extra">
+                                                        <i class="fa fa-user-pen me-1"></i>Nair R, Zafrullah SN, Vinayasree P, Singh P, Zahra MMA, Sharma T, Ahmadi F.                                                    </div>
+                                            </div>
+
+                    <!-- Thumbnail (videos) -->
+                                    </div>
+            </div>
+                        <div class="result-item">
+                <div class="d-flex align-items-start">
+                    <div class="flex-grow-1">
+                        <!-- Favicon + display URL -->
+                        <div class="d-flex align-items-center gap-2 mb-1">
+                                                        <img src="/favicon-proxy.php?d=nature.com" alt="" class="result-favicon" width="16" height="16" loading="lazy">
+                            <span class="result-display-url" style="max-width:min(450px,calc(100vw - 80px))">
+                                nature.com                            </span>
+                                                    </div>
+
+                        <!-- Title -->
+                        <h2 class="result-title h6 m-0">
+                            <a href="https://doi.org/10.1038/s41598-026-50169-y" target="_blank" rel="noopener">
+                                Energy efficient cyber-physical control of renewable microgrids using edge-AI enabled IoT and secure blockchain coordination.                            </a>
+                        </h2>
+
+                        <!-- Excerpt -->
+                                                <div class="result-excerpt">As microgrid complexity increases, cyber-physical coordination must be secure and efficient. This research designs an edge-AI blockchain framework for the cyber-physical management of renewable-integrated microgrids. The edge devices call SNNs for lo…</div>
+                        
+                        <!-- Extra meta -->
+                                                <div class="result-extra">
+                                                        <i class="fa fa-user-pen me-1"></i>Liya BS, Harish Kumar E, Morshedur Hassan MM, Nisha P, Aush MG, Anand D.                                                    </div>
+                                            </div>
+
+                    <!-- Thumbnail (videos) -->
+                                    </div>
+            </div>
+                        <div class="result-item">
+                <div class="d-flex align-items-start">
+                    <div class="flex-grow-1">
+                        <!-- Favicon + display URL -->
+                        <div class="d-flex align-items-center gap-2 mb-1">
+                                                        <img src="/favicon-proxy.php?d=doi.org" alt="" class="result-favicon" width="16" height="16" loading="lazy">
+                            <span class="result-display-url" style="max-width:min(450px,calc(100vw - 80px))">
+                                doi.org/10.12688/f1000research.109148.3                            </span>
+                                                    </div>
+
+                        <!-- Title -->
+                        <h2 class="result-title h6 m-0">
+                            <a href="https://doi.org/10.12688/f1000research.109148.3" target="_blank" rel="noopener">
+                                Study of bypassing Microsoft Windows Security using the MITRE CALDERA Framework.                            </a>
+                        </h2>
+
+                        <!-- Excerpt -->
+                                                <div class="result-excerpt">Background: Microsoft Windows Security is a recently implemented safeguard for the Windows operating systems, including the latest versions of Windows10 and 11. However, there is a major shortcoming in this system to stop Advanced Persistent Threat (…</div>
+                        
+                        <!-- Extra meta -->
+                                                <div class="result-extra">
+                                                        <i class="fa fa-user-pen me-1"></i>Mohamed N.                                                    </div>
+                                            </div>
+
+                    <!-- Thumbnail (videos) -->
+                                    </div>
+            </div>
+                        <div class="result-item">
+                <div class="d-flex align-items-start">
+                    <div class="flex-grow-1">
+                        <!-- Favicon + display URL -->
+                        <div class="d-flex align-items-center gap-2 mb-1">
+                                                        <img src="/favicon-proxy.php?d=mdpi.com" alt="" class="result-favicon" width="16" height="16" loading="lazy">
+                            <span class="result-display-url" style="max-width:min(450px,calc(100vw - 80px))">
+                                mdpi.com                            </span>
+                                                    </div>
+
+                        <!-- Title -->
+                        <h2 class="result-title h6 m-0">
+                            <a href="https://doi.org/10.3390/s20164423" target="_blank" rel="noopener">
+                                The Design of Large Scale IP Address and Port Scanning Tool.                            </a>
+                        </h2>
+
+                        <!-- Excerpt -->
+                                                <div class="result-excerpt">The control network is an important supporting environment for the control system of the heavy ion accelerator in Lanzhou (HIRFL). It is of great importance to maintain the accelerator system&#039;s network security for the stable operation of the acceler…</div>
+                        
+                        <!-- Extra meta -->
+                                                <div class="result-extra">
+                                                        <i class="fa fa-user-pen me-1"></i>Yuan C, Du J, Yue M, Ma T.                                                    </div>
+                                            </div>
+
+                    <!-- Thumbnail (videos) -->
+                                    </div>
+            </div>
+                        <div class="result-item">
+                <div class="d-flex align-items-start">
+                    <div class="flex-grow-1">
+                        <!-- Favicon + display URL -->
+                        <div class="d-flex align-items-center gap-2 mb-1">
+                                                        <img src="/favicon-proxy.php?d=nature.com" alt="" class="result-favicon" width="16" height="16" loading="lazy">
+                            <span class="result-display-url" style="max-width:min(450px,calc(100vw - 80px))">
+                                nature.com                            </span>
+                                                    </div>
+
+                        <!-- Title -->
+                        <h2 class="result-title h6 m-0">
+                            <a href="https://doi.org/10.1038/s41598-026-36787-6" target="_blank" rel="noopener">
+                                A hybrid blockchain migration framework for converting traditional databases into blockchain-based EMR systems.                            </a>
+                        </h2>
+
+                        <!-- Excerpt -->
+                                                <div class="result-excerpt">Electronic Medical Records (EMRs) are crucial to modern healthcare. However, traditional relational databases fail to fulfill increased expectations for integrity, auditability, and compliance in regulated environments. This paper proposes a Hybrid B…</div>
+                        
+                        <!-- Extra meta -->
+                                                <div class="result-extra">
+                                                        <i class="fa fa-user-pen me-1"></i>Al-Busaidi A, Mani J, Yoosuf MS, P V.                                                    </div>
+                                            </div>
+
+                    <!-- Thumbnail (videos) -->
+                                    </div>
+            </div>
+            
+            <!-- ── Pagination ── -->
+            <nav class="mt-4 mb-4" aria-label="Seitennavigation"><ul class="pagination justify-content-center flex-wrap gap-1"><li class="page-item active"><a class="page-link" href="search?q=golang&amp;page=1" aria-current="page">1</a></li><li class="page-item"><a class="page-link" href="search?q=golang&amp;page=2">2</a></li><li class="page-item"><a class="page-link" href="search?q=golang&amp;page=3">3</a></li><li class="page-item"><a class="page-link" href="search?q=golang&amp;page=4">4</a></li><li class="page-item"><a class="page-link" href="search?q=golang&amp;page=5">5</a></li><li class="page-item"><a class="page-link" href="search?q=golang&amp;page=6">6</a></li><li class="page-item"><a class="page-link" href="search?q=golang&amp;page=7">7</a></li><li class="page-item"><a class="page-link" href="search?q=golang&amp;page=8">8</a></li><li class="page-item"><a class="page-link" href="search?q=golang&amp;page=2" aria-label="Nächste Seite"><i class="fa fa-chevron-right" aria-hidden="true"></i></a></li></ul></nav>
+            
+            
+            
+            
+        </div>
+
+        <!-- ── Ad Sidebar (desktop only) ── -->
+        <div class="col-lg-3 d-none d-lg-block ps-3">
+            <div class="ad-sidebar-sticky">
+                <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7819299620890128" crossorigin="anonymous"></script>
+                <ins class="adsbygoogle"
+                     style="display:block; min-width:250px; width:100%"
+                     data-ad-client="ca-pub-7819299620890128"
+                     data-ad-format="auto"
+                     data-full-width-responsive="true"></ins>
+                <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+            </div>
+        </div>
+
+    </div>
+</main>
+
+<footer class="mt-4">
+    <div class="d-flex justify-content-between flex-wrap gap-2">
+        <span>Deutschland</span>
+        <div class="d-flex gap-3">
+            <a href="/maps/">Maps</a>
+            <a href="/addpage.php">Seite hinzufügen</a>
+            <a href="https://www.codemec.com/?impressum" target="_blank" rel="noopener">Impressum</a>
+            <a href="https://www.codemec.com/privacy" target="_blank" rel="noopener">Datenschutz</a>
+        </div>
+    </div>
+</footer>
+
+<script>
+(function() {
+    var input = document.getElementById('header-search');
+    if (!input) return;
+    var form        = input.closest('form');
+    var ul          = document.createElement('ul');
+    ul.className    = 'suggest-dropdown';
+    ul.id           = 'suggest-list';
+    ul.setAttribute('role', 'listbox');
+    ul.setAttribute('aria-label', 'Suchvorschläge');
+    form.appendChild(ul);
+
+    var timer       = null;
+    var suggestions = [];
+    var activeIdx   = -1;
+
+    function escHtml(s) {
+        return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    }
+    function open()  { ul.classList.add('open');    input.classList.add('suggest-input-open'); input.setAttribute('aria-expanded', 'true'); }
+    function close() {
+        ul.classList.remove('open'); input.classList.remove('suggest-input-open'); activeIdx = -1;
+        input.setAttribute('aria-expanded', 'false'); input.removeAttribute('aria-activedescendant');
+    }
+
+    function render(items) {
+        suggestions = items;
+        activeIdx   = -1;
+        ul.innerHTML = '';
+        if (!items.length) { close(); return; }
+        items.forEach(function(text, i) {
+            var li = document.createElement('li');
+            li.id = 'suggest-opt-' + i;
+            li.setAttribute('role', 'option');
+            li.setAttribute('aria-selected', 'false');
+            li.innerHTML = '<i class="fa fa-search" style="color:#bbb;font-size:.75rem;flex-shrink:0" aria-hidden="true"></i>'
+                         + '<span>' + escHtml(text) + '</span>';
+            li.addEventListener('mousedown', function(e) {
+                e.preventDefault();
+                input.value = text;
+                close();
+                form.submit();
+            });
+            ul.appendChild(li);
+        });
+        open();
+    }
+
+    function setActive(idx) {
+        ul.querySelectorAll('li').forEach(function(li, i) {
+            li.classList.toggle('ac-active', i === idx);
+            li.setAttribute('aria-selected', i === idx ? 'true' : 'false');
+        });
+        activeIdx = idx;
+        if (idx >= 0) input.setAttribute('aria-activedescendant', 'suggest-opt-' + idx);
+        else input.removeAttribute('aria-activedescendant');
+    }
+
+    input.addEventListener('input', function() {
+        clearTimeout(timer);
+        var q = input.value.trim();
+        if (q.length < 2) { close(); return; }
+        timer = setTimeout(function() {
+            fetch('/suggest.php?q=' + encodeURIComponent(q))
+                .then(function(r) { return r.json(); })
+                .then(function(d) { render(Array.isArray(d) ? d : []); })
+                .catch(function() { close(); });
+        }, 220);
+    });
+
+    input.addEventListener('keydown', function(e) {
+        if (!ul.classList.contains('open')) return;
+        var items = ul.querySelectorAll('li');
+        if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            setActive(Math.min(activeIdx + 1, items.length - 1));
+            if (activeIdx >= 0) input.value = suggestions[activeIdx];
+        } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            setActive(Math.max(activeIdx - 1, -1));
+            if (activeIdx >= 0) input.value = suggestions[activeIdx];
+        } else if (e.key === 'Escape') {
+            close();
+        } else if (e.key === 'Enter' && activeIdx >= 0) {
+            e.preventDefault();
+            input.value = suggestions[activeIdx];
+            close();
+            form.submit();
+        }
+    });
+
+    input.addEventListener('blur',  function() { setTimeout(close, 150); });
+    input.addEventListener('focus', function() {
+        if (suggestions.length && input.value.trim().length >= 2) open();
+    });
+})();
+</script>
+</body>
+</html>

@@ -11,8 +11,8 @@
 
 <p align="center">
   <img alt="Go" src="https://img.shields.io/badge/Go-1.27-00ADD8?logo=go&amp;logoColor=white">
-  <img alt="Tests" src="https://img.shields.io/badge/tests-816%20passing-2ea043">
-  <img alt="Engines" src="https://img.shields.io/badge/engines-83%20configured-4f46e5">
+  <img alt="Tests" src="https://img.shields.io/badge/tests-1255%20passing-2ea043">
+  <img alt="Engines" src="https://img.shields.io/badge/engines-193%20configured-4f46e5">
   <img alt="Locales" src="https://img.shields.io/badge/locales-20-7c3aed">
   <img alt="Licence" src="https://img.shields.io/badge/licence-AGPL--3.0-blueviolet">
   <img alt="Crafted by Tantra AI Labs" src="https://img.shields.io/badge/crafted%20by-Tantra%20AI%20Labs-ff6b35">
@@ -42,7 +42,7 @@ $ curl -s 'http://127.0.0.1:8888/search?q=raft+consensus&format=json' | jq '.res
 | **Binary** | single static executable, templates and CSS embedded |
 | **Engines** | 83 configured · 70 enabled by default |
 | **Locales** | 20 UI translations with plural rules |
-| **Tests** | 816 passing, `go vet` clean, `gofmt` clean |
+| **Tests** | 1,255 passing, `go vet` clean, `gofmt` clean |
 | **Licence** | AGPL-3.0-or-later (see [Why not MIT](#licence)) |
 
 ---
@@ -174,7 +174,7 @@ Chrome headless at 1600 px, then trimmed. No mockups.
 
 ### Search
 
-- 83 engine adapters across 13 categories (general, it, repos, science, images,
+- 193 engine entries across 13 categories (general, it, repos, science, images,
   news, videos, music, files, social media, map, scientific publications, web).
 - Query language: category bangs, engine bangs, language, time range, **53
   external bangs** (`!!wikipedia go`) with a `/bangs` catalogue.
@@ -232,23 +232,25 @@ Chrome headless at 1600 px, then trimmed. No mockups.
 
 | Category | Enabled | Examples |
 |---|---|---|
-| general | 18 | google, bing, duckduckgo, brave, rightdao, seznam, mwmbl, wikipedia, wikisource, wikiquote, open library, standard ebooks, itchio, internet archive … |
-| it | 19 | github, gitlab, stackoverflow, stackexchange, npm, crates, maven, hex, pypi, nuget, dockerhub, packagist, rubygems, luarocks, metacpan, gopkg, huggingface, hackernews, lobsters, devto |
-| repos | 13 | github, gitlab, npm, crates, maven, hex, nuget, dockerhub … |
-| science | 12 | arxiv, crossref, pubmed, openalex, europepmc, zenodo, doaj, hal, datacite, core, semantic scholar, wikipedia |
-| images | 6 | bing images, google images, openverse, wikimedia commons, flickr, deviantart |
-| news | 5 | hackernews, bing news, wikinews, gdelt, lobsters |
-| videos | 4 | odysee, dailymotion, vimeo, media.ccc.de |
-| files | 6 | wikisource, wikimedia commons, gutenberg, standard ebooks, open library, internet archive |
-| music | 4 | itunes, genius, podcasts, radio browser |
-| social media | 3 | lemmy, tildes, discourse |
-| map | 2 | openstreetmap, photon |
+| it | 41 | github, gitlab, stackoverflow, npm, crates, maven, hex, pypi, nuget, dockerhub, packagist, rubygems, luarocks, metacpan, gopkg, aur, flathub, snapcraft, debian, alpine, arch, clojars, huggingface, hackernews, lobsters, devto, discourse ×5 … |
+| general | 38 | google, bing, duckduckgo, brave, rightdao, seznam, mwmbl, wiby, 360search, naver, yahoo japan, encyclosearch, yioop, rawweb, fynd, reloado, authentic, wikipedia, wiktionary, wikibooks, wikivoyage, wikispecies, wikimini, archwiki, nixos wiki, minecraft wiki, open library, standard ebooks, itchio … |
+| science | 24 | arxiv, crossref, pubmed, europepmc, openalex, zenodo, doaj, hal, datacite, core, ideas, figshare, osf, plos, ntrs, dryad, inspire, wikispecies, physics.stackexchange, math.stackexchange, spaceflight news … |
+| images | 21 | bing images, google images, openverse, wikimedia commons, flickr, deviantart, nasa, cleveland, wellcome, v&a, smk, hubble, science museum, wallhaven, artstation, pixiv, openclipart, stocksnap, pxhere, yandex images |
+| repos | 21 | the it adapters that serve repositories |
+| scientific publications | 16 | arxiv, crossref, doaj, hal, datacite, core, ideas, figshare, osf, plos, ntrs, dryad, inspire … |
+| videos | 15 | youtube, invidious, piped, peertube, sepiasearch, odysee, dailymotion, vimeo, media.ccc.de, bilibili, acfun, bitchute, rutube, bing videos, wikicommons videos |
+| files | 14 | wikisource, gutenberg, standard ebooks, open library, internet archive, 1337x, btdig, pirate bay, knaben, rutor, torrents.csv, dmhy … |
+| news | 12 | bing news, hackernews, wikinews, gdelt, lobsters, bbc, the conversation, techcrunch, phys.org, 9to5mac, spaceflight news, chinaso |
+| music | 10 | itunes, genius, podcasts, radio browser, musicbrainz, audius, libre.fm, internet archive audio, mixcloud, wikicommons audio |
+| social media | 6 | lemmy, lemmy.ml, lemmy.world, beehaw, tildes, discourse |
+| map | 3 | openstreetmap, photon, open-meteo geocoding |
 | answers | 2 | currency, timezone |
 
 Full table with shortcuts and weights: [docs/ENGINES.md](docs/ENGINES.md).
+What is still missing vs SearXNG: [docs/ENGINE_COVERAGE.md](docs/ENGINE_COVERAGE.md).
 Measured quality and latency per engine: [docs/ENGINES_QUALITY.md](docs/ENGINES_QUALITY.md).
 
-Thirteen engines ship disabled on purpose: their operator gates scripted
+Twenty-four engines ship disabled on purpose: their operator gates scripted
 clients (ALTCHA, Anubis, DataDome, Fastly, Akamai) or the API refuses the shared
 egress. Every entry in `settings.yml` says what it hit.
 
@@ -283,7 +285,7 @@ Full reference: [docs/API.md](docs/API.md).
 | | SearXNG | MetaSearchEngine |
 |---|---|---|
 | Language / runtime | Python 3, Flask, uwsgi | Go, one static binary |
-| Engines | 361 configured (124 enabled) | 83 configured (70 enabled) |
+| Engines | 361 configured (124 enabled) | 193 configured (169 enabled) |
 | Locales | 90+ | 20 |
 | Plugins | 12 | 10 |
 | Browser impersonation | curl_cffi | uTLS (Chrome/Firefox/Safari/Edge) |
@@ -347,18 +349,28 @@ Reporting and threat model: [SECURITY.md](SECURITY.md).
 
 ## Performance
 
-Measured on one machine, one network (see [docs/ENGINES_QUALITY.md](docs/ENGINES_QUALITY.md)):
+Measured on one machine, one network, 27 Dec 2026 (`?q=json`, page 1, all enabled
+engines of the category):
 
-| | |
-|---|---|
-| Engine p50 latency | 335 ms (mwmbl) … 1.2 s (seznam); APIs 250–900 ms |
-| A typical general query | ~1 s wall clock with 6–8 engines answering |
-| Memory | low tens of MB at idle; bounded limiter and proxy state |
-| Concurrency | one goroutine per engine, capped at 16 in flight |
+| Category | Results | Engines contributing | Wall clock |
+|---|---|---|---|
+| general | 430 | 25 | 3.0 s |
+| it | 1,674 | 36 | 3.1 s |
+| science | 182 | 16 | 3.1 s |
+| images | 118 | 7 | 3.4 s |
+| files | 146 | 10 | 2.8 s |
+| news | 107 | 8 | 4.1 s |
+| music | 103 | 8 | 3.5 s |
+| videos | 240 | 14 | 2.5 s |
 
-The circuit breaker matters here: an engine that keeps failing is skipped with
-exponential backoff, so a dead engine costs one probe per window instead of
-seconds on every query.
+Per-engine latency and per-engine relevance are in
+[ENGINES_QUALITY.md](docs/ENGINES_QUALITY.md). The fan-out runs up to 64 engines
+concurrently, so a category is answered in one wave; the default per-engine
+budget is 3 s and a whole query is capped by `outgoing.max_request_timeout`.
+
+Engines that keep failing are suspended by the circuit breaker, so a dead engine
+costs one probe per backoff window instead of seconds on every query.
+
 
 ---
 
@@ -367,7 +379,7 @@ seconds on every query.
 - **Google and Brave cloak organic links** for non-JavaScript clients. Their
   targets are rebuilt from the visible breadcrumb: domain-accurate, path usually
   accurate, and unresolvable results are dropped rather than shown as dead links.
-- **Thirteen engines are disabled by default** because their operators wall
+- **Twenty-four engines are disabled by default** because their operators wall
   scripted clients. A residential proxy plus `impersonate: chrome` brings some of
   them back (verified: startpage, brave, seznam).
 - **20 of SearXNG's 90+ locales.** No date/number localisation for scripts that

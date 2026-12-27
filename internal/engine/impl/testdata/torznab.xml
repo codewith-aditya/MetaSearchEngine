@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:torznab="http://torznab.com/schemas/2015/feed">
+  <channel>
+    <title>Torznab</title>
+    <description>Torznab search results</description>
+    <link>https://indexer.example/</link>
+    <language>en-us</language>
+    <item>
+      <title>Golang.Concurrency.In.Practice.1080p.WEB-DL</title>
+      <guid isPermaLink="true">https://tracker.example/torrent/1234</guid>
+      <link>https://tracker.example/download/1234.torrent</link>
+      <comments>https://tracker.example/torrent/1234</comments>
+      <pubDate>Mon, 06 May 2024 09:00:00 +0000</pubDate>
+      <category>2000</category>
+      <size>2147483648</size>
+      <enclosure url="https://tracker.example/download/1234.torrent" length="2147483648" type="application/x-bittorrent"/>
+      <torznab:attr name="category" value="2000"/>
+      <torznab:attr name="seeders" value="41"/>
+      <torznab:attr name="peers" value="55"/>
+      <torznab:attr name="infohash" value="c12fe1c06bba254a9dc9f519b335aa7c1367a88a"/>
+      <torznab:attr name="magneturl" value="magnet:?xt=urn:btih:c12fe1c06bba254a9dc9f519b335aa7c1367a88a&amp;dn=Golang.Concurrency.In.Practice"/>
+    </item>
+    <item>
+      <title>Go.In.Action.Second.Edition.epub</title>
+      <guid isPermaLink="true">https://tracker.example/torrent/5678</guid>
+      <link>https://tracker.example/download/5678.torrent</link>
+      <pubDate>Tue, 07 May 2024 11:30:00 +0000</pubDate>
+      <category>7000</category>
+      <size>5242880</size>
+      <enclosure url="https://tracker.example/download/5678.torrent" length="5242880" type="application/x-bittorrent"/>
+      <torznab:attr name="category" value="7000"/>
+      <torznab:attr name="seeders" value="7"/>
+      <torznab:attr name="leechers" value="2"/>
+      <torznab:attr name="files" value="3"/>
+    </item>
+    <item>
+      <title>Context.Package.Deep.Dive.720p</title>
+      <guid>magnet:?xt=urn:btih:9f8e7d6c5b4a39281706f5e4d3c2b1a09f8e7d6c&amp;dn=Context.Package.Deep.Dive</guid>
+      <pubDate>Wed, 08 May 2024 18:45:00 +0000</pubDate>
+      <size>734003200</size>
+      <torznab:attr name="seeders" value="12"/>
+      <torznab:attr name="peers" value="18"/>
+    </item>
+    <item>
+      <title>Gopher.Con.Schedule.Readme.txt</title>
+      <guid isPermaLink="false">https://indexer.example/details/9</guid>
+      <comments>https://tracker.example/torrent/9999</comments>
+      <pubDate>Thu, 09 May 2024 06:15:00 +0000</pubDate>
+      <size>1024</size>
+      <torznab:attr name="seeders" value="0"/>
+      <torznab:attr name="peers" value="0"/>
+    </item>
+  </channel>
+</rss>

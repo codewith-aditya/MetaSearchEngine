@@ -1,0 +1,290 @@
+{
+  "query": "golang context",
+  "number_of_results": 149,
+  "results": [
+    {
+      "url": "https://pkg.go.dev/context",
+      "title": "context package - context - Go Packages",
+      "content": "See https://blog.golang.org/context for example code for a server that uses Contexts. Index ¶ Variables func AfterFunc(ctx Context, f func()) (stop func() bool) func Cause(c Contex...​",
+      "engine": "duckduckgo",
+      "engines": [
+        "duckduckgo",
+        "rightdao",
+        "google"
+      ],
+      "positions": [
+        1,
+        2,
+        3,
+        4,
+        4,
+        1
+      ],
+      "score": 26.449999999999996,
+      "category": "general",
+      "pretty_url": "pkg.go.dev/context",
+      "parsed_url": [
+        "https",
+        "pkg.go.dev",
+        "/context",
+        "",
+        ""
+      ]
+    },
+    {
+      "url": "https://pkg.go.dev/golang.org/x/net/context",
+      "title": "context package - golang.org/x/net/context - Go Packages",
+      "content": "Package context has been superseded by the standard library context package.",
+      "engine": "duckduckgo",
+      "engines": [
+        "duckduckgo",
+        "seznam"
+      ],
+      "positions": [
+        13,
+        14,
+        1
+      ],
+      "score": 3.9618131868131865,
+      "category": "general",
+      "pretty_url": "pkg.go.dev/golang.org/x/net/context",
+      "parsed_url": [
+        "https",
+        "pkg.go.dev",
+        "/golang.org/x/net/context",
+        "",
+        ""
+      ]
+    },
+    {
+      "url": "https://gobyexample.com/context",
+      "title": "Context - Go by Example",
+      "content": "A Context carries deadlines, cancellation signals, and other request-scoped values across ​...go run context-in-http-servers.go & Simulate a client request to...​",
+      "engine": "duckduckgo",
+      "engines": [
+        "duckduckgo",
+        "rightdao",
+        "google"
+      ],
+      "positions": [
+        17,
+        18,
+        2,
+        10
+      ],
+      "score": 3.7790653594771237,
+      "category": "general",
+      "pretty_url": "gobyexample.com/context",
+      "parsed_url": [
+        "https",
+        "gobyexample.com",
+        "/context",
+        "",
+        ""
+      ]
+    },
+    {
+      "url": "https://go.dev/blog/context",
+      "title": "Go Concurrency Patterns: Context - The Go Programming Language",
+      "content": "A Context is safe for simultaneous use by multiple goroutines. Code can pass a single Context to any number of goroutines and cancel that ...",
+      "engine": "duckduckgo",
+      "engines": [
+        "duckduckgo",
+        "google"
+      ],
+      "positions": [
+        7,
+        8,
+        6
+      ],
+      "score": 1.4991071428571427,
+      "category": "general",
+      "pretty_url": "go.dev/blog/context",
+      "parsed_url": [
+        "https",
+        "go.dev",
+        "/blog/context",
+        "",
+        ""
+      ]
+    },
+    {
+      "url": "https://golangbot.com/context-timeout-cancellation/",
+      "title": "Golang Context - Cancellation, Timeout and Propagation | golangb…",
+      "content": "Learn how to cancel long running tasks in Go using context cancellation and timeout. This tutorial also teaches how to terminate outstanding web requests which were cancelled by the client.",
+      "engine": "mwmbl",
+      "engines": [
+        "mwmbl",
+        "seznam"
+      ],
+      "positions": [
+        2,
+        9
+      ],
+      "score": 1.2222222222222223,
+      "category": "general",
+      "pretty_url": "golangbot.com/context-timeout-cancellation",
+      "parsed_url": [
+        "https",
+        "golangbot.com",
+        "/context-timeout-cancellation/",
+        "",
+        ""
+      ]
+    },
+    {
+      "url": "https://blog.golang.org/context",
+      "title": "Go Concurrency Patterns: Context - The Go Blog",
+      "content": "In gorilla.go, we provide a Context implementation whose Value method returns the values associated with a specific HTTP request in the Gorilla package. Other packages have provide...​",
+      "engine": "rightdao",
+      "engines": [
+        "rightdao"
+      ],
+      "positions": [
+        1
+      ],
+      "score": 1.15,
+      "category": "general",
+      "pretty_url": "blog.golang.org/context",
+      "parsed_url": [
+        "https",
+        "blog.golang.org",
+        "/context",
+        "",
+        ""
+      ]
+    }
+  ],
+  "answers": [],
+  "corrections": [],
+  "infoboxes": [
+    {
+      "infobox": "wikipedia",
+      "id": "Template Attribute Language",
+      "content": "The Template Attribute Language (TAL) is a templating language used to generate dynamic HTML and XML documents. It is designed to facilitate a clear separation between presentation and application logic, thereby supporting collaboration between designers and programmers. This is achieved by expressing template logic through attributes defined in an XML namespace, which are added to otherwise valid HTML or XML elements. By using structured attributes rather than arbitrary embedded code, templates remain well-formed documents that can be viewed and edited with standard XML or HTML authoring systems...",
+      "engine": "wikipedia",
+      "urls": [
+        {
+          "title": "Template Attribute Language",
+          "url": "https://en.wikipedia.org/wiki/Template_Attribute_Language"
+        }
+      ],
+      "engines": [
+        "wikipedia"
+      ]
+    }
+  ],
+  "suggestions": [
+    "golang context example",
+    "golang context canceled",
+    "golang context background",
+    "golang context withcancel",
+    "golang context withtimeout",
+    "golang context todo vs background",
+    "golang context without cancel",
+    "golang context withvalue"
+  ],
+  "timings": [
+    {
+      "engine": "bing",
+      "total": 0.8561,
+      "load": 0.8522
+    },
+    {
+      "engine": "brave",
+      "total": 0.9235,
+      "load": 0.9235
+    },
+    {
+      "engine": "currency",
+      "total": 0,
+      "load": 0
+    },
+    {
+      "engine": "duckduckgo",
+      "total": 1.2109,
+      "load": 1.2052
+    },
+    {
+      "engine": "english.stackexchange",
+      "total": 0.4731,
+      "load": 0.4731
+    },
+    {
+      "engine": "google",
+      "total": 2.1991,
+      "load": 2.198
+    },
+    {
+      "engine": "gutenberg",
+      "total": 1.407,
+      "load": 1.405
+    },
+    {
+      "engine": "internet archive",
+      "total": 1.759,
+      "load": 1.759
+    },
+    {
+      "engine": "itchio",
+      "total": 1.6663,
+      "load": 1.6625
+    },
+    {
+      "engine": "mwmbl",
+      "total": 0.9072,
+      "load": 0.9066
+    },
+    {
+      "engine": "open library",
+      "total": 1.1646,
+      "load": 1.1646
+    },
+    {
+      "engine": "rightdao",
+      "total": 1.8539,
+      "load": 1.8533
+    },
+    {
+      "engine": "seznam",
+      "total": 1.9595,
+      "load": 1.9579
+    },
+    {
+      "engine": "standard ebooks",
+      "total": 1.5012,
+      "load": 1.5007
+    },
+    {
+      "engine": "timezone",
+      "total": 0,
+      "load": 0
+    },
+    {
+      "engine": "wikipedia",
+      "total": 1.1712,
+      "load": 1.1712
+    },
+    {
+      "engine": "wikiquote",
+      "total": 0.9855,
+      "load": 0.9855
+    },
+    {
+      "engine": "wikisource",
+      "total": 0.9793,
+      "load": 0.9793
+    },
+    {
+      "engine": "wikiversity",
+      "total": 0.9431,
+      "load": 0.9431
+    }
+  ],
+  "unresponsive_engines": [
+    [
+      "brave",
+      "too many requests"
+    ]
+  ]
+}

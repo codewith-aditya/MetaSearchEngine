@@ -12,7 +12,7 @@ upstream), **missing** (not implemented).
 
 | SearXNG module | What it does | metasucherengine path | Status | Gap |
 |---|---|---|---|---|
-| `searx/engines/*.py` | 361 engine adapters | `internal/engine/impl` | partial | 83 engines; 70 enabled (see docs/ENGINES_QUALITY.md for measured quality) |
+| `searx/engines/*.py` | 361 engine adapters | `internal/engine/impl` | partial | 193 engines; 169 enabled (168 adapters; see docs/ENGINE_COVERAGE.md) |
 | `searx/enginelib/traits.py`, `searx/data/engine_traits.json` | per-engine language/region tables | `internal/engine/traits` | **ported** | 8 engines, 41 locales, 1036 of 1424 upstream rows; google/bing/ddg/brave/wikipedia wired |
 | `searx/network/*` (curl_cffi) | browser TLS/HTTP impersonation + per-engine proxies | `internal/netx` | **ported** | uTLS presets with matching UA; proxy pool (round_robin/random/least_used, health, budget, `env:` credentials, socks5h) with per-engine overrides; HTTP/2 layer is still Go's |
 | `searx/search/processors/*` | online/offline processors | `internal/search` | partial | online only; no offline/answerer processors |

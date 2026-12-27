@@ -106,7 +106,7 @@ A query that no engine answers still returns a valid response: `200` with
 | `internal/web` | routes, middleware, templates glue, formats | ~3,900 |
 | `internal/search` | orchestration, merge, score, infobox, stats | ~1,400 |
 | `internal/engine` | contract, registry, XPath helpers, autocomplete | ~2,100 |
-| `internal/engine/impl` | 83 engine adapters + 4 shared helpers | ~13,000 |
+| `internal/engine/impl` | 168 adapters + shared helpers (193 configured entries) | ~25,000 |
 | `internal/engine/traits` | language/region tables + runtime overlay | ~1,900 |
 | `internal/plugin` | 10 answer plugins, expression parser | ~2,600 |
 | `internal/plugins` | URL post-processing | ~180 |
