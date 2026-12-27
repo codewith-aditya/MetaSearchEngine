@@ -93,6 +93,7 @@ var englishCatalogue = catalogue{
 	// Results.
 	"results.count":             "%d results",
 	"results.count_one":         "%d result",
+	"results.showing":           "showing %d of %d",
 	"results.elapsed":           "%s ms",
 	"results.unavailable":       "%d engines unavailable",
 	"results.unavailable_one":   "%d engine unavailable",
@@ -196,6 +197,7 @@ var germanCatalogue = catalogue{
 	// Results.
 	"results.count":             "%d Ergebnisse",
 	"results.count_one":         "%d Ergebnis",
+	"results.showing":           "%d von %d angezeigt",
 	"results.elapsed":           "%s ms",
 	"results.unavailable":       "%d Suchmaschinen nicht verfügbar",
 	"results.unavailable_one":   "%d Suchmaschine nicht verfügbar",
@@ -298,6 +300,7 @@ var frenchCatalogue = catalogue{
 	// Results.
 	"results.count":             "%d résultats",
 	"results.count_one":         "%d résultat",
+	"results.showing":           "%d sur %d affichés",
 	"results.elapsed":           "%s ms",
 	"results.unavailable":       "%d moteurs indisponibles",
 	"results.unavailable_one":   "%d moteur indisponible",
@@ -400,6 +403,7 @@ var spanishCatalogue = catalogue{
 	// Results.
 	"results.count":             "%d resultados",
 	"results.count_one":         "%d resultado",
+	"results.showing":           "mostrando %d de %d",
 	"results.elapsed":           "%s ms",
 	"results.unavailable":       "%d motores no disponibles",
 	"results.unavailable_one":   "%d motor no disponible",
@@ -502,6 +506,7 @@ var hindiCatalogue = catalogue{
 	// Results.
 	"results.count":             "%d परिणाम",
 	"results.count_one":         "%d परिणाम",
+	"results.showing":           "%d में से %d दिखा रहे हैं",
 	"results.elapsed":           "%s ms",
 	"results.unavailable":       "%d इंजन उपलब्ध नहीं",
 	"results.unavailable_one":   "%d इंजन उपलब्ध नहीं",
@@ -604,6 +609,7 @@ var chineseCatalogue = catalogue{
 	// Results.
 	"results.count":             "%d 条结果",
 	"results.count_one":         "%d 条结果",
+	"results.showing":           "显示 %d / 共 %d 条",
 	"results.elapsed":           "%s ms",
 	"results.unavailable":       "%d 个引擎无响应",
 	"results.unavailable_one":   "%d 个引擎无响应",
@@ -706,6 +712,7 @@ var portugueseCatalogue = catalogue{
 	// Results.
 	"results.count":             "%d resultados",
 	"results.count_one":         "%d resultado",
+	"results.showing":           "mostrando %d de %d",
 	"results.elapsed":           "%s ms",
 	"results.unavailable":       "%d motores indisponíveis",
 	"results.unavailable_one":   "%d motor indisponível",
@@ -808,6 +815,7 @@ var italianCatalogue = catalogue{
 	// Results.
 	"results.count":             "%d risultati",
 	"results.count_one":         "%d risultato",
+	"results.showing":           "mostrati %d di %d",
 	"results.elapsed":           "%s ms",
 	"results.unavailable":       "%d motori non disponibili",
 	"results.unavailable_one":   "%d motore non disponibile",
@@ -912,6 +920,7 @@ var russianCatalogue = catalogue{
 	// many forms are in pluralOverrides at the end of this file.
 	"results.count":             "%d результатов",
 	"results.count_one":         "%d результат",
+	"results.showing":           "показано %d из %d",
 	"results.elapsed":           "%s ms",
 	"results.unavailable":       "%d поисковых систем недоступно",
 	"results.unavailable_one":   "%d поисковая система недоступна",
@@ -1014,6 +1023,7 @@ var turkishCatalogue = catalogue{
 	// Results.
 	"results.count":             "%d sonuç",
 	"results.count_one":         "%d sonuç",
+	"results.showing":           "%d / %d gösteriliyor",
 	"results.elapsed":           "%s ms",
 	"results.unavailable":       "%d motor kullanılamıyor",
 	"results.unavailable_one":   "%d motor kullanılamıyor",
@@ -1116,6 +1126,7 @@ var indonesianCatalogue = catalogue{
 	// Results.
 	"results.count":             "%d hasil",
 	"results.count_one":         "%d hasil",
+	"results.showing":           "menampilkan %d dari %d",
 	"results.elapsed":           "%s ms",
 	"results.unavailable":       "%d mesin pencari tidak tersedia",
 	"results.unavailable_one":   "%d mesin pencari tidak tersedia",
@@ -1218,6 +1229,7 @@ var dutchCatalogue = catalogue{
 	// Results.
 	"results.count":             "%d resultaten",
 	"results.count_one":         "%d resultaat",
+	"results.showing":           "%d van %d getoond",
 	"results.elapsed":           "%s ms",
 	"results.unavailable":       "%d zoekmachines niet beschikbaar",
 	"results.unavailable_one":   "%d zoekmachine niet beschikbaar",

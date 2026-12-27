@@ -368,8 +368,10 @@ func (s *Searcher) Search(ctx context.Context, q *models.SearchQuery) *models.Re
 	}
 	response.Infoboxes = orderInfoboxes(mergedInfoboxes)
 
-	response.Results = mergeFront(pluginResults, s.orderResults(results, q))
-	response.NumberOfResults = len(response.Results)
+	ordered := mergeFront(pluginResults, s.orderResults(results, q))
+	response.NumberOfResults = len(ordered)
+	response.Results = capResults(ordered, s.cfg.Search.ResultsPerPage)
+	response.ResultsReturned = len(response.Results)
 	response.Suggestions = appendUnique(response.Suggestions, s.suggestions(ctx, q)...)
 
 	sort.Slice(response.Timings, func(i, j int) bool {
@@ -602,6 +604,16 @@ func classify(err error) string {
 	default:
 		return "unexpected crash"
 	}
+}
+
+// capResults bounds the payload. The engine-side totals stay in
+// NumberOfResults, so a client can report "showing N of M" instead of pretending
+// the rest does not exist.
+func capResults(results []models.Result, limit int) []models.Result {
+	if limit <= 0 || len(results) <= limit {
+		return results
+	}
+	return results[:limit]
 }
 
 // mergeFront puts plugin results in front of engine results without turning an

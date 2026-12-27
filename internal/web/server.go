@@ -239,6 +239,7 @@ func (srv *Server) handleConfig(w http.ResponseWriter, r *http.Request) {
 		"safe_search":      srv.cfg.Search.SafeSearch,
 		"default_lang":     srv.cfg.Search.DefaultLang,
 		"max_page":         srv.cfg.Search.MaxPage,
+		"results_per_page": srv.cfg.Search.ResultsPerPage,
 		"engines":          engines,
 	})
 }

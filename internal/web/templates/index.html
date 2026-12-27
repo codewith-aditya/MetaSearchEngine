@@ -42,6 +42,9 @@
     <div class="result-meta">
       {{if .Response}}
         <span>{{.Plural (len .Response.Results) "results.count_one" "results.count"}}</span>
+        {{if .CappedResults}}
+          <span class="capped">{{.T "results.showing" (len .Response.Results) .Response.NumberOfResults}}</span>
+        {{end}}
         <span>{{printf "%.0f" .ElapsedMs}} ms</span>
         {{if .Response.UnresponsiveEngines}}
           <span class="warn" title="These engines did not answer">{{.Plural (len .Response.UnresponsiveEngines) "results.unavailable_one" "results.unavailable"}}</span>

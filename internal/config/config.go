@@ -73,10 +73,13 @@ type Search struct {
 	Languages       []string `yaml:"languages"`
 	Formats         []string `yaml:"formats"`
 	MaxPage         int      `yaml:"max_page"`
-	DefaultEngine   string   `yaml:"default_engine"`
-	BanTimeOnError  float64  `yaml:"ban_time_on_fail"`
-	MaxBanTime      float64  `yaml:"max_ban_time_on_fail"`
-	EnableHTTP      bool     `yaml:"enable_http"`
+	// ResultsPerPage caps how many merged results one response carries. The
+	// engines still decide what exists; this only bounds the payload.
+	ResultsPerPage int     `yaml:"results_per_page"`
+	DefaultEngine  string  `yaml:"default_engine"`
+	BanTimeOnError float64 `yaml:"ban_time_on_fail"`
+	MaxBanTime     float64 `yaml:"max_ban_time_on_fail"`
+	EnableHTTP     bool    `yaml:"enable_http"`
 }
 
 // Server holds HTTP server settings.
@@ -266,6 +269,7 @@ func Default() *Config {
 			DefaultLang:     "auto",
 			Formats:         []string{"html", "json", "csv", "rss"},
 			MaxPage:         10,
+			ResultsPerPage:  100,
 		},
 		Server: Server{
 			Port:            8888,
@@ -380,6 +384,9 @@ func (c *Config) Validate() error {
 	}
 	if c.Search.MaxPage <= 0 {
 		c.Search.MaxPage = 10
+	}
+	if c.Search.ResultsPerPage <= 0 {
+		c.Search.ResultsPerPage = 100
 	}
 	if c.Search.AutocompleteMin <= 0 {
 		c.Search.AutocompleteMin = 3

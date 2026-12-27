@@ -123,6 +123,7 @@ type jsonSearchResult struct {
 type jsonSearchResponse struct {
 	Query           string             `json:"query"`
 	NumberOfResults int                `json:"number_of_results"`
+	ResultsReturned int                `json:"results_returned"`
 	Results         []jsonSearchResult `json:"results"`
 }
 
@@ -154,8 +155,13 @@ func TestSearchJSONFormat(t *testing.T) {
 	if len(payload.Results) == 0 {
 		t.Fatal("results array is empty, want the fake engine's hits")
 	}
-	if payload.NumberOfResults != len(payload.Results) {
+	// number_of_results reports what the engines found, results_returned what
+	// the response carries; the per-page cap can only ever trim.
+	if payload.NumberOfResults < len(payload.Results) {
 		t.Errorf("number_of_results = %d, len(results) = %d", payload.NumberOfResults, len(payload.Results))
+	}
+	if payload.ResultsReturned != len(payload.Results) {
+		t.Errorf("results_returned = %d, len(results) = %d", payload.ResultsReturned, len(payload.Results))
 	}
 	for i, res := range payload.Results {
 		if !strings.HasPrefix(res.URL, "http") {
@@ -370,10 +376,11 @@ func TestConfigEndpointListsEngines(t *testing.T) {
 	}
 
 	var payload struct {
-		InstanceName string   `json:"instance_name"`
-		Categories   []string `json:"categories"`
-		Formats      []string `json:"formats"`
-		Engines      []struct {
+		InstanceName   string   `json:"instance_name"`
+		Categories     []string `json:"categories"`
+		Formats        []string `json:"formats"`
+		ResultsPerPage int      `json:"results_per_page"`
+		Engines        []struct {
 			Name       string   `json:"name"`
 			Shortcut   string   `json:"shortcut"`
 			Categories []string `json:"categories"`
@@ -385,6 +392,9 @@ func TestConfigEndpointListsEngines(t *testing.T) {
 	}
 	if payload.InstanceName != "metasucherengine" {
 		t.Errorf("instance_name = %q, want metasucherengine", payload.InstanceName)
+	}
+	if payload.ResultsPerPage != 100 {
+		t.Errorf("results_per_page = %d, want the default 100", payload.ResultsPerPage)
 	}
 	if len(payload.Engines) != 1 {
 		t.Fatalf("engines = %+v, want the one fake engine", payload.Engines)

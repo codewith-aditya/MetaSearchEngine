@@ -24,7 +24,7 @@ var extraLocales = []string{"ja", "ko", "ar", "fa", "pl", "sv", "cs", "el"}
 
 // extraKeyCount is the size of the English catalogue and therefore of every
 // other one.
-const extraKeyCount = 78
+const extraKeyCount = 79
 
 func TestExtraLocalesRegistered(t *testing.T) {
 	locales := Locales()

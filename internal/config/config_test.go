@@ -60,6 +60,9 @@ general:
 	if cfg.Search.MaxPage != 10 {
 		t.Errorf("Search.MaxPage = %d, want 10", cfg.Search.MaxPage)
 	}
+	if cfg.Search.ResultsPerPage != 100 {
+		t.Errorf("Search.ResultsPerPage = %d, want the default 100", cfg.Search.ResultsPerPage)
+	}
 	if cfg.Search.DefaultLang != "auto" {
 		t.Errorf("DefaultLang = %q, want auto", cfg.Search.DefaultLang)
 	}
@@ -394,6 +397,7 @@ engines:
 func TestValidateNormalises(t *testing.T) {
 	cfg := Default()
 	cfg.Search.MaxPage = 0
+	cfg.Search.ResultsPerPage = 0
 	cfg.Search.Formats = nil
 	cfg.Outgoing.RequestTimeout = 3
 	cfg.Outgoing.MaxRequestTimeout = 1 // lower than the request timeout
@@ -408,6 +412,9 @@ func TestValidateNormalises(t *testing.T) {
 	}
 	if cfg.Search.MaxPage != 10 {
 		t.Errorf("MaxPage = %d, want the default 10", cfg.Search.MaxPage)
+	}
+	if cfg.Search.ResultsPerPage != 100 {
+		t.Errorf("ResultsPerPage = %d, want the default 100", cfg.Search.ResultsPerPage)
 	}
 	if got := strings.Join(cfg.Search.Formats, ","); got != "html,json" {
 		t.Errorf("Formats = %q, want the fallback html,json", got)

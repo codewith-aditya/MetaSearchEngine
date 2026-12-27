@@ -164,6 +164,7 @@ var japaneseCatalogue = catalogue{
 	// Results.
 	"results.count":             "%d 件の結果",
 	"results.count_one":         "%d 件の結果",
+	"results.showing":           "%d / %d 件を表示",
 	"results.elapsed":           "%s ms",
 	"results.unavailable":       "%d 件のエンジンが応答しません",
 	"results.unavailable_one":   "%d 件のエンジンが応答しません",
@@ -270,6 +271,7 @@ var koreanCatalogue = catalogue{
 	// Results.
 	"results.count":             "결과 %d개",
 	"results.count_one":         "결과 %d개",
+	"results.showing":           "%d / %d개 표시",
 	"results.elapsed":           "%s ms",
 	"results.unavailable":       "엔진 %d개가 응답하지 않음",
 	"results.unavailable_one":   "엔진 %d개가 응답하지 않음",
@@ -381,6 +383,7 @@ var arabicCatalogue = catalogue{
 	// Results.
 	"results.count":             "%d نتائج",
 	"results.count_one":         "%d نتيجة",
+	"results.showing":           "عرض %d من %d",
 	"results.elapsed":           "%s ms",
 	"results.unavailable":       "%d محركات بحث غير متوفرة",
 	"results.unavailable_one":   "%d محرك بحث غير متوفر",
@@ -488,6 +491,7 @@ var persianCatalogue = catalogue{
 	// Results.
 	"results.count":             "%d نتیجه",
 	"results.count_one":         "%d نتیجه",
+	"results.showing":           "نمایش %d از %d",
 	"results.elapsed":           "%s ms",
 	"results.unavailable":       "%d موتور در دسترس نیست",
 	"results.unavailable_one":   "%d موتور در دسترس نیست",
@@ -596,6 +600,7 @@ var polishCatalogue = catalogue{
 	// Results.
 	"results.count":             "%d wyników",
 	"results.count_one":         "%d wynik",
+	"results.showing":           "wyświetlono %d z %d",
 	"results.elapsed":           "%s ms",
 	"results.unavailable":       "%d wyszukiwarek niedostępnych",
 	"results.unavailable_one":   "%d wyszukiwarka niedostępna",
@@ -703,6 +708,7 @@ var swedishCatalogue = catalogue{
 	// Results.
 	"results.count":             "%d resultat",
 	"results.count_one":         "%d resultat",
+	"results.showing":           "visar %d av %d",
 	"results.elapsed":           "%s ms",
 	"results.unavailable":       "%d sökmotorer otillgängliga",
 	"results.unavailable_one":   "%d sökmotor otillgänglig",
@@ -811,6 +817,7 @@ var czechCatalogue = catalogue{
 	// Results.
 	"results.count":             "%d výsledků",
 	"results.count_one":         "%d výsledek",
+	"results.showing":           "zobrazeno %d z %d",
 	"results.elapsed":           "%s ms",
 	"results.unavailable":       "%d vyhledávačů nedostupných",
 	"results.unavailable_one":   "%d vyhledávač nedostupný",
@@ -917,6 +924,7 @@ var greekCatalogue = catalogue{
 	// Results.
 	"results.count":             "%d αποτελέσματα",
 	"results.count_one":         "%d αποτέλεσμα",
+	"results.showing":           "εμφάνιση %d από %d",
 	"results.elapsed":           "%s ms",
 	"results.unavailable":       "%d μηχανές μη διαθέσιμες",
 	"results.unavailable_one":   "%d μηχανή μη διαθέσιμη",

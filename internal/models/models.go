@@ -203,8 +203,11 @@ type Timing struct {
 
 // Response is the aggregated answer for one query.
 type Response struct {
-	Query           string    `json:"query"`
-	NumberOfResults int       `json:"number_of_results"`
+	Query           string `json:"query"`
+	NumberOfResults int    `json:"number_of_results"`
+	// ResultsReturned is len(Results) after the per-page cap, so a client can
+	// say "showing 100 of 334" instead of pretending the rest does not exist.
+	ResultsReturned int       `json:"results_returned,omitempty"`
 	Results         []Result  `json:"results"`
 	Answers         []Answer  `json:"answers"`
 	Corrections     []string  `json:"corrections"`

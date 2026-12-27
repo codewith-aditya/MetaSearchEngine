@@ -363,6 +363,11 @@ engines of the category):
 | music | 103 | 8 | 3.5 s |
 | videos | 240 | 14 | 2.5 s |
 
+"Results" is what the engines returned before the per-page cap
+(`search.results_per_page`, 100 by default): the JSON carries the top 100 merged
+hits plus `number_of_results`, and the HTML page says "showing 100 of 430" so the
+depth stays visible without shipping a 1,674-entry payload.
+
 Per-engine latency and per-engine relevance are in
 [ENGINES_QUALITY.md](docs/ENGINES_QUALITY.md). The fan-out runs up to 64 engines
 concurrently, so a category is answered in one wave; the default per-engine

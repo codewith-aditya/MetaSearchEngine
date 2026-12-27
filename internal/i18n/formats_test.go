@@ -17,15 +17,15 @@ import (
 // silently mangled page.
 
 // TestCatalogueSize records the catalogue shape the formatting tables are built
-// for: one key set of 78 messages in every locale, plus the Russian-only extra
+// for: one key set of 79 messages in every locale, plus the Russian-only extra
 // plural forms.
 func TestCatalogueSize(t *testing.T) {
-	if got := len(Keys()); got != 78 {
-		t.Fatalf("english catalogue has %d keys, want 78", got)
+	if got := len(Keys()); got != 79 {
+		t.Fatalf("english catalogue has %d keys, want 79", got)
 	}
 	for _, locale := range Locales() {
-		if got := len(catalogues[locale]); got != 78 {
-			t.Errorf("%s: %d keys, want 78", locale, got)
+		if got := len(catalogues[locale]); got != 79 {
+			t.Errorf("%s: %d keys, want 79", locale, got)
 		}
 	}
 	if got := len(pluralOverrides["ru"]); got != 4 {

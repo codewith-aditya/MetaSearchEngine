@@ -23,6 +23,9 @@ search:
   autocomplete: "duckduckgo"
   autocomplete_min: 3
   max_page: 10
+  # How many merged results one response carries (HTML and JSON alike). The
+  # engines decide what exists; this only bounds the payload.
+  results_per_page: 100
   formats:
     - html
     - json

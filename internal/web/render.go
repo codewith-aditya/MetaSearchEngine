@@ -64,6 +64,9 @@ type pageData struct {
 	Response   *models.Response
 	Results    []models.Result
 	HasResults bool
+	// CappedResults is true when the per-page cap hid results the engines did
+	// return, so the template can say "showing 100 of 334".
+	CappedResults bool
 
 	Category          string
 	Tabs              []tab
@@ -256,6 +259,7 @@ func (srv *Server) buildData(r *http.Request, resp *models.Response, errMsg stri
 	if resp != nil {
 		data.Results = resp.Results
 		data.HasResults = len(resp.Results) > 0
+		data.CappedResults = resp.NumberOfResults > len(resp.Results)
 	}
 
 	if v := r.URL.Query().Get("pageno"); v != "" {

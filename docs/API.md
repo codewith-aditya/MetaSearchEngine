@@ -133,6 +133,7 @@ edited to match the trim):
 {
   "query": "golang scheduler",
   "number_of_results": 2,
+  "results_returned": 2,
   "results": [
     {
       "url": "https://en.wikipedia.org/wiki/Go_(programming_language)",
@@ -201,7 +202,8 @@ Top level:
 | Key | Type | Notes |
 |---|---|---|
 | `query` | string | The search text after the tokens were stripped. |
-| `number_of_results` | int | Number of entries in `results` for this page. |
+| `number_of_results` | int | How many results the engines produced for this page **before** the per-page cap. |
+| `results_returned` | int | Number of entries actually in `results` (`= len(results)`). Lower than `number_of_results` when `search.results_per_page` trimmed the tail. |
 | `results` | array | See below. |
 | `answers` | array | `{answer, url?, engine?}` — direct answers. |
 | `corrections` | array | Strings; spelling corrections. |
@@ -462,6 +464,7 @@ served with the instance defaults.
   ],
   "instance_name": "metasucherengine",
   "max_page": 10,
+  "results_per_page": 100,
   "safe_search": 0,
   "version": "0.1.0"
 }
@@ -532,6 +535,9 @@ curl -s 'http://127.0.0.1:8888/healthz'
 
 ## Limits
 
+* One response carries at most `search.results_per_page` results (100 by
+  default). `number_of_results` still reports the full merged count, so a client
+  can render "showing 100 of 334" instead of silently losing the rest.
 * Result pages stop at `search.max_page`; deeper pages are rejected with 400, not
   clamped silently.
 * Per-engine timeouts (`outgoing.request_timeout`) and a whole-query budget
