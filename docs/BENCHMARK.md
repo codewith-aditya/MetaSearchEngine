@@ -56,23 +56,47 @@ uTLS Chrome fingerprint with every request (`outgoing.impersonate: chrome`), so
 the same engines that answer a browser answer it. That is a capability
 difference, and it is the reason the row above exists.
 
+### The same instance, ten minutes later
+
+Re-running the general query after the first benchmark returned **1.70 s and 24
+results from two engines** (`duckduckgo` and `google cse`) where the table above
+shows 0.35 s and 20 results from one. Nothing in SearXNG changed: DuckDuckGo's
+CAPTCHA expired. A metasearch benchmark measures the engines' mood as much as the
+software, which is why every number here has a date and a re-run behind it.
+
 ## 2. Same engines — the software compared like-for-like
 
-To isolate software overhead, both instances were restricted to the five engines
-that answered **both**: `wikipedia`, `hackernews`, `stackoverflow`, `github`,
-`arxiv`. 3 queries × 3 rounds = 9 requests per instance.
+To isolate software overhead, both instances were restricted to engines that
+**both actually ran**. Four survived that test: `arxiv`, `github`, `hackernews`,
+`stackoverflow`. 3 queries × 3 rounds = 9 requests per instance.
 
-| Metric | MetaSearchEngine | SearXNG |
+| Engine | MetaSearchEngine | SearXNG |
 |---|---|---|
-| Median latency | **0.57 s** | 0.70 s |
-| p95 latency | **0.66 s** | 1.06 s |
-| Mean results per query | 59 | **80** |
-| Mean engines answering | 5.0 | 4.0 |
+| `arxiv` | 0.18 s · 10 results | **0.05 s** · 10 results |
+| `github` | 0.77 s · 10 results | **0.09 s** · 30 results |
+| `hackernews` | 0.79 s · 20 results | 0.69 s · 30 results |
+| `stackoverflow` | 0.50 s · 10 results | 0.47 s · 10 results |
+| **four engines together** | **0.54 s median**, 0.73 s p95, 49 results | 0.63 s median, 1.12 s p95, 77 results |
 
-On identical work this instance is **19 % faster at the median** and **38 %
-faster at p95**, with one more engine answering. SearXNG returned more results
-per query here because it pages each engine deeper (20 hits per engine against
-10–20 here), which is a configuration choice, not a speed difference.
+On identical work this instance is **14 % faster at the median** and **35 %
+faster at p95**, and returns fewer results per engine.
+
+**SearXNG is 4–8× faster on `arxiv` and `github`, and that is not Python.** Its
+adapters call the JSON APIs (`export.arxiv.org/api/query`, `api.github.com`);
+this project's adapters fetch and parse the HTML search pages. Same result shape,
+one request either way, but the API endpoint answers in 50–90 ms and the rendered
+page takes 180–770 ms. That is a real gap, and it is a porting task, not a
+language one: the two adapters are listed in the roadmap.
+
+### A reproducibility trap in SearXNG
+
+`?engines=wikipedia` against SearXNG returned **google cse** results — and the
+`!wikipedia` bang did the same. SearXNG silently answers with a different engine
+when the pinned one cannot run in that instance, and its JSON gives no hint beyond
+the `engines` field per result. An earlier version of this document compared
+"wikipedia" on both sides on the strength of the request, not the response, and
+was wrong; the table above was rebuilt by checking which engine produced every
+result before trusting a number.
 
 ## 3. Footprint
 
@@ -96,6 +120,10 @@ so no earlier instance can answer.
   against 1.0 is why the shipped-config comparison looks slow: it is doing
   nineteen times the work, which is also why it returns 100 merged results
   against 20.
+- **On identical engines the difference is 14 % at the median, not 4×.** The
+  remaining 86 % of a request is the engines' own response time. Where SearXNG
+  looked dramatically faster on a single engine (`github` 0.09 s against 0.77 s),
+  the cause was an API endpoint against an HTML page, not Python.
 - **One machine, one network, one day.** Engine behaviour changes hourly and a
   residential IP is treated differently from a datacenter IP. Re-run
   `scripts/bench.py` on your own network before quoting any of this.
