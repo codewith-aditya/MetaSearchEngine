@@ -65,11 +65,15 @@ $ curl -s 'http://127.0.0.1:8888/search?q=raft+consensus&format=json' | jq '.res
 Go 1.27 or newer, and nothing else: no CGO, no database, no Redis, no Node.
 
 ```bash
-git clone https://github.com/codewith-aditya/MetaSearchEngine.git metasucherengine
-cd metasucherengine
+git clone https://github.com/codewith-aditya/MetaSearchEngine.git
+cd MetaSearchEngine
 go build -o metasucherengine ./cmd/metasucherengine   # or: make build
 ./metasucherengine -c settings.yml                    # binds 127.0.0.1:8888
 ```
+
+The directory is the repository (`MetaSearchEngine`); the binary is the Go module
+(`metasucherengine`), which is the name the Makefile, the Dockerfile and
+`.gitignore` all use. Nothing depends on where the checkout lives.
 
 Open it — the URL is the same everywhere, this is only the shortcut:
 
