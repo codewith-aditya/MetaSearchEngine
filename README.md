@@ -457,12 +457,24 @@ costs one probe per backoff window instead of seconds on every query.
 
 ## Roadmap
 
-1. Release `v0.1.0`: tag, changelog, signed binaries, `ghcr.io` image.
-2. Engine catalogue: 83 → 120+ (key-free sources first).
-3. Test coverage for the three biggest engines (bing, duckduckgo, wikipedia have
-   no adapter test yet — a known gap, not a hidden one).
-4. Locales: 20 → 30+.
-5. Investigate why brave/openverse answer `curl` but not the Go client
+1. Release `v0.1.0`: tag, changelog, signed binaries, `ghcr.io` image. The
+   pipeline is written (`.github/workflows/release.yml`); the tag is not pushed.
+2. **Port the API-backed adapters.** `arxiv` and `github` scrape rendered pages
+   where SearXNG calls `export.arxiv.org` and `api.github.com`: 0.18 s against
+   0.05 s, 0.77 s against 0.09 s, 10 results against 30. The other candidates are
+   listed in [docs/BENCHMARK.md](docs/BENCHMARK.md).
+3. **Cut the latency tail.** Four engines (`360 search`, `reloado`, `wikimini`,
+   `yioop`) burn their full 3 s timeout on every query, which is most of the p95.
+   Shorter timeouts, earlier breaker, or a soft deadline that answers with what
+   arrived.
+4. **Adapter tests for the three biggest engines.** `bing`, `duckduckgo` and
+   `wikipedia` have no adapter test yet — only their sub-engines (images, news,
+   videos) do. A known gap, not a hidden one.
+5. **Native review of the 60 machine-drafted catalogues.** The key set, the fmt
+   verbs and the plural tables are tested; the wording is not reviewed by anyone
+   who speaks the language.
+6. Engine catalogue: 171 adapters → 200+, key-free sources first.
+7. Investigate why brave/openverse answer `curl` but not the Go client
    (header-level, not network-level).
 
 ---
