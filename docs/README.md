@@ -17,6 +17,7 @@ its own; nothing is a placeholder.
 | [`DEPLOYMENT.md`](DEPLOYMENT.md) | run it on a server: systemd, Docker, nginx, monitoring |
 | [`ENGINES.md`](ENGINES.md) | look up an engine: key, shortcut, categories, weight, state |
 | [`LANGUAGES.md`](LANGUAGES.md) | the three language layers: 61 UI locales, 110 search codes, and how the choice reaches each engine |
+| [`BENCHMARK.md`](BENCHMARK.md) | head-to-head against SearXNG on one machine: fan-out, same-engine latency, footprint |
 | [`RANKING.md`](RANKING.md) | how a page reaches the top: merge score, authority tiers, damped agreement, relevance pass, diversity |
 | [`ENGINES_QUALITY.md`](ENGINES_QUALITY.md) | see measured latency/relevance per engine and why weights are what they are |
 

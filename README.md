@@ -123,6 +123,7 @@ More: **[SETUP.md](SETUP.md)** (two-minute local setup) ·
 7. **Serve** the same answer as HTML (with filters), JSON, CSV or RSS.
 
 Full design, contracts and diagrams: **[ARCHITECTURE.md](ARCHITECTURE.md)**.
+Measured against SearXNG on one machine: **[docs/BENCHMARK.md](docs/BENCHMARK.md)**.
 
 ---
 
