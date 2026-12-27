@@ -301,7 +301,7 @@ Full reference: [docs/API.md](docs/API.md).
 |---|---|---|
 | Language / runtime | Python 3, Flask, uwsgi | Go, one static binary |
 | Engines | 361 configured (124 enabled) | 193 configured (169 enabled) |
-| Locales | 90+ | 20 |
+| Locales | 60 UI locales, 116 search codes | 20 UI locales, 37 search codes |
 | Plugins | 12 | 10 |
 | Browser impersonation | curl_cffi | uTLS (Chrome/Firefox/Safari/Edge) |
 | Proxies | per engine + Tor | pool with health, per engine + Tor |
@@ -402,8 +402,9 @@ costs one probe per backoff window instead of seconds on every query.
 - **Twenty-four engines are disabled by default** because their operators wall
   scripted clients. A residential proxy plus `impersonate: chrome` brings some of
   them back (verified: startpage, brave, seznam).
-- **20 of SearXNG's 90+ locales.** No date/number localisation for scripts that
-  need it beyond the implemented tables.
+- **20 of SearXNG's 60 UI locales** (and 37 of its 116 search locale codes).
+  Plural rules, number and date formats are implemented per locale, but there is
+  no right-to-left layout, so Arabic and Persian text renders left-to-right.
 - **No infinite scroll** (upstream's plugin is browser-side), no per-client CSS
   token path, no Redis-backed multi-worker state.
 - **Not a 1:1 port.** [PORTING.md](PORTING.md) lists status per upstream module.
