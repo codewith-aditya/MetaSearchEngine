@@ -224,8 +224,15 @@ func TestSearchMergesResultsFromTwoEngines(t *testing.T) {
 	if got := sortedInts(shared.Positions); len(got) != 2 || got[0] != 1 || got[1] != 2 {
 		t.Errorf("shared Positions = %v, want [1 2]", shared.Positions)
 	}
-	if !almostEqual(shared.Score, 3.0) {
-		t.Errorf("shared Score = %v, want 3.0", shared.Score)
+	// The published score is the merge score scaled by the relevance pass, so the
+	// merge formula is asserted on its own inputs: two engines, positions 2 and 1,
+	// weight 1 each -> 2/2 + 2/1 = 3.
+	weights := map[string]float64{"fake one": 1, "fake two": 1}
+	if got := score(&shared, weights); !almostEqual(got, 3.0) {
+		t.Errorf("merge score = %v, want 3.0", got)
+	}
+	if shared.Score <= 0 {
+		t.Errorf("published Score = %v, want the merge score scaled by relevance", shared.Score)
 	}
 	if shared.Title != "Shared page with the longer title" {
 		t.Errorf("shared Title = %q, want the longer title", shared.Title)

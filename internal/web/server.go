@@ -228,19 +228,20 @@ func (srv *Server) handleConfig(w http.ResponseWriter, r *http.Request) {
 	}
 
 	srv.writeJSON(w, map[string]any{
-		"limiter":          srv.limiter.Enabled(),
-		"plugins":          srv.searcher.Plugins().Names(),
-		"autocomplete":     srv.suggest.Backends(),
-		"autocomplete_min": srv.suggest.MinLength(),
-		"version":          version.Version,
-		"instance_name":    srv.cfg.General.InstanceName,
-		"categories":       srv.cfg.Categories(),
-		"formats":          srv.cfg.Search.Formats,
-		"safe_search":      srv.cfg.Search.SafeSearch,
-		"default_lang":     srv.cfg.Search.DefaultLang,
-		"max_page":         srv.cfg.Search.MaxPage,
-		"results_per_page": srv.cfg.Search.ResultsPerPage,
-		"engines":          engines,
+		"limiter":            srv.limiter.Enabled(),
+		"plugins":            srv.searcher.Plugins().Names(),
+		"autocomplete":       srv.suggest.Backends(),
+		"autocomplete_min":   srv.suggest.MinLength(),
+		"version":            version.Version,
+		"instance_name":      srv.cfg.General.InstanceName,
+		"categories":         srv.cfg.Categories(),
+		"formats":            srv.cfg.Search.Formats,
+		"safe_search":        srv.cfg.Search.SafeSearch,
+		"default_lang":       srv.cfg.Search.DefaultLang,
+		"max_page":           srv.cfg.Search.MaxPage,
+		"results_per_page":   srv.cfg.Search.ResultsPerPage,
+		"results_per_domain": srv.cfg.Search.ResultsPerDomain,
+		"engines":            engines,
 	})
 }
 

@@ -1,6 +1,7 @@
 package search
 
 import (
+	"math"
 	"reflect"
 	"testing"
 
@@ -52,7 +53,7 @@ func collect(engines []engineHits, weights ...engineWeight) []models.Result {
 	if len(weights) == 0 {
 		weights = []engineWeight{{"alpha", 1}, {"beta", 1}, {"gamma", 1}}
 	}
-	return c.close(mergeConfig(weights...))
+	return c.close(mergeConfig(weights...), nil)
 }
 
 func scoreOf(t *testing.T, results []models.Result, url string) float64 {
@@ -85,7 +86,7 @@ func TestMergeDuplicateURL(t *testing.T) {
 		{URL: "https://example.com/page", Title: "A much longer title", Content: "a considerably longer snippet"},
 	}, "beta", 1, models.CategoryGeneral)
 
-	got := c.close(cfg)
+	got := c.close(cfg, nil)
 	if len(got) != 1 {
 		t.Fatalf("expected the two hits to merge into 1 result, got %d: %+v", len(got), got)
 	}
@@ -160,7 +161,8 @@ func TestMergeScoreFormula(t *testing.T) {
 		},
 		{
 			// Three engines that rank the page 1, 2 and 5 beat a single
-			// engine ranking it 1: 3/1 + 3/2 + 3/5 = 5.1.
+			// engine ranking it 1, but agreement is damped:
+			// weight = 1 + log2(3) = 2.585, score = 2.585 * (1 + 1/2 + 1/5).
 			name: "three engines, positions 1, 2 and 5, merged",
 			engines: []engineHits{
 				{"alpha", []string{"https://shared.test/page"}},
@@ -168,7 +170,7 @@ func TestMergeScoreFormula(t *testing.T) {
 				{"gamma", []string{"https://g.test/1", "https://g.test/2", "https://g.test/3", "https://g.test/4", "https://shared.test/page"}},
 			},
 			target: "https://shared.test/page",
-			want:   5.1,
+			want:   (1 + math.Log2(3)) * 1.7,
 		},
 	}
 
@@ -289,7 +291,7 @@ func TestMergeSameEngineTwiceKeepsOneEngineEntry(t *testing.T) {
 	c.addAll([]models.Result{{URL: "https://example.com/page"}}, "alpha", 1, models.CategoryGeneral)
 	c.addAll([]models.Result{{URL: "https://example.com/page"}}, "alpha", 1, models.CategoryGeneral)
 
-	got := c.close(mergeConfig(engineWeight{"alpha", 1}))
+	got := c.close(mergeConfig(engineWeight{"alpha", 1}), nil)
 	if len(got) != 1 {
 		t.Fatalf("expected 1 result, got %d", len(got))
 	}
@@ -308,7 +310,7 @@ func TestMergeSkipsResultsWithoutURL(t *testing.T) {
 		{URL: "https://example.com/page", Title: "with url"},
 	}, "alpha", 1, models.CategoryGeneral)
 
-	got := c.close(mergeConfig(engineWeight{"alpha", 1}))
+	got := c.close(mergeConfig(engineWeight{"alpha", 1}), nil)
 	if len(got) != 1 {
 		t.Fatalf("expected 1 result, got %d: %+v", len(got), got)
 	}

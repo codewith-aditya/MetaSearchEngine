@@ -75,11 +75,14 @@ type Search struct {
 	MaxPage         int      `yaml:"max_page"`
 	// ResultsPerPage caps how many merged results one response carries. The
 	// engines still decide what exists; this only bounds the payload.
-	ResultsPerPage int     `yaml:"results_per_page"`
-	DefaultEngine  string  `yaml:"default_engine"`
-	BanTimeOnError float64 `yaml:"ban_time_on_fail"`
-	MaxBanTime     float64 `yaml:"max_ban_time_on_fail"`
-	EnableHTTP     bool    `yaml:"enable_http"`
+	ResultsPerPage int `yaml:"results_per_page"`
+	// ResultsPerDomain caps how often one host may appear in the first
+	// results_per_page positions. 0 disables the cap.
+	ResultsPerDomain int     `yaml:"results_per_domain"`
+	DefaultEngine    string  `yaml:"default_engine"`
+	BanTimeOnError   float64 `yaml:"ban_time_on_fail"`
+	MaxBanTime       float64 `yaml:"max_ban_time_on_fail"`
+	EnableHTTP       bool    `yaml:"enable_http"`
 }
 
 // Server holds HTTP server settings.
@@ -264,12 +267,13 @@ func Default() *Config {
 		General: General{InstanceName: "metasucherengine", EnableMetrics: true},
 		Brand:   Brand{NewStyle: true},
 		Search: Search{
-			SafeSearch:      0,
-			AutocompleteMin: 3,
-			DefaultLang:     "auto",
-			Formats:         []string{"html", "json", "csv", "rss"},
-			MaxPage:         10,
-			ResultsPerPage:  100,
+			SafeSearch:       0,
+			AutocompleteMin:  3,
+			DefaultLang:      "auto",
+			Formats:          []string{"html", "json", "csv", "rss"},
+			MaxPage:          10,
+			ResultsPerPage:   100,
+			ResultsPerDomain: 2,
 		},
 		Server: Server{
 			Port:            8888,
@@ -387,6 +391,9 @@ func (c *Config) Validate() error {
 	}
 	if c.Search.ResultsPerPage <= 0 {
 		c.Search.ResultsPerPage = 100
+	}
+	if c.Search.ResultsPerDomain < 0 {
+		c.Search.ResultsPerDomain = 2
 	}
 	if c.Search.AutocompleteMin <= 0 {
 		c.Search.AutocompleteMin = 3

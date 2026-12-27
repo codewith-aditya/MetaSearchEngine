@@ -16,6 +16,7 @@ its own; nothing is a placeholder.
 | [`CONFIGURATION.md`](CONFIGURATION.md) | set a key: defaults, meanings, recipes |
 | [`DEPLOYMENT.md`](DEPLOYMENT.md) | run it on a server: systemd, Docker, nginx, monitoring |
 | [`ENGINES.md`](ENGINES.md) | look up an engine: key, shortcut, categories, weight, state |
+| [`RANKING.md`](RANKING.md) | how a page reaches the top: merge score, authority tiers, damped agreement, relevance pass, diversity |
 | [`ENGINES_QUALITY.md`](ENGINES_QUALITY.md) | see measured latency/relevance per engine and why weights are what they are |
 
 ## Conventions used in these documents

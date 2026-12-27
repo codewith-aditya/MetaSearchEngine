@@ -376,11 +376,12 @@ func TestConfigEndpointListsEngines(t *testing.T) {
 	}
 
 	var payload struct {
-		InstanceName   string   `json:"instance_name"`
-		Categories     []string `json:"categories"`
-		Formats        []string `json:"formats"`
-		ResultsPerPage int      `json:"results_per_page"`
-		Engines        []struct {
+		InstanceName     string   `json:"instance_name"`
+		Categories       []string `json:"categories"`
+		Formats          []string `json:"formats"`
+		ResultsPerPage   int      `json:"results_per_page"`
+		ResultsPerDomain int      `json:"results_per_domain"`
+		Engines          []struct {
 			Name       string   `json:"name"`
 			Shortcut   string   `json:"shortcut"`
 			Categories []string `json:"categories"`
@@ -395,6 +396,9 @@ func TestConfigEndpointListsEngines(t *testing.T) {
 	}
 	if payload.ResultsPerPage != 100 {
 		t.Errorf("results_per_page = %d, want the default 100", payload.ResultsPerPage)
+	}
+	if payload.ResultsPerDomain != 2 {
+		t.Errorf("results_per_domain = %d, want the default 2", payload.ResultsPerDomain)
 	}
 	if len(payload.Engines) != 1 {
 		t.Fatalf("engines = %+v, want the one fake engine", payload.Engines)

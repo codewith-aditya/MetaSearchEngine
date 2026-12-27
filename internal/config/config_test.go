@@ -63,6 +63,9 @@ general:
 	if cfg.Search.ResultsPerPage != 100 {
 		t.Errorf("Search.ResultsPerPage = %d, want the default 100", cfg.Search.ResultsPerPage)
 	}
+	if cfg.Search.ResultsPerDomain != 2 {
+		t.Errorf("Search.ResultsPerDomain = %d, want the default 2", cfg.Search.ResultsPerDomain)
+	}
 	if cfg.Search.DefaultLang != "auto" {
 		t.Errorf("DefaultLang = %q, want auto", cfg.Search.DefaultLang)
 	}
@@ -415,6 +418,9 @@ func TestValidateNormalises(t *testing.T) {
 	}
 	if cfg.Search.ResultsPerPage != 100 {
 		t.Errorf("ResultsPerPage = %d, want the default 100", cfg.Search.ResultsPerPage)
+	}
+	if cfg.Search.ResultsPerDomain != 2 {
+		t.Errorf("ResultsPerDomain = %d, want the default 2", cfg.Search.ResultsPerDomain)
 	}
 	if got := strings.Join(cfg.Search.Formats, ","); got != "html,json" {
 		t.Errorf("Formats = %q, want the fallback html,json", got)

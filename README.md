@@ -91,7 +91,8 @@ curl -s 'http://127.0.0.1:8888/search?q=2%2B2&format=json' | jq '.answers'
 More: **[SETUP.md](SETUP.md)** (two-minute local setup) ·
 [docs/CONFIGURATION.md](docs/CONFIGURATION.md) ·
 [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) ·
-[docs/API.md](docs/API.md) · [docs/](docs/README.md) (index)
+[docs/API.md](docs/API.md) ·
+[docs/RANKING.md](docs/RANKING.md) · [docs/](docs/README.md) (index)
 
 ---
 
@@ -195,6 +196,20 @@ Chrome headless at 1600 px, then trimmed. No mockups.
 | `hostnames` | rewrite result hosts (e.g. YouTube → youtube-nocookie) |
 | `tor_check` | notice when the request arrives via a Tor exit node |
 | `ahmia_filter` | drops blocklisted onion services (only with `using_tor_proxy`) |
+
+### Ranking
+
+- **Merge score**: SearXNG's `calculate_score` with engine authority tiers and
+  damped agreement, so three small indexes cannot outvote one Google first place.
+- **Relevance pass**: query coverage (with plural/inflection folding), host intent
+  (a dictionary page is not an answer to "best laptop 2025"), and freshness for
+  queries that name a year. Pure Go, no model, no network call.
+- **Diversity**: at most `results_per_domain` (2) results from one host inside the
+  first `results_per_page` positions; the rest are demoted, never dropped.
+- **Capping**: one response carries at most `results_per_page` (100) results,
+  while `number_of_results` keeps reporting the full depth.
+
+Full description and worked examples: **[docs/RANKING.md](docs/RANKING.md)**.
 
 ### Operations
 

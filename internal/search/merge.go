@@ -3,6 +3,7 @@ package search
 import (
 	"sort"
 	"strings"
+	"time"
 
 	"metasucherengine/internal/config"
 	"metasucherengine/internal/models"
@@ -10,14 +11,15 @@ import (
 
 // container merges duplicate results and computes the ranking score.
 //
-// The scoring reproduces SearXNG's calculate_score():
+// The scoring starts from SearXNG's calculate_score():
 //
-//	weight = product(engine.weight for every engine that returned the result)
-//	weight *= len(positions)
+//	weight = product(engine.weight * engine authority for every engine)
+//	weight *= 1 + log2(len(positions))
 //	score   = sum(weight / position for every position)
 //
-// so a result that several engines agree on outranks a single-engine hit, and
-// a result ranked first by its engine outranks one ranked tenth.
+// so a result that several engines agree on outranks a single-engine hit, and a
+// result ranked first by its engine outranks one ranked tenth. The merge score is
+// then multiplied by the relevance pass in relevance.go, which knows the query.
 type container struct {
 	index map[string]*models.Result
 	keys  []string
@@ -89,14 +91,16 @@ func merge(dst *models.Result, src models.Result, position int) {
 	}
 }
 
-// close computes scores and returns the results, highest score first.
-func (c *container) close(cfg *config.Config) []models.Result {
+// close computes scores and returns the results, highest score first. The query
+// is needed by the relevance pass; a nil query scores on merge signals only.
+func (c *container) close(cfg *config.Config, q *models.SearchQuery) []models.Result {
 	weights := engineWeights(cfg)
+	now := time.Now()
 
 	out := make([]models.Result, 0, len(c.keys))
 	for _, key := range c.keys {
 		res := c.index[key]
-		res.Score = score(res, weights)
+		res.Score = score(res, weights) * relevanceMultiplier(q, res, now)
 		out = append(out, *res)
 	}
 	sort.SliceStable(out, func(i, j int) bool {
@@ -108,15 +112,18 @@ func (c *container) close(cfg *config.Config) []models.Result {
 	return out
 }
 
-// score implements SearXNG's calculate_score.
+// score implements SearXNG's calculate_score with the authority tiers and the
+// damped agreement factor from relevance.go.
 func score(res *models.Result, weights map[string]float64) float64 {
 	weight := 1.0
 	for _, name := range res.Engines {
-		if w, ok := weights[name]; ok {
-			weight *= w
+		w := 1.0
+		if configured, ok := weights[name]; ok {
+			w = configured
 		}
+		weight *= w * authority(name)
 	}
-	weight *= float64(len(res.Positions))
+	weight *= agreementFactor(len(res.Positions))
 
 	total := 0.0
 	for _, position := range res.Positions {

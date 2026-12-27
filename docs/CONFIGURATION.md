@@ -59,6 +59,7 @@ engines:
 | `default_lang` | `"auto"` | fallback language when the request has none |
 | `max_page` | `10` | highest accepted `pageno` |
 | `results_per_page` | `100` | how many merged results one response carries (HTML and JSON). Engines still fan out fully; the cap only bounds the payload |
+| `results_per_domain` | `2` | how often one host may appear inside those first `results_per_page` positions; `0` disables the cap. Ranking is described in [RANKING.md](RANKING.md) |
 | `formats` | `html, json, csv, rss` | allowed `format=` values |
 | `languages` | — | restrict the language picker |
 | `ban_time_on_fail` | `5` | seconds an engine is suspended after repeated failures |

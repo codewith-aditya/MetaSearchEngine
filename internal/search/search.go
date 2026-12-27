@@ -351,7 +351,7 @@ func (s *Searcher) Search(ctx context.Context, q *models.SearchQuery) *models.Re
 		}
 	}
 
-	results := container.close(s.cfg)
+	results := container.close(s.cfg, q)
 	s.plugins.Apply(results)
 	// Optional abuse filter (onion blocklist); only meaningful over Tor.
 	if s.cfg.Plugins["ahmia_filter"] {
@@ -369,6 +369,9 @@ func (s *Searcher) Search(ctx context.Context, q *models.SearchQuery) *models.Re
 	response.Infoboxes = orderInfoboxes(mergedInfoboxes)
 
 	ordered := mergeFront(pluginResults, s.orderResults(results, q))
+	// Keep the top of the page from being one domain; capResults then bounds the
+	// payload without reordering what is left.
+	ordered = diversify(ordered, s.cfg.Search.ResultsPerPage, s.cfg.Search.ResultsPerDomain)
 	response.NumberOfResults = len(ordered)
 	response.Results = capResults(ordered, s.cfg.Search.ResultsPerPage)
 	response.ResultsReturned = len(response.Results)

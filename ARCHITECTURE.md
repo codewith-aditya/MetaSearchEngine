@@ -199,25 +199,40 @@ On collision: longer snippet wins, longer title wins, `https` is preferred over
 
 ### 6.3 Score
 
-Exactly SearXNG's `calculate_score`:
+SearXNG's `calculate_score`, with two changes: engines carry an authority tier
+and agreement is damped so a handful of small indexes cannot outvote a large one.
 
 ```
-weight = Π engine.weight for every engine that returned the result
-weight *= len(positions)
+weight = Π (engine.weight × engine.authority) for every engine that returned it
+weight *= 1 + log2(len(positions))
 score   = Σ weight / position        (positions are 1-based)
 ```
 
-Consequences, both intentional:
+Then the relevance pass multiplies the merge score (`internal/search/relevance.go`):
+
+| Signal | Effect | Why |
+|---|---|---|
+| Authority tier | ×0.5 … ×1.45 per engine, 1.0 when unlisted | `google` and `bing` earn their top ranks; `mwmbl`, `rawweb`, `rightdao`, `fynd` are long-tail indexes |
+| Agreement | ×1 … ×3 (logarithmic) | Three engines agreeing is worth 2.58, not 3: consensus is a signal, not a vote |
+| Query coverage | ×0.35 … ×1.2, ×1.15 title bonus | A page that mentions none of the query words is usually not the answer; plurals and simple inflections count as a match |
+| Host intent | ×0.55 dictionary, ×0.6 archive | A word-lookup page for "laptop" outranking a laptop review is the failure this exists to fix; a query that asks for a definition or a snapshot keeps full weight |
+| Freshness | ×1.25 recent, ×0.85 stale, ×0.92 undated | A query naming a year wants pages from that year; undated results (most engines) are only nudged |
+
+Consequences, all intentional:
 
 - A page found by three engines at positions 1, 2 and 5 scores
-  `3/1 + 3/2 + 3/5 = 5.1`, beating a single engine's best hit (`1.0`).
+  `2.585 × (1 + 1/2 + 1/5) = 4.39`, still beating a single engine's best hit.
 - Engine `weight` is a multiplier, not a tie-break: a `0.5` engine halves the
-  contribution of every hit it returns.
+  contribution of every hit it returns, on top of its authority tier.
+- The relevance pass can only reorder: it never adds or removes a result.
 
 ### 6.4 Ordering
 
-Sorted by score (URL as deterministic tie-break). For multi-category queries the
-list is interleaved round-robin by category so no tab monopolises page one.
+Sorted by score (URL as deterministic tie-break), then a diversity pass demotes
+repeats of one host beyond `search.results_per_domain` (2) out of the first
+`search.results_per_page` positions, then the page is capped to
+`search.results_per_page`. For multi-category queries the list is interleaved
+round-robin by category so no tab monopolises page one.
 
 ### 6.5 Infoboxes
 

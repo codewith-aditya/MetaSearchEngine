@@ -222,7 +222,7 @@ Per result:
 | `engine` | string | Engine that produced (or the first one that produced) the hit. |
 | `engines` | array | Every engine that returned the same page; omitted when empty. |
 | `positions` | array of int | 1-based rank per engine contribution. |
-| `score` | number | `Σ engine.weight × len(positions) / position`. |
+| `score` | number | Ranking score: the merge term `Σ engine.weight × authority × (1 + log2(len(positions))) / position`, multiplied by the relevance pass (query coverage, host intent, freshness). See [RANKING.md](RANKING.md). Comparable within one response, not across queries. |
 | `category` | string | |
 | `pretty_url`, `parsed_url` | string, `[scheme, host, path, query, fragment]` | Presentation helpers; omitted when the URL has no host. |
 | `thumbnail_src`, `img_src`, `iframe_src`, `audio_src` | string | Present for image, video and audio engines; omitted otherwise. |

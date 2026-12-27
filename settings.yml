@@ -26,6 +26,10 @@ search:
   # How many merged results one response carries (HTML and JSON alike). The
   # engines decide what exists; this only bounds the payload.
   results_per_page: 100
+  # How often one host may appear in those positions. Two is the sweet spot:
+  # a site with two good pages keeps them, a site that padded its markup does
+  # not own the page. 0 disables the cap.
+  results_per_domain: 2
   formats:
     - html
     - json
